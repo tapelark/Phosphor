@@ -24,28 +24,23 @@ struct FilterListDetailView: View {
         .navigationTitle(list.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(PhosphorTheme.ink950, for: .navigationBar)
-        .searchable(text: $searchText, prompt: "Search \(rules.count.formatted()) rules")
+        .searchable(text: $searchText, prompt: list.isAllowList ? "Search domains" : "Search \(rules.count.formatted()) rules")
         .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Menu {
-                    if case .remote = list.source {
-                        Button {
-                            Task { await viewModel.refreshList(list) }
-                        } label: {
-                            Label("Refresh", systemImage: "arrow.clockwise")
-                        }
-                    }
-                    if list.source != .bundled {
+            // Built-in lists can be switched off but not deleted: there is no way to get
+            // one back.
+            if list.isAllowList {
+                ToolbarItem(placement: .primaryAction) {
+                    Menu {
                         Button(role: .destructive) {
                             viewModel.removeList(list)
                             dismiss()
                         } label: {
-                            Label("Delete List", systemImage: "trash")
+                            Label("Delete list", systemImage: "trash")
                         }
+                    } label: {
+                        Image(systemName: "ellipsis.circle")
+                            .accessibilityLabel("List actions")
                     }
-                } label: {
-                    Image(systemName: "ellipsis.circle")
-                        .accessibilityLabel("List actions")
                 }
             }
         }
@@ -58,16 +53,14 @@ struct FilterListDetailView: View {
 
     private var infoSection: some View {
         Section {
-            LabeledContent("Category") {
-                Label(list.category.displayName, systemImage: list.category.systemImage)
-            }
-            LabeledContent("Rules") {
-                Text(list.ruleCount.formatted())
-            }
-            if let date = list.lastUpdated {
-                LabeledContent("Last Updated") {
-                    Text(date, style: .relative)
+            if !list.isAllowList {
+                LabeledContent("Category") {
+                    Label(list.category.displayName, systemImage: list.category.systemImage)
                 }
+            }
+            LabeledContent(list.isAllowList ? "Domains" : "Rules") {
+                // An allowed domain can be deleted while this screen is open.
+                Text((list.isAllowList ? rules.count : list.ruleCount).formatted())
             }
             if case .remote(let url) = list.source {
                 LabeledContent("Source") {
@@ -98,9 +91,8 @@ struct FilterListDetailView: View {
             if filteredRules.isEmpty {
                 if searchText.isEmpty {
                     ContentUnavailableView(
-                        "No Rules Loaded",
-                        systemImage: "doc.text",
-                        description: Text("Refresh the list to download rules.")
+                        list.isAllowList ? "No allowed domains" : "No rules",
+                        systemImage: "doc.text"
                     )
                     .listRowBackground(Color.clear)
                 } else {
@@ -121,7 +113,7 @@ struct FilterListDetailView: View {
                             .truncationMode(.middle)
                     }
                     .swipeActions(edge: .trailing) {
-                        if list.source == .manual {
+                        if list.isAllowList {
                             Button(role: .destructive) {
                                 withAnimation {
                                     viewModel.removeRule(rule, from: list)
@@ -139,7 +131,7 @@ struct FilterListDetailView: View {
             if !searchText.isEmpty {
                 Text("\(filteredRules.count) of \(rules.count) rules")
             } else {
-                Text("Rules")
+                Text(list.isAllowList ? "Domains" : "Rules")
             }
         }
         .listRowBackground(PhosphorTheme.ink900)

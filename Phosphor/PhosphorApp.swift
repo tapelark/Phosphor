@@ -100,10 +100,15 @@ struct PhosphorApp: App {
     private func importBundledListsIfNeeded() {
         let store = FilterListStore()
         let loader = BundledListLoader(store: store)
-        guard !loader.hasImported else { return }
+        if !loader.hasImported {
+            // Before any screen reads the lists, so none shows or saves one being retired.
+            try? loader.retireCustomBlocking()
+        } else if !PrefilterStore().isOutOfDate(for: store) {
+            return
+        }
         Task.detached(priority: .utility) {
             try? loader.importIfNeeded()
-            // An update can bring new lists; make the running filter pick them up.
+            // An update can bring new list contents; make the running filter pick them up.
             await FilterRefresher.listsChanged()
         }
     }

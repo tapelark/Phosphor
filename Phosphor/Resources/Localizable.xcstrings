@@ -30,10 +30,10 @@
     "Active" : {
 
     },
-    "Add a filter list" : {
+    "Allow a domain" : {
 
     },
-    "Add a list to start blocking ads, trackers and malware." : {
+    "The built-in lists appear here once Phosphor has loaded them. Close the app and open it again if they don't." : {
 
     },
     "Allow" : {
@@ -78,7 +78,7 @@
     "Not now" : {
 
     },
-    "Paste a hosts-format or domain-list URL" : {
+    "Allows this domain, with or without www in front. Subdomains that a list names separately stay blocked. If a list blocks the parent domain, allow the parent instead." : {
 
     },
     "Pause filtering" : {
@@ -96,7 +96,7 @@
     "Privacy-preserving, system-wide URL filtering for iOS 26." : {
 
     },
-    "Refresh the list to download rules." : {
+    "Unblock one that is on a list" : {
 
     },
     "Restart filter" : {

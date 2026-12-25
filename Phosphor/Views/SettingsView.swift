@@ -19,7 +19,6 @@ struct SettingsView: View {
 
                     statusCard
                     categoriesSection
-                    updatesSection
                     subscriptionSection
                     dataSection
                     aboutSection
@@ -141,7 +140,7 @@ struct SettingsView: View {
         if viewModel.isPaused {
             return viewModel.pauseTimeRemaining ?? "Paused"
         }
-        let active = viewModel.lists.filter(\.isEnabled)
+        let active = viewModel.blockingLists.filter(\.isEnabled)
         let rules = active.reduce(0) { $0 + $1.ruleCount }
         return "\(active.count) lists · \(rules.formatted()) rules"
     }
@@ -181,54 +180,6 @@ struct SettingsView: View {
                 }
             }
         }
-    }
-
-    // MARK: - Updates
-
-    private var updatesSection: some View {
-        section("Updates") {
-            PhosphorGroup {
-                Menu {
-                    Picker("Refresh frequency", selection: Binding(
-                        get: { viewModel.updateFrequency },
-                        set: { viewModel.setUpdateFrequency($0) }
-                    )) {
-                        ForEach(SettingsViewModel.UpdateFrequency.allCases) { freq in
-                            Text(freq.rawValue).tag(freq)
-                        }
-                    }
-                } label: {
-                    PhosphorRow(title: "Update frequency", showsChevron: true) {
-                        PhosphorRowValue(text: viewModel.updateFrequency.rawValue)
-                    }
-                }
-                .buttonStyle(PhosphorRowButtonStyle())
-
-                PhosphorDivider()
-
-                PhosphorRow(title: "Last update", subtitle: lastUpdateSubtitle) {
-                    Button("Update now") {
-                        Task { await refreshAll() }
-                    }
-                    .buttonStyle(PhosphorPillButtonStyle())
-                }
-            }
-        }
-    }
-
-    private var lastUpdateSubtitle: String {
-        let rules = viewModel.lists.filter(\.isEnabled).reduce(0) { $0 + $1.ruleCount }
-        guard let latest = viewModel.lists.compactMap(\.lastUpdated).max() else {
-            return "Never · \(rules.formatted()) rules"
-        }
-        return "\(latest.formatted(date: .abbreviated, time: .shortened)) · \(rules.formatted()) rules"
-    }
-
-    private func refreshAll() async {
-        let listViewModel = FilterListViewModel()
-        listViewModel.load()
-        await listViewModel.refreshAllRemoteLists()
-        viewModel.load()
     }
 
     // MARK: - Subscription
@@ -286,7 +237,7 @@ struct SettingsView: View {
         section("Data") {
             PhosphorGroup {
                 Button { viewModel.exportConfig() } label: {
-                    PhosphorRow(title: "Export configuration", subtitle: "Share your lists and entries as JSON", showsChevron: true)
+                    PhosphorRow(title: "Export configuration", subtitle: "Which lists are on, as JSON", showsChevron: true)
                 }
                 .buttonStyle(PhosphorRowButtonStyle())
 

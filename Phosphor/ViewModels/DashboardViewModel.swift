@@ -33,8 +33,7 @@ final class DashboardViewModel {
     func load() {
         do {
             stats = try store.loadStats()
-            let lists = try store.loadLists()
-            let enabled = lists.filter(\.isEnabled)
+            let enabled = try store.loadVisibleLists().filter { $0.isEnabled && !$0.isAllowList }
             enabledListCount = enabled.count
             totalRuleCount = enabled.reduce(0) { $0 + $1.ruleCount }
         } catch {

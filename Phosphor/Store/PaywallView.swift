@@ -118,7 +118,7 @@ struct PaywallView: View {
                 FeatureItem(text: "Block ads & trackers across all apps")
                 FeatureItem(text: "Malware & adult content filtering")
                 FeatureItem(text: "Zero-knowledge privacy — encrypted PIR queries")
-                FeatureItem(text: "Custom filter lists & manual entries")
+                FeatureItem(text: "Five built-in lists, 159,000+ domains")
                 FeatureItem(text: "A reminder 2 days before your free trial ends")
             }
             .frame(maxWidth: .infinity, alignment: .leading)

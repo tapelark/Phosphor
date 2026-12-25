@@ -27,7 +27,7 @@ final class FilterListViewModel {
 
     func load() {
         do {
-            lists = try store.loadLists()
+            lists = try store.loadVisibleLists()
             errorMessage = nil
             Self.logger.info("Loaded \(self.lists.count) filter list(s)")
         } catch {
@@ -52,6 +52,10 @@ final class FilterListViewModel {
 
     // MARK: - Add Custom List
 
+    // Nothing in the app leads to `addCustomList`, `refreshList` or `AddCustomListView`.
+    // A domain is blocked only when the PIR server lists it too, and the server lists the
+    // built-in domains only. Kept for when it can serve custom ones.
+
     func addCustomList(name: String, category: FilterCategory, sourceURL: URL) {
         let list = FilterList(
             name: name,
@@ -69,28 +73,14 @@ final class FilterListViewModel {
         }
     }
 
-    /// Add a manual block/allow entry.
-    func addManualEntry(url: String, action: RuleAction, category: FilterCategory) {
-        // Find or create the manual list for this category
-        var manualList = lists.first(where: { $0.category == category && $0.source == .manual })
-        if manualList == nil {
-            manualList = FilterList(
-                name: "\(category.displayName) (Custom)",
-                category: category,
-                source: .manual,
-                isEnabled: true
-            )
-        }
+    // MARK: - Allow a Domain
 
-        guard var list = manualList else { return }
-
+    func allowDomain(_ domain: String) {
         do {
-            var rules = try store.loadRules(for: list)
-            rules.append(FilterRule(url: url, action: action))
-            try store.saveRules(rules, for: &list)
+            try store.allowDomains([domain])
             FilterRefresher.listsChanged()
             load()
-            Self.logger.info("Added manual \(action.rawValue) entry: \(url)")
+            Self.logger.info("Allowed a domain")
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -124,8 +114,11 @@ final class FilterListViewModel {
 
     // MARK: - Refresh Remote Lists
 
+    /// For custom lists only. Built-in lists have to match the PIR server's database, so
+    /// they change with the app: refreshed here, domains the source has dropped would stop
+    /// being blocked while the ones it added would not start.
     func refreshList(_ list: FilterList) async {
-        guard case .remote(let url) = list.source else { return }
+        guard case .remote(let url) = list.source, !list.isBuiltIn else { return }
         isLoading = true
         defer { isLoading = false }
 
@@ -150,16 +143,6 @@ final class FilterListViewModel {
         } catch {
             errorMessage = "Refresh failed: \(error.localizedDescription)"
             Self.logger.error("Refresh failed for '\(list.name)': \(error.localizedDescription)")
-        }
-    }
-
-    func refreshAllRemoteLists() async {
-        let remoteLists = lists.filter {
-            if case .remote = $0.source { return true }
-            return false
-        }
-        for list in remoteLists {
-            await refreshList(list)
         }
     }
 

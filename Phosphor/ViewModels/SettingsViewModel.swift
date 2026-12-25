@@ -14,35 +14,12 @@ final class SettingsViewModel {
     var pauseEndDate: Date?
     /// Whether the system URL filter is actually running, as opposed to merely not paused.
     var filterIsRunning = false
-    var updateFrequency: UpdateFrequency = .daily
     var errorMessage: String?
     var showExportShareSheet = false
     var exportURL: URL?
 
-    enum UpdateFrequency: String, CaseIterable, Identifiable {
-        case manual = "Manual"
-        case daily = "Daily"
-        case twiceDaily = "Twice Daily"
-        case weekly = "Weekly"
-
-        var id: String { rawValue }
-
-        var interval: TimeInterval? {
-            switch self {
-            case .manual: nil
-            case .daily: 86400
-            case .twiceDaily: 43200
-            case .weekly: 604800
-            }
-        }
-    }
-
     init(store: FilterListStore = FilterListStore()) {
         self.store = store
-        if let raw = PhosphorConstants.sharedDefaults?.string(forKey: "updateFrequency"),
-           let freq = UpdateFrequency(rawValue: raw) {
-            updateFrequency = freq
-        }
         if let pauseEnd = FilterPause.endDate, pauseEnd > .now {
             pauseEndDate = pauseEnd
         }
@@ -52,7 +29,7 @@ final class SettingsViewModel {
 
     func load() {
         do {
-            lists = try store.loadLists()
+            lists = try store.loadVisibleLists()
         } catch {
             Self.logger.error("Failed to load lists: \(error.localizedDescription)")
         }
@@ -81,12 +58,16 @@ final class SettingsViewModel {
 
     // MARK: - Category Toggles
 
+    /// The lists that block. The allowed domains apply to every category, so they are not
+    /// part of one.
+    var blockingLists: [FilterList] { lists.filter { !$0.isAllowList } }
+
     func isEnabled(_ category: FilterCategory) -> Bool {
-        lists.filter { $0.category == category }.contains(where: \.isEnabled)
+        blockingLists.filter { $0.category == category }.contains(where: \.isEnabled)
     }
 
     func toggleCategory(_ category: FilterCategory) {
-        let categoryLists = lists.filter { $0.category == category }
+        let categoryLists = blockingLists.filter { $0.category == category }
         let anyEnabled = categoryLists.contains(where: \.isEnabled)
         for list in categoryLists {
             var updated = list
@@ -149,20 +130,12 @@ final class SettingsViewModel {
         case untilTomorrow = "Until Tomorrow"
     }
 
-    // MARK: - Update Frequency
-
-    func setUpdateFrequency(_ freq: UpdateFrequency) {
-        updateFrequency = freq
-        PhosphorConstants.sharedDefaults?.set(freq.rawValue, forKey: "updateFrequency")
-    }
-
     // MARK: - Export
 
     func exportConfig() {
         do {
             let config = ExportedConfig(
-                lists: lists,
-                updateFrequency: updateFrequency.rawValue,
+                lists: blockingLists,
                 exportDate: .now
             )
             let encoder = JSONEncoder()
@@ -187,13 +160,14 @@ final class SettingsViewModel {
             let decoder = JSONDecoder()
             decoder.dateDecodingStrategy = .iso8601
             let config = try decoder.decode(ExportedConfig.self, from: data)
-            try store.saveLists(config.lists)
-            FilterRefresher.listsChanged()
-            if let freq = UpdateFrequency(rawValue: config.updateFrequency) {
-                setUpdateFrequency(freq)
+            let matched = try store.applyListStates(from: config.lists)
+            guard matched > 0 else {
+                errorMessage = "Import failed: the file names none of the built-in lists."
+                return
             }
+            FilterRefresher.listsChanged()
             load()
-            Self.logger.info("Config imported: \(config.lists.count) lists")
+            Self.logger.info("Config imported: \(matched) lists")
         } catch {
             errorMessage = "Import failed: \(error.localizedDescription)"
         }
@@ -206,8 +180,8 @@ final class SettingsViewModel {
     }
 }
 
+/// Which built-in lists are on. Files from earlier builds hold more, which is ignored.
 struct ExportedConfig: Codable {
     let lists: [FilterList]
-    let updateFrequency: String
     let exportDate: Date
 }

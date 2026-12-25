@@ -3,16 +3,10 @@ import SwiftUI
 
 struct FilterListsView: View {
     @State private var viewModel = FilterListViewModel()
-    @State private var showingAddSheet = false
-    @State private var showingAddEntry = false
+    @State private var showingAllowSheet = false
 
     private var builtIn: [FilterList] { viewModel.lists.filter(\.isBuiltIn) }
-    private var custom: [FilterList] {
-        viewModel.lists.filter { list in
-            if case .remote = list.source { return !list.isBuiltIn } else { return false }
-        }
-    }
-    private var manual: [FilterList] { viewModel.lists.filter { $0.source == .manual } }
+    private var allowed: [FilterList] { viewModel.lists.filter(\.isAllowList) }
 
     var body: some View {
         NavigationStack {
@@ -27,15 +21,11 @@ struct FilterListsView: View {
                             section("Built-in") { group(builtIn) }
                         }
 
-                        section("Custom") {
+                        section("Allowed") {
                             VStack(spacing: 10) {
-                                if !custom.isEmpty { group(custom) }
-                                addListTile
+                                if !allowed.isEmpty { group(allowed) }
+                                allowDomainTile
                             }
-                        }
-
-                        if !manual.isEmpty {
-                            section("Manual entries") { group(manual) }
                         }
 
                         reopenNote
@@ -47,11 +37,8 @@ struct FilterListsView: View {
             .scrollIndicators(.hidden)
             .phosphorPage()
             .toolbar(.hidden, for: .navigationBar)
-            .sheet(isPresented: $showingAddSheet) {
-                AddCustomListView(viewModel: viewModel)
-            }
-            .sheet(isPresented: $showingAddEntry) {
-                AddManualEntryView(viewModel: viewModel)
+            .sheet(isPresented: $showingAllowSheet) {
+                AllowDomainView(viewModel: viewModel)
             }
             .overlay {
                 if viewModel.isLoading {
@@ -80,34 +67,10 @@ struct FilterListsView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Text("Lists")
-                    .font(.system(size: 32, weight: .bold))
-                    .kerning(-1.1)
-                    .foregroundStyle(PhosphorTheme.ink50)
-
-                Spacer()
-
-                Menu {
-                    Button { showingAddSheet = true } label: {
-                        Label("Add remote list", systemImage: "plus")
-                    }
-                    Button { showingAddEntry = true } label: {
-                        Label("Add manual entry", systemImage: "pencil.line")
-                    }
-                    Divider()
-                    Button {
-                        Task { await viewModel.refreshAllRemoteLists() }
-                    } label: {
-                        Label("Refresh all", systemImage: "arrow.clockwise")
-                    }
-                } label: {
-                    Label("Add", systemImage: "plus")
-                        .labelStyle(.titleAndIcon)
-                }
-                .buttonStyle(PhosphorPillButtonStyle())
-                .accessibilityLabel("Add or refresh lists")
-            }
+            Text("Lists")
+                .font(.system(size: 32, weight: .bold))
+                .kerning(-1.1)
+                .foregroundStyle(PhosphorTheme.ink50)
 
             Text(summaryLine)
                 .font(PhosphorTheme.data(12, weight: .regular))
@@ -117,13 +80,9 @@ struct FilterListsView: View {
     }
 
     private var summaryLine: String {
-        let active = viewModel.lists.filter(\.isEnabled).count
-        let rules = viewModel.lists.filter(\.isEnabled).reduce(0) { $0 + $1.ruleCount }
-        var parts = ["\(active) active", "\(rules.formatted()) rules"]
-        if let latest = viewModel.lists.compactMap(\.lastUpdated).max() {
-            parts.append("updated \(latest.formatted(.relative(presentation: .numeric)))")
-        }
-        return parts.joined(separator: " · ")
+        let active = builtIn.filter(\.isEnabled)
+        let rules = active.reduce(0) { $0 + $1.ruleCount }
+        return "\(active.count) active · \(rules.formatted()) rules"
     }
 
     // MARK: - Sections
@@ -176,17 +135,17 @@ struct FilterListsView: View {
         .accessibilityElement(children: .combine)
     }
 
-    private var addListTile: some View {
+    private var allowDomainTile: some View {
         Button {
-            showingAddSheet = true
+            showingAllowSheet = true
         } label: {
             HStack(spacing: 14) {
                 IconBadge(systemImage: "plus", isOn: false)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Add a filter list")
+                    Text("Allow a domain")
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(PhosphorTheme.ink50)
-                    Text("Paste a hosts-format or domain-list URL")
+                    Text("Unblock one that is on a list")
                         .font(.system(size: 13))
                         .foregroundStyle(PhosphorTheme.ink400)
                         .multilineTextAlignment(.leading)
@@ -213,13 +172,10 @@ struct FilterListsView: View {
                 Text("No filter lists")
                     .font(.system(size: 20, weight: .semibold))
                     .foregroundStyle(PhosphorTheme.ink50)
-                Text("Add a list to start blocking ads, trackers and malware.")
+                Text("The built-in lists appear here once Phosphor has loaded them. Close the app and open it again if they don't.")
                     .font(.system(size: 15))
                     .foregroundStyle(PhosphorTheme.ink300)
                     .multilineTextAlignment(.center)
-                Button("Add remote list") { showingAddSheet = true }
-                    .buttonStyle(PhosphorPrimaryButtonStyle())
-                    .padding(.top, 4)
             }
             .frame(maxWidth: .infinity)
         }
@@ -239,7 +195,10 @@ private struct FilterListRow: View {
                 FilterListDetailView(list: list, viewModel: viewModel)
             } label: {
                 HStack(spacing: 14) {
-                    IconBadge(systemImage: list.category.systemImage, isOn: list.isEnabled)
+                    IconBadge(
+                        systemImage: list.isAllowList ? "checkmark" : list.category.systemImage,
+                        isOn: list.isEnabled
+                    )
 
                     VStack(alignment: .leading, spacing: 3) {
                         Text(list.name)
@@ -274,9 +233,10 @@ private struct FilterListRow: View {
     }
 
     private var subtitle: String {
-        var parts = [list.category.displayName, "\(list.ruleCount.formatted()) rules"]
-        if case .remote = list.source, !list.isBuiltIn { parts.append("Remote") }
-        return parts.joined(separator: " · ")
+        if list.isAllowList {
+            return "\(list.ruleCount.formatted()) domain\(list.ruleCount == 1 ? "" : "s")"
+        }
+        return "\(list.category.displayName) · \(list.ruleCount.formatted()) rules"
     }
 }
 
@@ -285,11 +245,11 @@ private struct FilterListRow: View {
         .preferredColorScheme(.dark)
 }
 
-/// Lists that ship with the app. Those that update from the web are stored with a remote
-/// source, so they are recognised by name against the bundled manifest.
+/// Lists that ship with the app are stored with a remote source, the page they come from,
+/// so they are recognised by name against the bundled manifest.
 private let bundledListNames = BundledListLoader.bundledListNames()
 
-private extension FilterList {
+extension FilterList {
     var isBuiltIn: Bool {
         source == .bundled || (source != .manual && bundledListNames.contains(name))
     }
