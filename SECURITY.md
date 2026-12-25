@@ -13,7 +13,7 @@ Phosphor's security properties are largely inherited from Apple's `NEURLFilterMa
 | **PIR server learns user identity** | Privacy Pass provides anonymous authentication. OHTTP relay (Apple-hosted) strips the user's IP address. |
 | **Apple learns queried URLs** | Apple's OHTTP relay only sees encrypted traffic and the user's IP — it cannot read query content. |
 | **Network observer sees queries** | All PIR traffic is encrypted end-to-end and routed through OHTTP. |
-| **Filter list tampering in transit** | Remote lists are fetched over HTTPS. Bundled lists are signed as part of the app binary. |
+| **Filter list tampering in transit** | The app downloads no lists. Its bundled lists are signed as part of the app binary. |
 
 ### What Remains in Scope
 
@@ -21,7 +21,7 @@ Phosphor's security properties are largely inherited from Apple's `NEURLFilterMa
 |------|-------------|------------|
 | **PIR server + Privacy Pass issuer collusion** | Both are operated by the app developer. A malicious developer could theoretically correlate token issuance with PIR queries. | This is a known limitation of the architecture. Phosphor is open source — you can audit the server and self-host. |
 | **Bloom filter false positives** | A crafted Bloom filter could force all URLs through PIR, increasing the server's ability to infer browsing patterns (via timing and volume). | Phosphor uses standard optimal parameters with 0.1% false positive rate. The filter is deterministically built from the published block list. |
-| **Malicious filter lists** | A custom remote list could block legitimate sites (denial of service) or fail to block malicious sites. | Users control which lists are enabled. Bundled lists use well-known, community-maintained sources. |
+| **Malicious filter lists** | A list could block legitimate sites (denial of service) or fail to block malicious sites. | The app uses only its bundled lists, from well-known, community-maintained sources. Users control which are enabled and can allow single domains. |
 | **Extension memory exhaustion** | A very large filter list could exceed the 15 MB extension memory limit, crashing the extension. | Rules are stored in separate files per list. The Bloom filter is compact (~220 KB for 123K URLs). |
 | **Local data access** | Another app with the same App Group (impossible without your signing identity) or a jailbroken device could read the shared container. | The shared container only stores filter list metadata, domain lists, and aggregate stats — no browsing data. |
 
@@ -68,7 +68,7 @@ The following are **out of scope**:
 ## Security Design Principles
 
 1. **Least privilege** — The extension only reads filter data; it never sees URLs. The app never sees browsing activity.
-2. **No telemetry** — Zero analytics, crash reporting, or network calls beyond filter list updates and PIR queries.
+2. **No telemetry** — Zero analytics, crash reporting, or network calls beyond PIR queries and App Store purchases.
 3. **Minimal data** — The shared container stores only domain lists and aggregate counters. No PII, no browsing history, no timestamps of individual events.
 4. **Open source** — All code is auditable. The PIR server can be self-hosted.
 5. **Fail open** — By default (`shouldFailClosed = false`), if PIR fails, URLs are allowed rather than blocked. Availability over false security.

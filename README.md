@@ -9,17 +9,15 @@ Phosphor blocks ads, trackers, malware, and adult content across Safari, in-app 
 <p align="center">
   <img src="screenshots/readme/01-welcome.png" width="200" alt="Welcome screen: blocks ads everywhere, sees nothing">
   <img src="screenshots/readme/02-setup.png" width="200" alt="Setup: what turning on the filter grants">
-  <img src="screenshots/readme/03-lists.png" width="200" alt="Lists: built-in filter lists and custom lists">
+  <img src="screenshots/readme/03-lists.png" width="200" alt="Lists: five built-in filter lists">
   <img src="screenshots/readme/04-settings.png" width="200" alt="Settings: pause filtering with one tap">
 </p>
 
 ## Status
 
-Phosphor is **not on the App Store yet**. Version 1.0 is in TestFlight and is waiting
-for Apple to finish onboarding its URL filter configuration onto the Oblivious HTTP
-relay; App Store and TestFlight builds can only reach the PIR server through that
-relay. The app will be submitted for review once filtering works on a TestFlight build.
-Development builds talk to the server directly and work today.
+Phosphor is **not on the App Store yet**. Version 1.0 is in TestFlight, where filtering
+works through Apple's Oblivious HTTP relay, and is being prepared for review.
+Development builds talk to the server directly.
 
 On the App Store it will be a subscription (7 days free, then $12.99 a year or $1.99 a
 month) that pays for the PIR server. The code is MIT-licensed and you can build it yourself.
@@ -40,12 +38,11 @@ URL Request → On-Device Bloom Filter → (miss) → Allow immediately
 
 ## Features
 
-- **5 built-in filter lists** — Ads (Peter Lowe, StevenBlack hosts), Trackers (EasyPrivacy), Malware (URLhaus), Adult Content (StevenBlack) — 159K+ domains
-- **Custom lists** — Add any remote hosts-format or domain list URL
-- **Manual entries** — Block or allow individual URLs/domains
+- **5 built-in filter lists** — Ads (Peter Lowe, StevenBlack hosts), Trackers (EasyPrivacy), Malware (URLhaus), Adult Content (StevenBlack) — 159K+ domains. The lists come with the app and change with app updates, because a domain is blocked only when the PIR server has it too
+- **Allowed domains** — Unblock a domain that is on a list
 - **Dashboard** — Filter status, active lists and rules loaded. iOS does not tell apps which URLs it blocked, so there are no per-block statistics
 - **Pause filtering** — 15 minutes, 1 hour, or until tomorrow
-- **Export/import** — Share your configuration as JSON
+- **Export/import** — Save which lists are on as JSON
 - **Zero telemetry** — No analytics SDKs, no crash reporters, nothing phones home
 - **Accessibility** — Full VoiceOver support, Dynamic Type up to AX5, WCAG AA contrast
 
@@ -144,7 +141,7 @@ Phosphor/
 | Privacy model | PIR + HE | Trust DNS | Trust VPN | On-device | Trust Cloudflare |
 | App sees your URLs | **Never** | Yes (DNS) | Yes (VPN) | No | Yes (DNS) |
 | Open source | **Yes** | No | Partial | Yes | No |
-| Custom filter lists | Yes | Yes | Yes | Limited | No |
+| Custom filter lists | Not yet | Yes | Yes | Limited | No |
 | iOS 26 native API | **Yes** | No | No | No | No |
 | Price | $12.99/yr, 7 days free (App Store); free to build yourself† | Freemium | Paid | Free | Freemium |
 
