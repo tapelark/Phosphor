@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>App Store header and search pictures</title>
+<link rel="stylesheet" href="../../website/themes/phosphor/assets/tokens.css">
+<!-- render.sh opens this page once per picture: ?art=<name>, and &safe=1 draws Apple's safe area.
+     On a phone the App Store cuts off nearly everything outside that area, so what matters is in it.
+     Apple's rules: no prices, addresses, awards or claims that cannot be checked. -->
+<style>
+  body { margin: 0; }
+  .art { position: relative; overflow: hidden; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  h2 { position: absolute; margin: 0; white-space: nowrap; letter-spacing: -.012em; font: 400 1px/1.02 var(--font-big); }
+  h2 span { display: block; }
+  .safe { position: absolute; box-sizing: border-box; border: 8px dashed #00A3FF; }
+</style>
+</head>
+<body>
+<script>
+  // Sizes and safe areas (x, y, width, height), checked on 2026-12-26 at
+  // https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications/
+  const header = { w: 5244, h: 2950, safe: [1921, 660, 1402, 962] };
+  const search = { w: 3840, h: 2560, safe: [836, 765, 2168, 1030] };
+  const arts = {
+    "header":          { ...header },
+    "search":          { ...search, words: ["Light on.", "Ads off."], size: 300 },
+    "search-trackers": { ...search, words: ["Trackers?", "Not today."], size: 248, night: true },
+    "search-adult":    { ...search, words: ["Adult sites?", "One switch."], size: 218 },
+  };
+
+  const ink = "#2E1126";
+  // The firefly on its stem. (x, y) is the middle of the head, r its radius; the stem leaves the picture.
+  const eye = (x, id) => `<clipPath id="${id}"><circle cx="${x}" cy="-27" r="36"/></clipPath><g clip-path="url(#${id})">
+    <circle cx="${x}" cy="-27" r="36" fill="#fff"/><circle cx="${x + 10}" cy="-22.7" r="19.4" fill="${ink}"/><path d="M${x - 37}-64h74v15.4h-74z" fill="#D6336C"/></g>`;
+  const firefly = (x, y, r, stem = ink) => `<g transform="translate(${x} ${y}) scale(${r / 100})">
+    <rect x="-146" y="-104" width="66" height="2000" rx="33" fill="${stem}"/>
+    <g stroke="${ink}" stroke-width="16" fill="none" stroke-linecap="round"><path d="M-28-80Q-27-118-52-136"/><path d="M30-80Q33-118 64-130"/></g>
+    <circle cx="-52" cy="-136" r="14.5" fill="${ink}"/><circle cx="64" cy="-130" r="14.5" fill="${ink}"/>
+    <g transform="rotate(-6)"><path d="M-97.4 22.5Q0-4.5 97.4 22.5A100 100 0 0 1-97.4 22.5Z" fill="#FFB81C"/>
+    <path d="M-97.4 22.5A100 100 0 1 1 97.4 22.5Q0 3.5-97.4 22.5Z" fill="${ink}"/>${eye(-39, "a")}${eye(39, "b")}</g></g>`;
+  const rings = (x, y, list) => list.map(([r, colour]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${colour}"/>`).join("");
+
+  // Ads without a word, for the dark: they need no translation.
+  const ads = `
+    <g transform="translate(60 250) rotate(-7)"><rect width="980" height="640" fill="#2347D9"/><g transform="translate(170 150) scale(3.2)"><path fill="#fff" d="M4 55Q100-45 196 55 100 155 4 55z"/><circle cx="104" cy="55" r="36" fill="#0E1C4A"/><circle cx="116" cy="42" r="11" fill="#fff"/></g></g>
+    <g transform="translate(210 1180) rotate(4)"><rect width="860" height="560" fill="#DFE3F5"/><rect width="860" height="120" fill="#2340C8"/><rect x="70" y="200" width="560" height="70" fill="#1E2F9E"/><rect x="70" y="310" width="400" height="70" fill="#1E2F9E"/><rect x="70" y="430" width="250" height="80" rx="12" fill="#19B8A6"/></g>
+    <g transform="translate(-60 2050) rotate(-4)"><rect width="1250" height="640" fill="#19B8A6"/><path d="M330 110l250 420H80z" fill="#fff"/><path d="M310 250h40v150h-40zM310 430h40v42h-40z" fill="#0B6E63"/><rect x="660" y="190" width="420" height="80" fill="#fff"/><rect x="660" y="330" width="300" height="80" fill="#fff"/></g>
+    <g transform="translate(4130 160) rotate(6)"><rect width="1000" height="860" fill="#4531C6"/><g transform="translate(390 90) scale(4.4)"><path fill="#8FE3FF" d="M34 4h42v82c0 10-5 18-13 24l-34 27c-9 7-21 5-26-4-4-8-1-17 7-22l24-18z"/><path fill="#fff" d="M34 4h42v18H34z"/><path fill="#3B2BB5" d="M34 34h42v8H34zM34 50h42v8H34z"/></g></g>
+    <g transform="translate(4240 1260) rotate(-5)"><rect width="960" height="520" fill="#B6E11E"/><circle cx="640" cy="260" r="170" fill="#fff"/><circle cx="640" cy="260" r="112" fill="#D94F1E"/></g>
+    <g transform="translate(4060 1960) rotate(5)"><rect width="1240" height="760" fill="#6A3DE8"/><rect x="560" y="150" width="520" height="130" fill="#fff"/><rect x="560" y="340" width="360" height="80" fill="#9FF0FF"/><rect x="560" y="490" width="300" height="110" rx="55" fill="#FFE14D"/></g>`;
+
+  const query = new URLSearchParams(location.search);
+  for (const [name, art] of Object.entries(arts)) {
+    if (query.get("art") && query.get("art") !== name) continue;
+    const [sx, sy, sw, sh] = art.safe, box = document.createElement("section");
+    box.className = "art";
+    box.style.cssText = `width: ${art.w}px; height: ${art.h}px`;
+    // Antennae to lamp fill the height of the safe area, or nearly, to leave room for words.
+    const r = art.words ? 360 : sh / 2.56, y = sy + (sh - 2.56 * r) / 2 + 1.52 * r;
+    const x = art.words ? sx + 1.48 * r : sx + sw / 2 + .23 * r;
+    const [ground, ...tones] = art.night ? ["#210B1C", "#3A1230", "#5A1A3C", "#8E2450", "#D6336C"] : ["#FFC833", "#FFD04E", "#FFDA6A", "#FFE48F", "#FFF0B0"];
+    const light = art.words
+      ? `<rect width="100%" height="100%" fill="${ground}"/>` + rings(x, y, [6.4, 4.7, 3.1, 1.8].map((size, i) => [r * size, tones[i]]))
+      : `<rect width="100%" height="100%" fill="#210B1C"/>` + rings(x, y, [[2500, "#3A1230"], [2230, "#5A1A3C"]]) + ads + rings(x, y, [[1720, "#D6336C"], [1600, "#FFC833"], [1330, "#FFDA6A"], [1010, "#FFE48F"], [690, "#FFF0B0"]]);
+    box.innerHTML = `<svg viewBox="0 0 ${art.w} ${art.h}">${light}${firefly(x, y, r, art.night ? "#FFDFDF" : ink)}</svg>`;
+    if (art.words) {
+      const words = document.createElement("h2");
+      words.append(...art.words.map(line => Object.assign(document.createElement("span"), { textContent: line })));
+      words.style.cssText = `left: ${x + 1.2 * r}px; top: ${sy + sh / 2}px; transform: translateY(-50%); font-size: ${art.size}px; color: ${art.night ? "#fff" : ink}`;
+      box.append(words);
+    }
+    if (query.get("safe")) box.insertAdjacentHTML("beforeend", `<div class="safe" style="left:${sx}px;top:${sy}px;width:${sw}px;height:${sh}px"></div>`);
+    document.body.append(box);
+  }
+</script>
+</body>
+</html>
