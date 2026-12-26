@@ -28,6 +28,8 @@ iphone-paused|iphone|light|home|paused
 iphone-blocking|iphone|light|blocking|
 iphone-check|iphone|light|check|
 iphone-allowed|iphone|light|check|just-allowed
+iphone-trackers|iphone|light|category|trackers
+iphone-adult|iphone|light|category|adult
 iphone-plans-yearly|iphone|light|paywall|yearly
 iphone-plans-monthly|iphone|light|paywall|monthly
 iphone-dark-home|iphone|dark|home|
@@ -38,6 +40,8 @@ ipad-dark-home|ipad|dark|home|
 ipad-wide-home|ipad-wide|light|home|
 ipad-wide-paused|ipad-wide|light|home|paused
 ipad-wide-check|ipad-wide|light|check|
+ipad-wide-trackers|ipad-wide|light|category|trackers
+ipad-wide-adult|ipad-wide|light|category|adult
 ipad-wide-dark-home|ipad-wide|dark|home|
 ipad-wide-dark-some-off|ipad-wide|dark|blocking|some-off
 '

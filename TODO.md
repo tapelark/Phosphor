@@ -10,7 +10,13 @@ Apple's onboarding test URL are blocked. The app needs Xcode 27 (iOS 27 SDK) to 
 1. Test 1.0 (7) from TestFlight on a phone: the items under "Build 7". It was uploaded on
    2026-12-26 with the new design.
 2. Check the product page in App Store Connect, then submit. Its pictures are in
-   `Tools/appstore-screenshots/out/`.
+   `Tools/appstore-screenshots/out/`: 1 to 6 on the main page, `trackers` and `adult` first
+   on the two custom product pages, `review/` with the two subscriptions (their pictures are
+   drawn from the `subscription-*.svg` files).
+3. Do not use "Resubmit to App Review" on the submission of May 2: it holds only the app, and
+   App Store Connect adds nothing to a submission with unresolved issues. The first
+   subscriptions must be reviewed with the app, so put version 1.0, the group "Phosphor
+   Premium" and both subscriptions in one new submission.
 
 ## Where things are
 
