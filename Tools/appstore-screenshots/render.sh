@@ -8,6 +8,7 @@
 #   iphone-1206x2622   "iPhone with Dynamic Island (medium display)", the size Apple requires
 #   iphone-1242x2688   "iPhone with Face ID (large display)", which Apple also scales for the biggest iPhones
 #   ipad-2064x2752     "iPad 13-inch display", the size Apple requires
+#   artwork            "Header" and "Search Results" (see artwork.html), shown from iOS 27
 # Sizes checked on 2026-12-26 at
 # https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/
 # iPhone Duo pictures are required from April 2027 for apps built with the iOS 27.1 SDK.
@@ -31,6 +32,21 @@ draw() { # name, width, height, file
     --window-size="$2,$3" --screenshot="$4" "file://$DIR/template.html?shot=$1&w=$2&h=$3" >/dev/null 2>&1 </dev/null
   echo "$(basename "$(dirname "$4")")/$(basename "$4")"
 }
+
+# The header and the search pictures, from artwork.html. "header" serves both kinds of header.
+while read -r name size; do
+  wanted "$name" || continue
+  mkdir -p "$DIR/out/artwork"
+  "$CHROME" --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --user-data-dir="$PROFILE" \
+    --allow-file-access-from-files --virtual-time-budget=10000 --window-size="${size/x/,}" \
+    --screenshot="$DIR/out/artwork/$name-$size.png" "file://$DIR/artwork.html?art=$name" >/dev/null 2>&1 </dev/null
+  echo "artwork/$name-$size.png"
+done <<'END'
+header 5244x2950
+search 3840x2560
+search-trackers 3840x2560
+search-adult 3840x2560
+END
 
 names="$(perl -ne 'print "$1 $2\n" if /^    "([\w-]+)":\s*\{ image: "([\w-]+)"/' "$DIR/template.html")"
 
