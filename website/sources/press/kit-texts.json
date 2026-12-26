@@ -1,0 +1,91 @@
+[
+ [
+  [
+   "One sentence",
+   "Phosphor is an ad blocker for iPhone and iPad that keeps ads, trackers, dangerous sites and adult sites out of Safari and many apps, with no VPN and no account."
+  ],
+  [
+   "50 words",
+   "Phosphor is an ad blocker for iPhone and iPad. It keeps ads, trackers, dangerous sites and adult sites out of Safari and many apps, using the filter Apple built into iOS 26. There’s no VPN and no account. A firefly shows if it’s on. Coming soon to the App Store."
+  ],
+  [
+   "150 words",
+   "Phosphor is an ad blocker for iPhone and iPad. It blocks four kinds of thing: ads, trackers, dangerous sites and adult sites. Each has its own switch. It works in Safari and many apps through the filter Apple built into iOS 26, so there’s no VPN and no account.\n\nA firefly shows what’s going on. While its light is on, Phosphor is blocking. Slide it down its stem and protection is paused, for 15 minutes, an hour or the rest of the day. If a page won’t load, you can check its address and allow that one site.\n\nPhosphor blocks by address, so some ads still get through, including most ads inside videos. Its server never learns which sites people open, and the code is open for anyone to read. Phosphor costs $12.99 a year or $1.99 a month, after 7 free days. It’s coming soon to the App Store."
+  ]
+ ],
+ {
+  "big": [
+   {
+    "title": "Status",
+    "html": "Coming soon to the App Store.",
+    "big": true
+   },
+   {
+    "title": "Price",
+    "html": "$12.99 a year or $1.99 a month.",
+    "more": "After 7 free days. The year works out at about $1.08 a month. Billed by Apple. Prices can differ by country. Blocking needs a plan.",
+    "big": true
+   },
+   {
+    "title": "For",
+    "html": "iPhone and iPad.",
+    "more": "With iOS 26 or iPadOS 26, or later. In English.",
+    "big": true
+   }
+  ],
+  "facts": [
+   {
+    "title": "It blocks",
+    "html": "Ads, trackers, dangerous sites and adult sites. Each has its own switch. It carries five public lists with 159,000+ addresses.",
+    "big": false
+   },
+   {
+    "title": "It can’t block",
+    "html": "Ads from the same address as the page, most ads inside videos, and ads in apps that do their own networking. So please don’t write that it blocks every ad.",
+    "big": false
+   },
+   {
+    "title": "It works in",
+    "html": "Safari, the browsers inside other apps, and apps that use Apple’s own networking. The blocking is done by the filter Apple built into iOS 26.",
+    "big": false
+   },
+   {
+    "title": "A page won’t load?",
+    "html": "Check a site says if an address is blocked, and by which list. Allow that one site, or pause for 15 minutes, an hour or the rest of the day.",
+    "big": false
+   },
+   {
+    "title": "Ads blocked so far",
+    "html": "No idea. iOS doesn’t tell Phosphor what was blocked, so there’s no number to print.",
+    "big": false
+   },
+   {
+    "title": "Privacy",
+    "html": "Almost every address is checked on the iPhone or iPad itself and goes no further. When one might be on a list, the device sends a sealed question through an Apple relay that hides who asked, and Phosphor’s server answers it without being able to read it.",
+    "end": "In full: <a href=\"https://phosphor.online/how-it-works\">phosphor.online/how-it-works</a>",
+    "big": false
+   },
+   {
+    "title": "It does without",
+    "html": "A VPN, an account, and analytics in the app.",
+    "big": false
+   },
+   {
+    "title": "Code",
+    "html": "Open, under the MIT licence: <a href=\"https://github.com/tapelark/Phosphor\" rel=\"noopener\">github.com/tapelark/Phosphor</a>",
+    "big": false
+   },
+   {
+    "title": "The firefly",
+    "html": "Lives in the letter p. Lit and at the top, Phosphor is on. Asleep at the bottom, it’s paused, and the p is a b. The yellow part is its light, not a smile.",
+    "big": false
+   }
+  ],
+  "line": "Light on. Ads off.",
+  "what": "An ad blocker for iPhone and iPad. It keeps ads, trackers, dangerous sites and adult sites out of Safari and many apps, with no VPN and no account.",
+  "caption": "Page not loading?<br>Check it.",
+  "date": "As of December 2026"
+ },
+ "Coming soon to the App Store.",
+ "support@phosphor.online"
+]

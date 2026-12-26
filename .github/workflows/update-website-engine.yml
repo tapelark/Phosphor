@@ -1,0 +1,75 @@
+# Brings website/ up to the newest Plain CMS. Plain's own update workflow (website/.github/workflows/update.yml) expects a
+# site at the root of its repository, so it never runs here, and the editor shows a notice instead of a button.
+# This one runs Plain's updater in website/, tests and builds the result, and opens a pull request. Merging the pull
+# request deploys the site; reverting it goes back.
+#
+# For the pull request, "Allow GitHub Actions to create and approve pull requests" has to be on in the repository's
+# settings, under Actions, General.
+name: Update Website Engine
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays, 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-website-engine
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 20
+
+      - name: Fetch Plain
+        run: git clone --depth 1 https://github.com/plain-cms/plain.git "$RUNNER_TEMP/plain"
+
+      # pipefail: the result of this step is the updater's, not tee's.
+      - name: Update
+        working-directory: website
+        run: |
+          set -o pipefail
+          echo "installed: $(node -p "require('./engine.json').version")"
+          echo "newest:    $(node -p "require('$RUNNER_TEMP/plain/engine.json').version")"
+          node tools/update.js "$RUNNER_TEMP/plain" | tee "$RUNNER_TEMP/report.md"
+
+      - name: Anything new?
+        id: changed
+        run: |
+          git status --short -- website
+          if [ -n "$(git status --porcelain -- website)" ]; then echo "yes=true" >> "$GITHUB_OUTPUT"; fi
+
+      # No pull request for an update that doesn't build.
+      - name: Test and build
+        if: steps.changed.outputs.yes == 'true'
+        working-directory: website
+        run: |
+          npm ci
+          npm test
+          node build.js
+
+      - name: Open a pull request
+        if: steps.changed.outputs.yes == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(node -p "require('./website/engine.json').version")"
+          BRANCH="update/website-engine-$VERSION"
+          TITLE="chore: update the website engine (Plain) to $VERSION"
+          git checkout -B "$BRANCH"
+          git add -A -- website
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "$TITLE"
+          git push -f origin "$BRANCH"
+          gh pr create --title "$TITLE" --body-file "$RUNNER_TEMP/report.md" --head "$BRANCH" --base main ||
+            gh pr edit "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/report.md"

@@ -1,0 +1,14 @@
+<main id="main" class="doc" tabindex="-1">{{#each page.parts as part}}
+  <div class="col">{{#if part.first}}
+    <h1>{{#if page.heading}}{{{ page.html.heading }}}{{else}}{{{ page.html.title }}}{{/if}}</h1>{{#if page.date}}
+    <p class="date">{{ strings.updated }} {{ page.dateFormatted }}</p>{{/if}}{{/if}}
+    {{{ part.intro }}}{{#each part.sections as section}}
+    <section>
+      <h2{{#if section.id}} id="{{ section.id }}"{{/if}}>{{#if section.number}}<span class="n">{{ section.number }}</span> {{/if}}{{{ section.heading }}}</h2>
+      {{{ section.html }}}</section>{{/each}}
+  </div>{{#if part.drawing}}
+  {{> wire}}
+  <div class="who">{{#each collections.knows as one}}
+    <div><h2>{{{ one.html.title }}}</h2>{{{ one.content }}}</div>{{/each}}
+  </div>{{/if}}{{/each}}
+</main>

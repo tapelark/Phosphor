@@ -1,0 +1,10 @@
+<section class="page not-found">
+  <header class="page-header">
+    <h1>{{ strings.notFoundTitle }}</h1>
+  </header>
+  <div class="prose">
+    <p>{{ strings.notFoundBody }}</p>
+    <p><a href="/">{{ strings.goHome }}</a></p>{{#if data.newsletter}}
+    <p><a href="/blog/">{{ strings.browseArchive }}</a></p>{{/if}}
+  </div>
+</section>

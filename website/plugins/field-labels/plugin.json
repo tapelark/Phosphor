@@ -1,0 +1,6 @@
+{
+  "name": "field-labels",
+  "version": "1.0.0",
+  "description": "Makes the editor say what site.config.json says: readable names, help and headings for fields, the right order, and no boxes a collection has no use for.",
+  "hooks": ["afterBuild"]
+}

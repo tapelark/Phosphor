@@ -1,0 +1,138 @@
+<main id="main" tabindex="-1">
+
+<section class="hero" id="top" aria-label="{{ strings.hero }}">
+  <div class="behind" aria-hidden="true">
+    <div class="edge e3"></div><div class="edge e2"></div><div class="edge e1"></div>
+    {{#if page.topDark}}<p class="h1 darkh1">{{{ page.html.topDark }}}</p>{{/if}}
+    <div class="ads">
+{{> ads}}
+    </div>
+    <div class="perch"></div>
+    {{#if page.topNote}}<p class="note">{{{ page.html.topNote }}}</p>{{/if}}
+  </div>
+  <div class="lit" id="lit">
+    {{> light}}
+    <div class="perch" aria-hidden="true"></div>
+    <div class="copy">
+      <h1 class="h1">{{{ page.html.topHeading }}}</h1>
+      <p class="lead">{{{ page.html.topText }}}</p>
+      <p class="cta">{{> store-button}}{{#if page.topLink}}<a class="quiet" href="/how-it-works/">{{{ page.html.topLink }}}</a>{{/if}}</p>
+      {{#if page.topPrice}}<p class="price-line">{{{ page.html.topPrice }}}</p>{{/if}}
+    </div>
+  </div>
+  <label class="sr light" for="light">{{ strings.slider }}</label>
+  <input class="light" id="light" type="range" min="0" max="100" step="5" value="100" aria-orientation="vertical" aria-valuetext="{{ strings.hero }}">
+  <div class="grab" id="grab">{{> fly-slide}}</div>
+  <p class="hint" id="hint" data-hello="{{ page.friendHello }}" data-after="{{ page.friendAfter }}" data-back="{{ page.friendBack }}">{{ page.topHint }}</p>
+</section>
+
+<section class="glance">
+  <div class="wrap split">
+    <h2>{{{ page.html.glanceHeading }}}</h2>
+    {{#if page.glanceText}}<p class="lead">{{{ page.html.glanceText }}}</p>{{/if}}
+  </div>
+  <div class="trip">{{#each collections.states as state}}
+    <article class="state {{ state.picture }}">
+      {{> light}}
+      <div class="perch" aria-hidden="true"></div>
+      {{#if state.is.on}}{{> fly-on}}{{/if}}{{#if state.is.paused}}{{> fly-paused}}{{/if}}{{#if state.is.off}}{{> fly-off}}{{/if}}
+      <div class="say"><h3><span>{{{ state.html.before }}}</span> <strong class="w-{{ state.picture }}">{{{ state.html.title }}}</strong></h3>{{{ state.content }}}</div>
+    </article>{{/each}}
+  </div>
+</section>
+
+<section class="blocks" id="blocks">
+  <div class="wrap">
+    <h2>{{{ page.html.blocksHeading }}}</h2>
+    <div class="stemlist">
+      <div class="perch" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <ul>{{#each collections.kinds as kind}}
+        <li><h3>{{{ kind.html.title }}}</h3>{{{ kind.content }}}<div class="peek" aria-hidden="true">{{#if kind.is.sale}}{{> ad-sale}}{{/if}}{{#if kind.is.eye}}{{> ad-eye}}{{/if}}{{#if kind.is.virus}}{{> ad-virus}}{{/if}}{{#if kind.is.blank}}{{> ad-blank}}{{/if}}</div></li>{{/each}}
+      </ul>
+    </div>
+    <div class="limits">
+      {{#if page.limitsHeading}}<h3>{{{ page.html.limitsHeading }}}</h3>{{/if}}
+      {{#if page.limitsText}}<p>{{{ page.html.limitsText }}}</p>{{/if}}
+      {{#if page.limitsMore}}<p>{{{ page.html.limitsMore }}}</p>{{/if}}
+    </div>
+  </div>
+</section>
+
+<section class="fix">
+  <div class="wrap three">
+    <div class="a">
+      <h2>{{{ page.html.fixHeading }}}</h2>
+      {{#if page.fixAnswer}}<h3>{{{ page.html.fixAnswer }}}</h3>{{/if}}
+      {{#if page.fixText}}<p>{{{ page.html.fixText }}}</p>{{/if}}
+    </div>
+{{> phone}}
+    <div class="b">
+      {{#if page.breakHeading}}<h3>{{{ page.html.breakHeading }}}</h3>{{/if}}
+      {{#if page.breakText}}<p>{{{ page.html.breakText }}}</p>{{/if}}
+      {{#if page.breakMore}}<p>{{{ page.html.breakMore }}}</p>{{/if}}
+    </div>
+  </div>
+</section>
+
+<section class="maker" id="make">
+  <div class="wrap two">
+    <div>
+      <h2>{{{ page.html.makerHeading }}}</h2>
+      {{#if page.makerText}}<p class="lead">{{{ page.html.makerText }}}</p>{{/if}}
+      <form id="make-form" data-share="{{ page.makerShare }}" data-copied="{{ page.makerCopied }}" data-empty="{{ page.makerEmpty }}">
+        <label for="word">{{{ page.html.makerLabel }}}</label>
+        <div class="row"><input id="word" maxlength="24" value="{{ page.makerWord }}" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-describedby="made"><button class="btn lampbtn" type="submit">{{ page.makerButton }}</button></div>
+        <p class="small" id="made" role="status">{{{ page.html.makerNote }}}</p>
+      </form>
+    </div>
+    <div class="ad friend demo" id="demo" aria-hidden="true"><b class="xl">{{ page.loudWord }}</b><b class="m">{{ page.loudWord }}. AGAIN.</b><i>MORE</i><span class="by">Made by a visitor, not by Phosphor.</span></div>
+  </div>
+</section>
+
+<section class="privacy" id="privacy">
+  <div class="wrap">
+    <h2 id="how">{{{ page.html.watchHeading }}}</h2>
+    {{#if page.watchText}}<p class="lead">{{{ page.html.watchText }}}</p>{{/if}}
+  </div>
+  {{> wire}}
+  <div class="wrap">
+    <div class="who">{{#each collections.knows as one}}
+      <div><h3>{{{ one.html.title }}}</h3>{{{ one.content }}}</div>{{/each}}
+    </div>
+    {{#if page.watchFacts}}<p class="facts">{{{ page.html.watchFacts }}}{{#if page.watchLink}} <a href="/how-it-works/">{{{ page.html.watchLink }}}</a>{{/if}}</p>{{else}}{{#if page.watchLink}}<p class="facts"><a href="/how-it-works/">{{{ page.html.watchLink }}}</a></p>{{/if}}{{/if}}
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="wrap" id="pricing">
+    <p class="pre">{{{ page.html.priceBefore }}}</p>
+    <h2 class="amount">{{ data.facts.yearlyPrice }} <span>{{{ page.html.priceFor }}}</span></h2>
+    {{#if page.priceText}}<p class="lead">{{{ page.html.priceText }}}</p>{{/if}}
+    <ol class="time">{{#each collections.days as day}}
+      <li><b>{{{ day.html.title }}}</b><span>{{{ day.line }}}</span></li>{{/each}}
+    </ol>
+    <p class="cta">{{> store-button}}</p>
+    {{#if page.priceSmall}}<p class="small">{{{ page.html.priceSmall }}}</p>{{/if}}
+  </div>
+</section>
+
+<section class="qa" id="faq">
+  <div class="wrap">
+    <h2>{{{ page.html.questionsHeading }}}</h2>
+    <div class="list">{{#each data.show.questions as column}}
+      <div>{{#each column.list as question}}
+        <details{{#if question.first}} open{{/if}}>
+          <summary>{{{ question.html.title }}}</summary>
+          {{{ question.content }}}
+        </details>{{/each}}
+      </div>{{/each}}
+    </div>
+    {{#if page.questionsAfter}}<p class="lead">{{{ page.html.questionsAfter }}}</p>{{/if}}
+  </div>
+</section>
+
+<div class="end">
+  <div class="wrap"><div class="space"><p>{{{ page.html.endText }}}</p></div></div>
+</div>
+
+</main>
