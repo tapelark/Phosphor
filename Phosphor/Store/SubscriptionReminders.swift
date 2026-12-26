@@ -1,5 +1,6 @@
 import Foundation
 import os
+import PhosphorShared
 import StoreKit
 import UserNotifications
 
@@ -11,6 +12,9 @@ enum SubscriptionReminders {
 
     private static let endingID = "subscription-ending"
     private static let pausedID = "protection-paused"
+
+    private static let endedTitle = "Protection is off"
+    private static let endedBody = "Your plan ended, so nothing is being blocked."
 
     /// How long before the end of a trial or subscription the first reminder comes:
     /// 2 days, or 2/7 of a shorter period. Real periods are a week or longer, so this
@@ -25,6 +29,7 @@ enum SubscriptionReminders {
 
     /// Shows Phosphor's notifications while the app is open too; by default iOS drops
     /// them silently, and a trial reminder should not vanish because the app was in front.
+    /// The end of a pause is the exception: an open app switches the filter back on itself.
     static let presenter = ForegroundPresenter()
 
     final class ForegroundPresenter: NSObject, UNUserNotificationCenterDelegate, Sendable {
@@ -32,7 +37,7 @@ enum SubscriptionReminders {
             _ center: UNUserNotificationCenter,
             willPresent notification: UNNotification
         ) async -> UNNotificationPresentationOptions {
-            [.banner, .list, .sound]
+            notification.request.identifier == PauseReminder.id ? [] : [.banner, .list, .sound]
         }
     }
 
@@ -55,44 +60,36 @@ enum SubscriptionReminders {
             && entitlement.offer?.paymentMode == .freeTrial
         let willRenew = await willAutoRenew(entitlement)
         logger.notice("Planning reminders for \(entitlement.id): trial \(isTrial) (offer \(String(describing: entitlement.offer?.type), privacy: .public), \(String(describing: entitlement.offer?.paymentMode), privacy: .public)), renews \(willRenew), ends \(expiration.description, privacy: .public)")
-        let endDate = expiration.formatted(date: .abbreviated, time: .omitted)
         let reminderDate = expiration.addingTimeInterval(-leadTime(for: entitlement, expiration: expiration))
+        let endDate = expiration.dayText(from: reminderDate)
 
         if willRenew {
             // A paid subscription that renews needs no reminder; a trial about to turn
             // into a charge does.
-            guard isTrial else { return }
+            guard isTrial, FreeDaysReminder.isWanted else { return }
             let price = await priceText(for: entitlement.productID)
             await schedule(
                 endingID,
                 at: reminderDate,
-                title: "Your free trial ends in 2 days",
-                body: "Phosphor Premium then renews at \(price) on \(endDate). To avoid being charged, cancel before then in Settings › Apple Account › Subscriptions."
+                title: "Your free days end in 2 days",
+                body: "From \(endDate), \(price.map { "Phosphor is \($0)" } ?? "you pay for Phosphor"). To pay nothing, cancel today in Settings > Apple Account > Subscriptions."
             )
         } else {
-            await schedule(
-                endingID,
-                at: reminderDate,
-                title: isTrial ? "Your free trial ends in 2 days" : "Phosphor Premium ends in 2 days",
-                body: "Filtering pauses on \(endDate). Renew in Phosphor to keep protection on."
-            )
-            await schedule(
-                pausedID,
-                at: expiration,
-                title: "Protection paused",
-                body: "Phosphor Premium has ended, so filtering is paused. Open Phosphor to renew and resume."
-            )
+            if !isTrial || FreeDaysReminder.isWanted {
+                await schedule(
+                    endingID,
+                    at: reminderDate,
+                    title: "Phosphor stops in 2 days",
+                    body: "Blocking ends on \(endDate). Open Phosphor if you\u{2019}d like to keep it."
+                )
+            }
+            await schedule(pausedID, at: expiration, title: endedTitle, body: endedBody)
         }
     }
 
     /// Sent when the app finds access gone and switches the filter off.
     static func notifyPaused() async {
-        await schedule(
-            pausedID,
-            at: nil,
-            title: "Protection paused",
-            body: "Filtering is paused because Phosphor Premium is not active. Open Phosphor to resume."
-        )
+        await schedule(pausedID, at: nil, title: endedTitle, body: endedBody)
     }
 
     // MARK: - Helpers
@@ -104,10 +101,8 @@ enum SubscriptionReminders {
         return renewal.willAutoRenew
     }
 
-    private static func priceText(for productID: String) async -> String {
-        guard let product = try? await Product.products(for: [productID]).first else {
-            return "the regular price"
-        }
+    private static func priceText(for productID: String) async -> String? {
+        guard let product = try? await Product.products(for: [productID]).first else { return nil }
         switch product.subscription?.subscriptionPeriod.unit {
         case .year: return "\(product.displayPrice) a year"
         case .month: return "\(product.displayPrice) a month"

@@ -1,0 +1,161 @@
+/* Phosphor colours, type, space and motion for the website. The app uses the same names in camel case.
+   Fonts are served from this site. Their licences are next to them, in fonts/. */
+@font-face { font-family: "Bagel Fat One"; src: url("fonts/BagelFatOne-Latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("fonts/Figtree-Latin.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+
+  /* Fixed: the firefly and the brand. The same in light and dark. */
+  --lamp: #FFC833;
+  --glow: #FFB81C;
+  --butter: #FFF0B0;
+  --raspberry: #D6336C;
+  --ink: #2E1126;
+  --night: #210B1C;
+  --petal: #FFE9E6;
+  --perch-petal: #FFDFDF;
+
+  /* Grounds: one per state */
+  --ground-on: #FFC833;
+  --ground-starting: #FBDCA0;
+  --ground-paused: #EDB3C4;
+  --ground-off: #E4D3DB;
+  --halo-starting: #FFF0C8;
+  --halo-paused: #F6CFD9;
+  --halo-off: #EFE4E9;
+
+  /* Light: one ring per kind of thing that is blocked, inside out */
+  --ring-1: #FFF0B0;
+  --ring-2: #FFE48F;
+  --ring-3: #FFDA6A;
+  --ring-4: #FFD04E;
+
+  /* Pages and surfaces */
+  --page: #FFECEB;
+  --paper: #FFF8F5;
+  --surface: #FFFFFF;
+  --panel: #FFECEB;
+  --line: #E8C6CC;
+
+  /* Text */
+  --text: #2E1126;
+  --text-2: #6E3E58;
+  --word: #2E1126;
+  --word-dim: #2E1126;
+  --accent: #9E1B4B;
+
+  /* Controls */
+  --button: #2E1126;
+  --button-text: #FFC833;
+  --button-2: rgb(255 255 255 / .52);
+  --button-2-line: rgb(255 255 255 / .75);
+  --control-line: #8B6A7C;
+  --switch-on: #2E1126;
+  --switch-off: #8B6A7C;
+
+  /* Perch (the stem of the p) */
+  --perch: #2E1126;
+  --perch-mark: #8A677D;
+  --perch-ring: #B08DA2;
+  --perch-fill: #FFC833;
+
+  /* Firefly when it is not lit */
+  --ember: #D9782A;
+  --off-head: #54394D;
+  --off-lid: #C3A9B8;
+  --off-lamp: #B79DB0;
+
+  /* Behind the light, where the made-up ads live */
+  --dark: #210B1C;
+  --edge-1: #D6336C;
+  --edge-2: #8E2450;
+  --edge-3: #5A1A3C;
+
+  /* Type */
+  --font-big: "Bagel Fat One", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-ad: Impact, "HelveticaNeue-CondensedBlack", Haettenschweiler, "Roboto Condensed", "Arial Narrow Bold", "Arial Black", sans-serif; /* made-up ads only */
+  --size-poster: clamp(3.5rem, 10.2vw, 10.25rem);
+  --size-title: clamp(2.75rem, 7vw, 6.5rem);
+  --size-name: clamp(2.125rem, 4.9vw, 4.5rem);
+  --size-heading: clamp(1.5rem, 2.1vw, 1.875rem);
+  --size-lead: clamp(1.1875rem, 1.6vw, 1.4375rem);
+  --size-text: 1.125rem;
+  --size-small: .9375rem;
+
+  /* Space: 4 px steps */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 72px; --space-9: 112px; --space-10: 160px;
+  --gutter: max(clamp(20px, 6.6vw, 96px), 50vw - 720px); /* content is 1248 px wide at most */
+
+  /* Shape. Phosphor is round, ads are square. */
+  --radius-ad: 0px;
+  --radius-field: 26px;
+  --radius-panel: 38px;
+  --radius-pill: 999px;
+
+  /* Elevation: only things that float over content */
+  --shadow-float: 0 6px 22px rgb(46 17 38 / .13);
+  --shadow-sheet: 0 18px 60px rgb(46 17 38 / .32);
+
+  /* Motion */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-settle: cubic-bezier(.34, 1.36, .64, 1);
+  --t-quick: 160ms;
+  --t-move: 420ms;
+  --t-light: 700ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground-on: #210B1C;
+    --ground-starting: #2A101F;
+    --ground-paused: #2B1026;
+    --ground-off: #180915;
+    --halo-starting: #A83A5E;
+    --halo-paused: #6E2C4F;
+    --halo-off: #2C1626;
+
+    --ring-1: #D6336C;
+    --ring-2: #8E2450;
+    --ring-3: #5A1A3C;
+    --ring-4: #3A1230;
+
+    --page: #210B1C;
+    --paper: #180915;
+    --surface: #3A1932;
+    --panel: #2E1227;
+    --line: #573049;
+
+    --text: #FFE9E6;
+    --text-2: #E0AEBE;
+    --word: #FFC833;
+    --word-dim: #FFE9E6;
+    --accent: #FFC833;
+
+    --button: #FFC833;
+    --button-text: #2E1126;
+    --button-2: rgb(255 223 223 / .15);
+    --button-2-line: rgb(255 223 223 / .22);
+    --control-line: #A98299;
+    --switch-on: #E2467A;
+    --switch-off: #8C6A7F;
+
+    --perch: #FFDFDF;
+    --perch-mark: #A8607C;
+    --perch-ring: #A8607C;
+    --perch-fill: #D6336C;
+
+    --off-lid: #9C7F91;
+    --off-lamp: #7F6276;
+
+    --dark: #0F040C;
+    --shadow-float: 0 6px 22px rgb(0 0 0 / .35);
+    --shadow-sheet: 0 18px 60px rgb(0 0 0 / .5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-move: 200ms; --t-light: 200ms; --ease-settle: linear; }
+}

@@ -42,6 +42,10 @@
 	</dict>
 	<key>PIRAuthenticationToken</key>
 	<string>$(PIR_AUTH_TOKEN)</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>BagelFatOne-Latin.ttf</string>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -54,7 +58,10 @@
 		<string>fetch</string>
 	</array>
 	<key>UILaunchScreen</key>
-	<dict/>
+	<dict>
+		<key>UIColorName</key>
+		<string>groundOn</string>
+	</dict>
 	<key>UIRequiresFullScreen</key>
 	<false/>
 	<key>UISupportedInterfaceOrientations</key>

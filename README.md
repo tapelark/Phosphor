@@ -7,10 +7,16 @@
 Phosphor blocks ads, trackers, malware, and adult content across Safari, in-app browsers, and URLSession-based apps. It uses Apple's Private Information Retrieval (PIR) with homomorphic encryption so **the app never sees the URLs you visit**.
 
 <p align="center">
-  <img src="screenshots/readme/01-welcome.png" width="200" alt="Welcome screen: blocks ads everywhere, sees nothing">
-  <img src="screenshots/readme/02-setup.png" width="200" alt="Setup: what turning on the filter grants">
-  <img src="screenshots/readme/03-lists.png" width="200" alt="Lists: five built-in filter lists">
-  <img src="screenshots/readme/04-settings.png" width="200" alt="Settings: pause filtering with one tap">
+  <img src="screenshots/readme/01-home.png" width="200" alt="Light on. Ads off. Home says Protection is on, and a firefly sits at the top of a thick stem, so the two make a letter p.">
+  <img src="screenshots/readme/02-check.png" width="200" alt="Page not loading? Check it. Check a site says that a made-up address is blocked, by which list, and how to allow it.">
+  <img src="screenshots/readme/03-lists.png" width="200" alt="No VPN. No account. Four switches. What to block, with a switch each for ads, trackers, dangerous sites and adult sites.">
+  <img src="screenshots/readme/04-paused.png" width="200" alt="Want a break? It naps. Home says Protection is paused, with 17 minutes left. The firefly sleeps at the bottom of the stem.">
+</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="screenshots/readme/05-ipad-dark.png">
+    <img src="screenshots/readme/05-ipad.png" width="640" alt="Phosphor on iPad: Home on the left; checking a site, what to block and the allowed sites on the right.">
+  </picture>
 </p>
 
 ## Status
@@ -39,17 +45,19 @@ URL Request → On-Device Bloom Filter → (miss) → Allow immediately
 ## Features
 
 - **5 built-in filter lists** — Ads (Peter Lowe, StevenBlack hosts), Trackers (EasyPrivacy), Malware (URLhaus), Adult Content (StevenBlack) — 159K+ domains. The lists come with the app and change with app updates, because a domain is blocked only when the PIR server has it too
-- **Allowed domains** — Unblock a domain that is on a list
-- **Dashboard** — Filter status, active lists and rules loaded. iOS does not tell apps which URLs it blocked, so there are no per-block statistics
-- **Pause filtering** — 15 minutes, 1 hour, or until tomorrow
-- **Export/import** — Save which lists are on as JSON
+- **Four switches** — Ads, trackers, dangerous sites and adult sites, each on or off
+- **Check a site** — Type an address to see if it is blocked and by which list, and allow it from there. iOS does not tell apps which URLs it blocked, so there are no per-block statistics
+- **Always allowed** — Sites that load even if they are on a list
+- **Pause** — 15 minutes, 1 hour, or the rest of today. Opening the app after that starts the filter again
+- **Save your choices** — Switches and allowed sites, to and from a JSON file
+- **iPad layout** — Home and everything you can change side by side, in light and dark
 - **Zero telemetry** — No analytics SDKs, no crash reporters, nothing phones home
 - **Accessibility** — Full VoiceOver support, Dynamic Type up to AX5, WCAG AA contrast
 
 ## Requirements
 
 - **iOS 26.0+** (iPhone and iPad)
-- **Xcode 26+** with iOS 26 SDK
+- **Xcode 27+** with the iOS 27 SDK (the app itself runs on iOS 26 and later)
 - **Apple Developer account** (organization account required per Guideline 5.4 for NetworkExtension entitlements)
 
 ## Install
@@ -114,13 +122,15 @@ swift test
 Phosphor/
 ├── project.yml                     # XcodeGen project definition
 ├── Phosphor/                       # Main app target (SwiftUI)
-│   ├── PhosphorApp.swift           # Entry point, onboarding gate, bundled list import
-│   ├── ContentView.swift           # TabView: Dashboard / Lists / Settings
-│   ├── FilterManagerService.swift  # NEURLFilterManager wrapper
-│   ├── ViewModels/                 # Observable models
-│   ├── Views/                      # SwiftUI views
-│   ├── Theme/                      # Colors, materials, animation constants
-│   └── Resources/                  # Assets, string catalog, bundled filter lists
+│   ├── PhosphorApp.swift           # Entry point, scene and background tasks
+│   ├── Model/                      # AppModel: the one observable model all screens share
+│   ├── Shell/                      # Root view, navigation, one or two panes
+│   ├── Screens/                    # Home, What to block, Check a site, setup, plans, Settings
+│   ├── Design/                     # Firefly, big text, buttons, rows, spacing, motion
+│   ├── Store/                      # StoreKit 2 plan, gate and reminders
+│   ├── Debug/                      # Demo states for screenshots (debug builds only)
+│   ├── Filter*.swift               # Pause, refresh, probe and parsing around NEURLFilterManager
+│   └── Resources/                  # Assets, font, string catalog, bundled filter lists
 ├── PhosphorFilterExtension/        # Network Extension target
 │   └── FilterControlProvider.swift # NEURLFilterControlProvider — Bloom filter serving
 ├── PhosphorShared/                 # Local Swift package (shared by app + extension)

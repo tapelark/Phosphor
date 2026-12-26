@@ -1,89 +1,124 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-release="soon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support — Phosphor</title>
-<meta name="description" content="Help for Phosphor: email support, GitHub issues, and answers to the questions people ask most.">
-<meta name="theme-color" content="#0b0908">
-<link rel="canonical" href="https://phosphor.online/support.html">
+<title>Help · Phosphor</title>
+<meta name="description" content="Help with Phosphor: a site isn’t working, ads are still showing, protection won’t start, or you want to cancel or restore a plan.">
+<link rel="canonical" href="https://phosphor.online/support">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Phosphor">
 <meta property="og:url" content="https://phosphor.online/support">
-<meta property="og:title" content="Support — Phosphor">
-<meta property="og:description" content="Email support, GitHub issues, and answers to the questions people ask most.">
+<meta property="og:title" content="Help · Phosphor">
+<meta property="og:description" content="Help with Phosphor: a site isn’t working, ads are still showing, protection won’t start, or you want to cancel or restore a plan.">
 <meta property="og:image" content="https://phosphor.online/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The letter p with a small firefly in it, and the words: Light on. Ads off.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Help · Phosphor">
+<meta name="twitter:description" content="Help with Phosphor: a site isn’t working, ads are still showing, protection won’t start, or you want to cancel or restore a plan.">
+<meta name="twitter:image" content="https://phosphor.online/og.png">
+<meta name="theme-color" content="#FFF8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#180915" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/BagelFatOne-Latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Figtree-Latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="wordmark" href="index.html">
-      <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><circle cx="38" cy="22" r="15" fill="#39ff7a" opacity=".16"/><rect x="16" y="12" width="10" height="40" rx="5" fill="#f6f3ee"/><circle cx="38" cy="22" r="10" fill="#39ff7a"/></svg>
-      <span>phosphor</span>
-    </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="support.html" aria-current="page">Support</a>
-    </nav>
-  </div>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <a class="logo" href="./"><picture><source srcset="assets/brand/logo-wordmark-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/brand/logo-wordmark-small.svg" width="190" height="42" alt="Phosphor, home page"></picture></a>
+  <nav aria-label="Main">
+    <a href="how-it-works.html">How it works</a>
+    <a class="price-link" href="./#price">Price</a>
+    <a href="support.html" aria-current="page">Help</a>
+  </nav>
 </header>
 
-<main class="page">
-  <p class="eyebrow">Help</p>
-  <h1 class="h-page" style="margin-bottom:40px">Support</h1>
+<main id="main" class="doc" tabindex="-1">
+  <div class="col">
+    <h1>How can we help?</h1>
+    <ul class="jump">
+      <li><a href="#site">A site isn’t working</a></li>
+      <li><a href="#ads">Ads are still showing</a></li>
+      <li><a href="#start">Protection won’t start</a></li>
+      <li><a href="#plan">Cancel or restore a plan</a></li>
+    </ul>
 
-  <div class="contact-cards">
-    <a class="card card--lift" href="mailto:support@phosphor.online">
-      <span class="icon-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span>
-      <span><span class="h-card" style="display:block">Email support</span><span style="display:block;font-size:15px;line-height:1.5;color:var(--ink-300);margin-top:6px">For questions, issues, or feedback:</span></span>
-      <span class="addr">support@phosphor.online</span>
-    </a>
-    <a class="card card--lift" href="https://github.com/victorantos/Phosphor/issues">
-      <span class="icon-badge icon-badge--neutral"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
-      <span><span class="h-card" style="display:block">GitHub issues</span><span style="display:block;font-size:15px;line-height:1.5;color:var(--ink-300);margin-top:6px">Report bugs or request features:</span></span>
-      <span class="addr">github.com/victorantos/Phosphor/issues</span>
-    </a>
-  </div>
+    <section>
+      <h2 id="site">A site isn’t working</h2>
+      <ol>
+        <li>Open Phosphor and tap <b>Check a site</b>.</li>
+        <li>Type the address of the site.</li>
+        <li>If it says <b>Blocked</b>, tap <b>Allow this site</b>.</li>
+        <li>Close Safari, or the app you were using, and open it again.</li>
+      </ol>
+      <p>If it says <b>Not blocked</b>, something else on the page may be blocked. On Home, tap <b>Pause</b>, choose <b>15 minutes</b> and try the page again. Open Phosphor after the pause to start protection again.</p>
+    </section>
 
-  <p class="eyebrow">FAQ</p>
-  <div>
-    <div class="qa">
-      <h3>How does Phosphor protect my privacy?</h3>
-      <p>Phosphor uses Apple's Private Information Retrieval (PIR) with homomorphic encryption. URLs are checked locally on your device. For potential matches, encrypted queries go through Apple's relay. Neither the app, our server, nor Apple can see which URLs you visit.</p>
-    </div>
-    <div class="qa">
-      <h3>Why does the filter show as "Invalid" or "Not Active"?</h3>
-      <p>The URL filter requires Apple's OHTTP relay approval and a stable internet connection to our PIR server. If the filter shows as invalid, try: (1) Delete and reinstall the app, (2) Restart your device, (3) Check that you have an active subscription.</p>
-    </div>
-    <div class="qa">
-      <h3>How do I cancel my subscription?</h3>
-      <p>Go to Settings &gt; [Your Name] &gt; Subscriptions &gt; Phosphor &gt; Cancel Subscription. You'll continue to have access until the end of your billing period.</p>
-    </div>
-    <div class="qa">
-      <h3>Does Phosphor work with all apps?</h3>
-      <p>Phosphor filters URLs across Safari, in-app browsers (WebKit), and apps using URLSession. Some apps using custom networking stacks may not be filtered.</p>
-    </div>
+    <section>
+      <h2 id="ads">Ads are still showing</h2>
+      <ol>
+        <li>Open Phosphor. Home should say <b>Protection is on.</b> If it doesn’t, read <a href="#start">Protection won’t start</a>.</li>
+        <li>Go to <b>Blocking</b> and check that <b>Ads</b> is switched on. On iPad, look under <b>What to block</b>.</li>
+        <li>Close Safari, or the app with the ads, and open it again. Changes reach an app the next time you open it.</li>
+      </ol>
+      <p>Some ads get through all the same: ads that come from the same address as the page, most ads inside videos, and ads in apps that do their own networking.</p>
+    </section>
+
+    <section>
+      <h2 id="start">Protection won’t start</h2>
+      <ol>
+        <li>Give it a few minutes. The first start takes a while, and so does every start after a pause. You don’t have to wait in the app.</li>
+        <li>Check that you’re online.</li>
+        <li>Open Phosphor and tap the button on Home. It is the next step: <b>Turn on</b>, <b>Turn back on</b>, <b>See plans</b>, <b>Finish setting up</b> or <b>Try again</b>.</li>
+        <li>If Home says <b>stuck</b>, tap <b>Open Settings</b>, turn Phosphor on there, then come back. Or tap <b>Ask again</b> and say yes when iOS asks.</li>
+        <li>If starting takes too long, Home shows <b>Start again</b>. Tap it. If that doesn’t help, restart your iPhone or iPad.</li>
+        <li>Still not on? In Phosphor’s <b>Settings</b>, tap <b>Show setup again</b> and go through it once more. That sets protection up afresh.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 id="plan">Cancel or restore a plan</h2>
+      <h3>To cancel</h3>
+      <ol>
+        <li>Open the Settings app on your iPhone or iPad and tap your name.</li>
+        <li>Tap <b>Subscriptions</b>, then <b>Phosphor</b>.</li>
+        <li>Cancel there, at least 24 hours before your plan renews or your free days end.</li>
+      </ol>
+      <p>You keep Phosphor until the end of the time you’ve paid for.</p>
+      <h3>To restore</h3>
+      <ol>
+        <li>Open Phosphor and go to <b>Settings</b>.</li>
+        <li>Tap <b>Restore purchase</b>.</li>
+      </ol>
+      <p>If it finds no plan, sign in to the App Store with the Apple Account that paid, then try again.</p>
+    </section>
+
+    <section>
+      <h2 id="contact">Still stuck?</h2>
+      <p>Write to <a href="mailto:support@phosphor.online">support@phosphor.online</a>. Please don’t send us addresses you’d rather keep private.</p>
+      <p>Found a bug? You can also report it <a href="https://github.com/victorantos/Phosphor/issues">on GitHub</a>, where everyone can read it.</p>
+    </section>
   </div>
 </main>
-
-<footer class="site-footer site-footer--slim">
-  <div class="wrap">
+<footer>
+  <div class="wrap foot">
+    <img src="assets/brand/logo-wordmark-dark.svg" width="235" height="52" alt="Phosphor">
     <nav aria-label="Footer">
-      <a href="index.html">Home</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="support.html" aria-current="page">Help</a>
+      <a href="press.html">Press</a>
       <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Service</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="https://github.com/victorantos/Phosphor">Source code</a>
     </nav>
-    <span>© 2026 Phosphor</span>
+    <p>For iPhone with iOS 26 and iPad with iPadOS 26, or later.<br>© 2026 Phosphor</p>
   </div>
 </footer>
 

@@ -1,36 +1,61 @@
 #!/bin/bash
-# Renders the App Store screenshots (iPhone 6.5" 1242x2688, iPad 13" 2064x2752) from the raw Simulator
-# captures in raw/. Capture those with the debug-only screenshot mode:
-#   SIMCTL_CHILD_PHOSPHOR_ASSUME_SUBSCRIBED=1 SIMCTL_CHILD_PHOSPHOR_SCREENSHOT=<screen> \
-#     xcrun simctl launch --terminate-running-process <sim> com.nestclaw.phosphor
-#   xcrun simctl io <sim> screenshot raw/<screen>.png
-# with <screen> one of welcome, setup, lists, settings; iPad captures go to raw/ipad-<screen>.png.
-# Usage: render.sh [screen...] renders only those screens, all of them by default.
+# Draws the App Store screenshots from template.html and the captures in raw/ (see capture.sh).
+#
+#   render.sh                  all of them, in every size, and the pictures in the README
+#   render.sh <name> ...       only these, for example iphone-1-on
+#
+# They go to out/<device>-<size>/. The order in the names is the order in the App Store.
+#   iphone-1206x2622   "iPhone with Dynamic Island (medium display)", the size Apple requires
+#   iphone-1242x2688   "iPhone with Face ID (large display)", which Apple also scales for the biggest iPhones
+#   ipad-2064x2752     "iPad 13-inch display", the size Apple requires
+# Sizes checked on 2026-12-26 at
+# https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/
+# iPhone Duo pictures are required from April 2027 for apps built with the iOS 27.1 SDK.
+#
+# Rules for the words: at most six, one joke at most. No prices, no numbers of anything blocked, no
+# "all ads", "every app", "best" or "first": App Review reads these too. A site in a picture is a
+# made-up one that ends in .example.
 set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
-OUT="$DIR/out"
+README="$DIR/../../screenshots/readme"
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
-mkdir -p "$OUT"
-ONLY=" $* "
-wanted() { [ "$ONLY" = "  " ] || [[ "$ONLY" == *" $1 "* ]]; }
-n=1
-for shot in welcome setup lists settings; do
-  wanted "$shot" || { n=$((n+1)); continue; }
-  "$CHROME" --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
-    --allow-file-access-from-files --virtual-time-budget=5000 \
-    --window-size=1242,2688 --screenshot="$OUT/0$n-$shot.png" \
-    "file://$DIR/template.html?shot=$shot" >/dev/null 2>&1
-  echo "out/0$n-$shot.png"
-  n=$((n+1))
-done
-# iPad 13" (2064x2752), from raw/ipad-<screen>.png captured on the iPad Pro 13-inch Simulator.
-n=1
-for shot in lists settings; do
-  wanted "$shot" || { n=$((n+1)); continue; }
-  "$CHROME" --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
-    --allow-file-access-from-files --virtual-time-budget=5000 \
-    --window-size=2064,2752 --screenshot="$OUT/ipad-0$n-$shot.png" \
-    "file://$DIR/template.html?shot=$shot&device=ipad" >/dev/null 2>&1
-  echo "out/ipad-0$n-$shot.png"
-  n=$((n+1))
-done
+PROFILE="$(mktemp -d)"
+trap 'rm -rf "$PROFILE"' EXIT
+
+wanted() { [ -z "$ONLY" ] || [[ " $ONLY " == *" $1 "* ]]; }
+ONLY="$*"
+
+draw() { # name, width, height, file
+  "$CHROME" --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --user-data-dir="$PROFILE" \
+    --allow-file-access-from-files --default-background-color=00000000 --virtual-time-budget=10000 \
+    --window-size="$2,$3" --screenshot="$4" "file://$DIR/template.html?shot=$1&w=$2&h=$3" >/dev/null 2>&1 </dev/null
+  echo "$(basename "$(dirname "$4")")/$(basename "$4")"
+}
+
+names="$(perl -ne 'print "$1 $2\n" if /^    "([\w-]+)":\s*\{ image: "([\w-]+)"/' "$DIR/template.html")"
+
+while read -r name image <&3; do
+  wanted "$name" || continue
+  [ -f "$DIR/raw/$image.png" ] || { echo "raw/$image.png is missing. Run capture.sh first." >&2; exit 1; }
+  device="${name%%-*}"
+  case $device in
+    iphone) sizes="1206x2622 1242x2688";;
+    ipad)   sizes="2064x2752";;
+    readme) draw "$name" 1280 970 "$README/05-${name#readme-}.png"; continue;;
+  esac
+  for size in $sizes; do
+    mkdir -p "$DIR/out/$device-$size"
+    draw "$name" "${size%x*}" "${size#*x}" "$DIR/out/$device-$size/${name#*-}.png"
+  done
+done 3<<<"$names"
+
+while read -r name file; do
+  wanted "$name" || continue
+  sips --resampleWidth 600 "$DIR/out/iphone-1206x2622/${name#*-}.png" --out "$README/$file" >/dev/null
+  echo "readme/$file"
+done <<'END'
+iphone-1-on 01-home.png
+iphone-3-check 02-check.png
+iphone-2-choose 03-lists.png
+iphone-5-nap 04-paused.png
+END

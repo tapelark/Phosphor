@@ -1,20 +1,41 @@
 #!/bin/bash
-# Renders every asset in social.html (elements with data-file) to generated/*.png
-# using headless Chrome. Usage: website/assets/render.sh
+# Renders every asset in social.html (elements with data-file) to generated/*.png,
+# copies the link preview to website/og.png, and exports the logos in brand/ as PNG.
+# Uses headless Chrome. Needs macOS for Impact, the font of the made-up ads.
+# Usage: website/assets/render.sh [id ...]   (no ids: everything)
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 SRC="$DIR/social.html"
 OUT="$DIR/generated"
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
+PROFILE="$(mktemp -d)"
+trap 'rm -rf "$PROFILE"' EXIT
 
 mkdir -p "$OUT"
 
+shoot() { # query width height out.png
+  "$CHROME" --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
+    --user-data-dir="$PROFILE" --default-background-color=00000000 --virtual-time-budget=10000 --run-all-compositor-stages-before-draw \
+    --window-size="$2,$3" --screenshot="$4" "file://$SRC?$1" >/dev/null 2>&1 </dev/null
+  echo "$(basename "$4") ($2x$3)"
+}
+
 perl -ne 'print "$1 $2 $3 $4\n" if /id="([^"]+)" data-file="([^"]+)" style="width:(\d+)px;height:(\d+)px/' "$SRC" |
 while read -r id file w h; do
-  "$CHROME" --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
-    --default-background-color=00000000 --virtual-time-budget=10000 \
-    --window-size="$w,$h" --screenshot="$OUT/$file" \
-    "file://$SRC?only=$id" >/dev/null 2>&1
-  echo "$file (${w}x${h})"
+  if [ $# -gt 0 ] && [[ " $* " != *" $id "* ]]; then continue; fi
+  shoot "only=$id" "$w" "$h" "$OUT/$file"
+done
+
+[ -f "$OUT/og-1200x630.png" ] && cp "$OUT/og-1200x630.png" "$DIR/../og.png"
+
+[ $# -gt 0 ] && exit 0
+
+# The mark and the wordmark, transparent, for places that do not take SVG.
+for name in logo logo-dark logo-mono logo-wordmark logo-wordmark-raspberry logo-wordmark-dark logo-wordmark-mono; do
+  read -r vw vh < <(perl -ne 'print "$1 $2\n" if /viewBox="0 0 ([\d.]+) ([\d.]+)"/' "$DIR/brand/$name.svg")
+  for w in 1024 2048; do
+    h="$(perl -e 'use POSIX; print ceil($ARGV[0] * $ARGV[2] / $ARGV[1])' "$w" "$vw" "$vh")"
+    shoot "logo=$name.svg&w=$w" "$w" "$h" "$DIR/brand/$name-$w.png"
+  done
 done

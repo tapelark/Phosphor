@@ -41,6 +41,27 @@ public final class BundledListLoader: Sendable {
         return Set(entries.map(\.name))
     }
 
+    /// A list as it ships in the app.
+    struct BundledList {
+        let category: FilterCategory
+        let url: URL
+    }
+
+    static func bundledLists(in bundle: Bundle) -> [BundledList] {
+        func resource(_ name: String) -> URL? {
+            bundle.url(forResource: name, withExtension: "json", subdirectory: "BundledLists")
+                ?? bundle.url(forResource: name, withExtension: "json")
+        }
+        guard let manifest = resource("bundled-lists"),
+              let data = try? Data(contentsOf: manifest),
+              let entries = try? JSONDecoder().decode([BundledListManifestEntry].self, from: data)
+        else { return [] }
+        return entries.compactMap { entry in
+            resource((entry.filename as NSString).deletingPathExtension)
+                .map { BundledList(category: entry.category, url: $0) }
+        }
+    }
+
     /// Returns true if bundled lists have already been imported at the current version.
     public var hasImported: Bool {
         let stored = PhosphorConstants.sharedDefaults?.integer(forKey: Self.versionKey) ?? 0

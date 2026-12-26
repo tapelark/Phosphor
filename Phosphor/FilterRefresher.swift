@@ -19,6 +19,10 @@ enum FilterRefresher {
     /// reads `stopped` between attempts. Restarting again in that time starts it over.
     private static let restartCooldown: TimeInterval = 10 * 60
 
+    /// The filter is off for the moment between the two saves of a restart. Home must not
+    /// take that for protection being off.
+    private(set) static var isRestarting = false
+
     /// Call after the lists or their rules change. Changes made in quick succession,
     /// such as switching several lists, lead to a single restart.
     static func listsChanged() {
@@ -90,6 +94,8 @@ enum FilterRefresher {
     }
 
     private static func restart(reason: String) async {
+        isRestarting = true
+        defer { isRestarting = false }
         do {
             let manager = NEURLFilterManager.shared
             try await manager.loadFromPreferences()
@@ -109,6 +115,9 @@ enum FilterRefresher {
             }
 
             try await manager.loadFromPreferences()
+            // A pause that began in the meantime found the filter off already and had
+            // nothing to switch off. It must stay off.
+            guard !FilterPause.isActive else { return }
             manager.isEnabled = true
             try await manager.saveToPreferences()
             logger.info("Restarted the filter \(reason, privacy: .public)")

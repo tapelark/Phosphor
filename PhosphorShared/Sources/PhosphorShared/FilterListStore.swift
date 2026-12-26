@@ -201,6 +201,19 @@ public final class FilterListStore: Sendable {
         try saveRules(rules, for: &list)
     }
 
+    /// Switches the list of allowed domains on. Earlier versions had a switch for it. Now
+    /// there is none, and a list that was left off would show its domains as allowed while
+    /// they are blocked. Returns whether it was off.
+    @discardableResult
+    public func enableAllowedDomains() throws -> Bool {
+        var lists = try loadLists()
+        let off = lists.indices.filter { lists[$0].isAllowList && !lists[$0].isRetired && !lists[$0].isEnabled }
+        guard !off.isEmpty else { return false }
+        for index in off { lists[index].isEnabled = true }
+        try saveLists(lists)
+        return true
+    }
+
     // MARK: - Block Stats
 
     /// Load aggregate block statistics.
