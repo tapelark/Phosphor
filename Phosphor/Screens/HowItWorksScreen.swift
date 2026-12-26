@@ -72,7 +72,7 @@ struct HowItWorksScreen: View {
             .accessibilityValue(isCurious ? "Open" : "Closed")
             if isCurious {
                 VStack(alignment: .leading, spacing: Space.xxs) {
-                    Text("The first check is a Bloom filter. The sealed question is Private Information Retrieval with homomorphic encryption, sent over Oblivious HTTP. The blocking itself is done by iOS, through NEURLFilter. All our code is open, under the MIT licence.")
+                    Text("The first check is a Bloom filter. The sealed question is Private Information Retrieval with homomorphic encryption, sent over Oblivious HTTP. The blocking itself is done by iOS, through NEURLFilter. All our code is open for anyone to read.")
                         .foregroundStyle(.text)
                         .fixedSize(horizontal: false, vertical: true)
                     Link(destination: WebPage.source) { UnderlinedLabel("Read the code") }

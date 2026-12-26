@@ -1,7 +1,7 @@
 ---
 title: Terms of Service
 description: The terms that govern your use of Phosphor, including subscription, free features, service availability and acceptable use.
-date: 2026-10-01
+date: 2026-12-26
 ---
 
 These Terms of Service ("Terms") govern your use of the Phosphor application ("the app") and related services. By downloading, installing, or using Phosphor, you agree to these Terms.
@@ -56,7 +56,9 @@ You agree not to:
 
 ## 07 Intellectual Property
 
-Phosphor is open source under the MIT License. The source code is available at [github.com/tapelark/Phosphor](https://github.com/tapelark/Phosphor). The Phosphor name and branding are proprietary.
+The source code of Phosphor is available at [github.com/tapelark/Phosphor](https://github.com/tapelark/Phosphor). You may use it for non-commercial purposes under the [licence published there](https://github.com/tapelark/Phosphor/blob/main/LICENSE). Anything you make from it and give to others must credit Phosphor, with a link to phosphor.online or to the app in the App Store. Commercial use of the code needs our written permission.
+
+The Phosphor name, logo, app icon and firefly are ours and are not covered by that licence.
 
 ## 08 Disclaimer of Warranties
 

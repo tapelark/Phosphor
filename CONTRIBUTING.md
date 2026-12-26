@@ -78,4 +78,6 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for how the system works. Key things to k
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the [MIT License](LICENSE).
+Phosphor is licensed for noncommercial use, with credit: see [LICENSE](LICENSE). It is also a paid app, so contributions need a little more than that.
+
+By contributing, you confirm that the contribution is yours to give, and you give the owner of Phosphor a permanent, worldwide, free licence to use, change, publish and sell it, as part of Phosphor and under other licences. You keep the copyright in your contribution.
