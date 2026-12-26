@@ -1,0 +1,141 @@
+<main id="main" tabindex="-1">
+
+<section class="kit" aria-labelledby="title">
+  {{> light}}
+  <div class="perch" aria-hidden="true"></div>
+  {{> fly-look}}
+  <div class="open">
+    <h1 class="h1" id="title">{{{ page.html.topHeading }}}</h1>
+    {{#if page.topText}}<p class="lead">{{{ page.html.topText }}}</p>{{/if}}
+    <p class="cta"><a class="btn" href="/assets/press/phosphor-press-kit.zip" download>{{{ page.html.topButton }}}</a></p>
+    {{#if page.topInside}}<p class="inside">{{{ page.html.topInside }}}</p>{{/if}}
+  </div>
+  {{#if page.topShy}}<p class="shy">{{{ page.html.topShy }}}</p>{{/if}}
+</section>
+
+<section class="words" id="words">
+  <div class="wrap">
+    <h2>{{{ page.html.wordsHeading }}}</h2>
+    {{#if page.wordsText}}<p class="lead">{{{ page.html.wordsText }}}</p>{{/if}}{{#each collections.pressWords as text}}
+    <div class="length{{#if text.is.big}} one{{/if}}{{#if text.is.medium}} fifty{{/if}}">
+      <div class="how"><h3>{{{ text.html.title }}}</h3><button class="take" type="button" value="text-{{ text.slug }}" hidden>{{ page.copyButton }}<span class="sr"> {{ text.copies }}</span></button></div>
+      <div id="text-{{ text.slug }}">{{{ text.content }}}</div>
+    </div>{{/each}}
+    <p class="sr" id="taken" role="status" data-done="{{ page.copyDone }}" data-failed="{{ page.copyFailed }}"></p>
+  </div>
+</section>
+
+<section class="facts-page" id="facts">
+  <div class="wrap">
+    <h2>{{{ page.html.factsHeading }}}</h2>
+    {{#if page.factsText}}<p class="lead">{{{ page.html.factsText }}}</p>{{/if}}
+    <dl class="big3">{{#each data.show.bigFacts as fact}}
+      <div><dt>{{{ fact.html.title }}}</dt><dd>{{{ fact.line }}}{{#if fact.pageEnd}} {{{ fact.html.pageEnd }}}{{/if}}</dd>{{#if fact.more}}<dd class="more">{{{ fact.html.more }}}</dd>{{/if}}</div>{{/each}}
+    </dl>
+    <dl class="rest">{{#each data.show.facts as fact}}
+      <div><dt>{{{ fact.html.title }}}</dt><dd>{{{ fact.line }}}{{#if fact.pageEnd}} {{{ fact.html.pageEnd }}}{{/if}}</dd></div>{{/each}}
+    </dl>
+  </div>
+</section>
+
+<section class="name" id="name">
+  <div class="wrap">
+    <h2>{{{ page.html.nameHeading }}} <span class="nameplate">{{ site.title }}</span></h2>
+    <div class="rules">{{#each collections.pressRules as rule}}
+      <p><b>{{{ rule.html.title }}}</b> {{{ rule.line }}}</p>{{/each}}
+    </div>
+  </div>
+</section>
+
+<section class="naps" id="firefly">
+  <div class="story">
+    <h2>{{{ page.html.fireflyHeading }}}</h2>
+    {{#if page.fireflyText}}<p>{{{ page.html.fireflyText }}}</p>{{/if}}
+  </div>
+  <div class="state on">
+    {{> light}}
+    <div class="perch" aria-hidden="true"></div>
+    {{> fly-on}}
+    {{#if page.fireflyAwake}}<p class="say">{{{ page.html.fireflyAwake }}}</p>{{/if}}
+  </div>
+  <div class="state paused">
+    {{> light}}
+    <div class="perch" aria-hidden="true"></div>
+    {{> fly-paused}}
+    {{#if page.fireflyAsleep}}<p class="say">{{{ page.html.fireflyAsleep }}}</p>{{/if}}
+  </div>
+</section>
+
+<section class="logos" id="logo">
+  <div class="wrap split">
+    <h2>{{{ page.html.logoHeading }}}</h2>
+    {{#if page.logoText}}<p class="lead">{{{ page.html.logoText }}}</p>{{/if}}
+  </div>
+  <div class="mosaic">{{#each collections.logos as logo}}
+    <figure class="shade {{ logo.ground }}{{#if logo.is.normal}}{{else}} {{ logo.size }}{{/if}}">
+      <img src="{{ logo.image }}" width="{{ logo.measure.width }}" height="{{ logo.measure.height }}" alt="{{ logo.alt }}">
+      <figcaption><b>{{{ logo.html.title }}}</b>{{#if logo.note}}<span class="aside">{{{ logo.html.note }}}</span>{{/if}}<span><a href="{{ logo.svg }}" download="{{ logo.svgName }}">SVG<span class="sr">, {{ logo.alt }}</span></a> <a href="{{ logo.png }}" download="{{ logo.pngName }}">PNG<span class="sr">, {{ logo.alt }}</span></a></span></figcaption>
+    </figure>{{/each}}
+  </div>
+  <div class="wrap dos">
+    <div>
+      <h3>{{{ page.html.doHeading }}}</h3>
+      <ul>{{#each data.show.dos as rule}}
+        <li>{{{ rule.html.title }}}</li>{{/each}}
+      </ul>
+    </div>
+    <div class="dont">
+      <h3>{{{ page.html.dontHeading }}}</h3>
+      <ul>{{#each data.show.donts as rule}}
+        <li>{{{ rule.html.title }}}</li>{{/each}}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="screens" id="screens">
+  <div class="wrap">
+    <h2>{{{ page.html.screensHeading }}}</h2>
+    {{#if page.screensText}}<p class="lead">{{{ page.html.screensText }}}</p>{{/if}}
+    <ul class="shots phones">{{#each data.show.phones as shot}}
+      {{> shot}}{{/each}}
+    </ul>
+    <ul class="shots pads">{{#each data.show.pads as shot}}
+      {{> shot}}{{/each}}
+    </ul>
+  </div>
+</section>
+
+<section class="pictures" id="pictures">
+  <div class="wrap">
+    <h2>{{{ page.html.picturesHeading }}}</h2>
+    {{#if page.picturesText}}<p class="lead">{{{ page.html.picturesText }}}</p>{{/if}}
+    <ul class="pics">{{#each collections.pictures as picture}}
+      <li style="--a:{{ picture.measure.ratio }}"><a href="{{ picture.image }}"><img src="{{ picture.preview }}" width="{{ picture.measure.width }}" height="{{ picture.measure.height }}" loading="lazy" decoding="async" alt="{{ picture.alt }}"></a></li>{{/each}}
+    </ul>
+  </div>
+</section>
+
+<section class="write" id="contact">
+  <div class="wrap">
+    <h2>{{{ page.html.contactHeading }}}</h2>
+    <p class="mail"><a href="mailto:{{ data.facts.email }}">{{{ data.facts.emailToBreak }}}</a></p>
+  </div>
+</section>
+
+</main>
+<script>
+/* The Copy buttons. Without this they stay hidden, and the texts can still be selected by hand. */
+if (navigator.clipboard) document.querySelectorAll('.take').forEach(function (button) {
+  var label = button.firstChild, copy = label.data, status = document.getElementById('taken'), later;
+  button.hidden = false;
+  button.addEventListener('click', function () {
+    var text = [].map.call(document.getElementById(button.value).children, function (p) { return p.textContent; }).join('\n\n');
+    navigator.clipboard.writeText(text).then(function () {
+      label.data = status.textContent = status.dataset.done;
+      clearTimeout(later);
+      later = setTimeout(function () { label.data = copy; status.textContent = ''; }, 2500);
+    }, function () { status.textContent = status.dataset.failed; });
+  });
+});
+</script>

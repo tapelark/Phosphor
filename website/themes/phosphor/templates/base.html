@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{> title}}</title>
+{{#if page.url}}<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:title" content="{{> title}}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:image" content="{{ site.url }}{{ site.socialImage }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ data.facts.sharePicture }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{> title}}">
+<meta name="twitter:description" content="{{ page.description }}">
+<meta name="twitter:image" content="{{ site.url }}{{ site.socialImage }}">
+{{else}}<meta name="description" content="{{ data.lost.description }}">
+<meta name="robots" content="noindex">
+{{/if}}{{#if page.look.page}}<meta name="theme-color" content="#FFF8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#180915" media="(prefers-color-scheme: dark)">
+{{else}}{{#if page.url}}<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#FFC833" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#210B1C" media="(prefers-color-scheme: dark)">
+{{else}}<meta name="theme-color" content="#E4D3DB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#180915" media="(prefers-color-scheme: dark)">
+{{/if}}{{/if}}<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="{{ site.favicon }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ site.appleTouchIcon }}">
+<link rel="preload" href="/assets/fonts/BagelFatOne-Latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Figtree-Latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/theme.css">
+{{#if page.look.press}}<link rel="stylesheet" href="/assets/press.css">
+{{/if}}{{#if page.look.home}}<script>if (/^#ad=./.test(location.hash)) document.documentElement.className = 'dark-start';</script>
+<script src="/assets/site.js" defer onerror="document.documentElement.className = ''"></script>
+<noscript><style>.hint, .maker, .light { display: none; }</style></noscript>
+<script type="application/ld+json">
+{{{ page.structuredData }}}
+</script>
+{{/if}}</head>
+<body{{#if page.look.home}} class="home"{{/if}}{{#if page.look.press}} class="press"{{/if}}{{#if page.url}}{{else}} class="lost"{{/if}}><!--email_off-->
+<a class="skip" href="#main">{{ strings.skipToContent }}</a>
+<header class="top">
+  <a class="logo" href="/"><picture><source srcset="/media/brand/logo-wordmark-dark.svg" media="(prefers-color-scheme: dark)"><img src="/media/brand/logo-wordmark-small{{#if page.look.home}}-mono{{/if}}{{#if page.look.press}}-mono{{/if}}.svg" width="190" height="42" alt="{{ site.title }}, {{ strings.goHome }}"></picture></a>
+  <nav aria-label="{{ strings.mainNav }}">{{#each nav as link}}
+    <a{{#if link.section}} class="price-link"{{/if}} href="{{ link.url }}"{{#if link.current}} aria-current="page"{{/if}}>{{ link.label }}</a>{{/each}}
+  </nav>
+</header>
+
+{{{ body }}}<footer>
+  <div class="wrap foot">
+    <img src="/media/brand/logo-wordmark-dark.svg" width="235" height="52" alt="{{ site.title }}">
+    <nav aria-label="{{ strings.footerNav }}">{{#if page.footer}}{{#each page.footer as link}}
+      <a href="{{ link.address }}"{{#if link.current}} aria-current="page"{{/if}}>{{ link.title }}</a>{{/each}}{{else}}{{#each data.footerLinks as link}}
+      <a href="{{ link.address }}">{{ link.title }}</a>{{/each}}{{/if}}
+    </nav>
+    <p>{{{ data.footer.html }}}</p>
+  </div>
+</footer>
+
+<script data-goatcounter="https://phosphor.goatcounter.com/count"
+        async src='//gc.zgo.at/count.v5.js' crossorigin="anonymous"
+        integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+<!--/email_off--></body>
+</html>

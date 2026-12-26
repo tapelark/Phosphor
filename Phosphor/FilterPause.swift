@@ -28,10 +28,12 @@ enum FilterPause {
     /// switching filtering on is a decision to stop pausing.
     static func clear() {
         PhosphorConstants.sharedDefaults?.removeObject(forKey: endDateKey)
+        // However a pause ends, "Your pause is over" has nothing left to say.
+        PauseReminder.cancel()
     }
 
     static func resume() async throws {
-        PhosphorConstants.sharedDefaults?.removeObject(forKey: endDateKey)
+        clear()
         try await setFilterEnabled(true)
         logger.info("Filtering resumed")
     }

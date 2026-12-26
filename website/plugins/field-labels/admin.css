@@ -1,0 +1,8 @@
+/* The editor of a collection that names its fields in site.config.json. */
+.editor [hidden] { display: none !important; }
+.fl-help { display: block; margin: 0.1rem 0 0.35rem; font-size: 0.8rem; font-weight: 400; line-height: 1.4; color: var(--muted); }
+.fl-about { max-width: 44rem; margin: 0 0 1rem; color: var(--muted); }
+.editor-fields.fl-form { grid-template-columns: minmax(0, 44rem); }
+.fl-group { margin: 1.5rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 1rem; }
+.fl-group:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.fl-form textarea { field-sizing: content; min-height: 4.5rem; }

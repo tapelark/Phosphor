@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+# The repository ignores .claude/ everywhere. This one belongs to the engine, and its tests look for it.
+!.claude/
+.claude/settings.local.json
+tests/.tmp-*/

@@ -1,0 +1,167 @@
+/* The press page. Comes after styles.css and uses its type, buttons, rings and stem. */
+
+.press { background: var(--ground-on); }
+
+/* ---- Top ------------------------------------------------------------------ */
+/* It starts behind the header, so that the light isn't cut off there. */
+.kit { --R: clamp(104px, 11vw, 160px); --sw: calc(var(--R)*.66); --sx: calc(100% - var(--gutter) - 2.46*var(--R)); --cx: calc(100% - var(--gutter) - var(--R)); --cy: calc(100px + 1.45*var(--R)); position: relative; overflow: hidden; min-height: clamp(644px, 44vw + 84px, 744px); margin-top: -84px; padding: 140px var(--gutter) 64px; }
+.kit > .perch { left: var(--sx); width: var(--sw); top: calc(var(--cy) - 1.02*var(--R)); bottom: -90px; }
+.kit > .fly { position: absolute; left: var(--cx); top: var(--cy); width: calc(var(--R)*3.2); transform: translate(-50%, -59.26%); }
+.open { position: relative; max-width: calc(100% - 2.9*var(--R)); }
+.open .h1 { color: var(--word); }
+.open .lead { margin-top: 30px; max-width: 24em; }
+.open a:not(.btn) { font-weight: 700; }
+.open .cta { margin-top: 34px; }
+.open .btn { min-height: 76px; padding-inline: 40px; font-size: 1.4375rem; }
+.inside { margin-top: 16px; max-width: 27em; font-weight: 600; }
+.shy { position: absolute; left: calc(var(--sx) + var(--sw) + 22px); top: calc(var(--cy) + 1.8*var(--R)); width: 6em; font: 400 1.5rem/1.12 var(--font-big); text-wrap: balance; }
+
+/* ---- Words ---------------------------------------------------------------- */
+/* The fewer the words, the bigger they are. */
+.words, .pictures, .logos { background: var(--paper); padding-top: var(--space-9); }
+.words, .pictures { padding-bottom: var(--space-9); }
+.words h2 + .lead, .facts-page h2 + .lead, .screens h2 + .lead, .pictures h2 + .lead { margin-top: 26px; }
+.length { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px 48px; margin-top: 44px; padding-top: 44px; border-top: 2px solid var(--line); }
+.how { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.how h3 { font-size: 2.25rem; }
+.length p { max-width: 36em; }
+.length p + p { margin-top: 1em; }
+.one p { font-size: clamp(1.5rem, 2.8vw, 2.5rem); line-height: 1.25; font-weight: 600; letter-spacing: -.012em; max-width: none; text-wrap: balance; }
+.fifty p { font-size: clamp(1.1875rem, 1.75vw, 1.5625rem); line-height: 1.45; max-width: 32em; }
+.take { min-height: 46px; padding: 0 24px; border: 2px solid var(--control-line); border-radius: var(--radius-pill); background: none; color: var(--text); font: 700 1.0625rem/1 var(--font-text); cursor: pointer; }
+.take:hover { background: var(--page); }
+
+/* ---- Facts ---------------------------------------------------------------- */
+.facts-page { background: var(--page); padding-block: var(--space-9); }
+.facts-page a { font-weight: 700; }
+.big3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 48px; margin-top: var(--space-7); }
+.big3 dt { font-weight: 700; color: var(--text-2); }
+.big3 dd { margin: 10px 0 0; max-width: 22em; }
+.big3 dt + dd { font: 400 clamp(1.875rem, 2.9vw, 2.625rem)/1.05 var(--font-big); letter-spacing: -.012em; max-width: 10em; text-wrap: balance; }
+.rest { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: var(--space-7); }
+.rest div { border-top: 2px solid var(--line); padding: 20px 0 30px; }
+.rest dt { font-weight: 700; font-size: 1.25rem; }
+.rest dd { margin: 6px 0 0; max-width: 34em; overflow-wrap: anywhere; }
+
+/* ---- How to write it ------------------------------------------------------ */
+.name { background: var(--raspberry); color: #fff; padding-block: var(--space-9); overflow: hidden; }
+.name h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1; }
+.nameplate { display: block; font-size: min(20.8vw, 21.5rem); line-height: .95; letter-spacing: -.03em; margin: 0 0 .32em -.01em; white-space: nowrap; }
+.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 48px; }
+.rules p { max-width: 21em; }
+.rules b { display: block; font-size: 1.375rem; line-height: 1.25; margin-bottom: 6px; }
+
+/* ---- The firefly ---------------------------------------------------------- */
+.naps { display: grid; grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr) minmax(0, 1fr); background: var(--paper); }
+.story { padding: 72px 48px 72px var(--gutter); }
+.story h2 { font-size: clamp(2.75rem, 5vw, 4.5rem); }
+.story p { margin-top: 26px; font-size: var(--size-lead); line-height: 1.5; max-width: 26em; }
+.naps .state { height: auto; min-height: 640px; --R: clamp(74px, 8.6vw, 128px); }
+.naps .say { font: 400 clamp(1.5rem, 2.3vw, 2.125rem)/1.05 var(--font-big); letter-spacing: -.012em; max-width: none; margin: 0; text-wrap: balance; }
+
+/* ---- The logo ------------------------------------------------------------- */
+.logos .split { padding-bottom: 56px; }
+/* Fixed colours in both appearances: each ground is the one the file is made for. */
+.mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shade { --plate: #FFECEB; display: grid; grid-template-rows: 1fr auto; min-height: 430px; padding: 40px 32px 26px; background: var(--plate); color: var(--ink); }
+.shade > img { place-self: center; width: auto; height: 216px; max-width: 100%; }
+.shade figcaption { margin-top: 32px; font-size: 1.0625rem; }
+.shade figcaption > * { display: block; }
+.shade .aside { max-width: 24em; margin-top: 2px; font-size: var(--size-small); line-height: 1.4; }
+.shade a { display: inline-block; padding: 10px 0; margin-right: 18px; font-weight: 700; }
+.shade :focus-visible { outline-color: currentColor; }
+.broad { grid-column: span 2; }
+.broad > img { width: min(94%, 760px); height: auto; place-self: center start; }
+.low { min-height: 300px; }
+.low > img { width: min(100%, 320px); height: auto; }
+/* The first column starts where the page does. */
+@media (min-width: 761px) { .broad, .petal, .low:nth-child(3n) { padding-left: var(--gutter); } }
+.icon > img { height: 232px; border-radius: 22.4%; }
+.light { --plate: #FFF8F5; }
+.blush { --plate: #EDB3C4; }
+.petal { --plate: #FFECEB; }
+.lamp { --plate: #FFC833; }
+.night { --plate: #210B1C; color: var(--petal); }
+.pink { --plate: #D6336C; color: #fff; }
+
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding-block: 88px var(--space-9); }
+.dos h3 { font-size: 2.25rem; }
+.dos ul { list-style: none; padding: 0; margin-top: 10px; }
+.dos li { position: relative; padding: 14px 0 14px 44px; max-width: 32em; }
+/* A lit lamp and one that is out, as on the stem in the app. */
+.dos li::before { content: ""; position: absolute; left: 5px; top: 20px; width: 16px; height: 16px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 0 5px var(--ring-1); }
+.dos .dont li::before { background: none; box-shadow: inset 0 0 0 3px var(--control-line); }
+
+/* ---- Screenshots and pictures --------------------------------------------- */
+.screens { background: var(--page); padding-block: var(--space-9); }
+.shots, .pics { list-style: none; padding: 0; margin-top: var(--space-7); }
+.shots { display: grid; gap: 40px 32px; }
+.phones { grid-template-columns: repeat(4, 1fr); }
+.pads { grid-template-columns: repeat(2, 1fr); }
+.shots a { display: block; text-decoration: none; }
+.shots img, .pics img { width: 100%; height: auto; }
+.shots img { box-shadow: 0 0 0 2px var(--line); }
+.phones img { border-radius: 13.6% / 6.3%; }
+.pads img { border-radius: 2.2% / 2.9%; }
+.shots span { display: block; margin-top: 14px; color: var(--text-2); line-height: 1.35; }
+.shots b { display: block; color: var(--text); }
+.shots a:hover b { text-decoration: underline; text-decoration-thickness: .1em; text-underline-offset: .2em; }
+/* Every row is as wide as the page and one height, whatever the shapes in it: --a is width divided by height. */
+.pics { --row: min(13.2vw, 200px); display: flex; flex-wrap: wrap; gap: 16px; }
+.pics li { flex: var(--a) 1 calc(var(--a)*var(--row)); }
+.pics a { display: block; }
+.pics img { border-radius: 14px; }
+.pics a:focus-visible, .shots a:focus-visible { outline-offset: 6px; border-radius: 14px; }
+
+/* ---- Write to us ---------------------------------------------------------- */
+.write { background: var(--ground-on); padding-block: var(--space-9); }
+.mail { margin-top: 28px; }
+.mail a { font: 400 min(7.4vw, 6.4rem)/1 var(--font-big); letter-spacing: -.02em; color: var(--word); text-decoration-thickness: .06em; text-underline-offset: .14em; }
+.mail a:hover { text-decoration-thickness: .1em; }
+
+/* ---- Narrower ------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .length { grid-template-columns: 220px minmax(0, 1fr); }
+  .naps { grid-template-columns: 1fr 1fr; }
+  .story { grid-column: 1 / -1; padding-right: var(--gutter); }
+  .naps .state { min-height: 600px; --R: clamp(74px, 12vw, 128px); }
+  .open .h1 { font-size: 11vw; }
+}
+@media (max-width: 760px) {
+  /* The words first, then the firefly at the foot of the light. */
+  .kit { --R: clamp(66px, 22.5vw, 110px); --sx: calc(100% - 2.46*var(--R) - 8px); --cx: calc(100% - var(--R) - 8px); --cy: calc(100% - 2*var(--R)); margin-top: -64px; padding: 92px var(--gutter) calc(3.7*var(--R)); min-height: 0; }
+  .open { max-width: none; }
+  .open .h1 { font-size: clamp(4rem, 20vw, 7rem); }
+  .open .lead { margin-top: 18px; }
+  .open .cta { margin-top: 24px; }
+  .open .btn { min-height: 64px; padding-inline: 30px; font-size: 1.25rem; }
+  .shy { left: auto; right: calc(2.46*var(--R) + 22px); top: auto; bottom: 48px; width: 5.4em; font-size: min(1.375rem, 5.6vw); text-align: right; }
+  .length { grid-template-columns: minmax(0, 1fr); margin-top: 32px; padding-top: 32px; }
+  .how { flex-direction: row; align-items: center; justify-content: space-between; }
+  .big3, .rest, .rules, .dos { grid-template-columns: minmax(0, 1fr); }
+  .naps .state { min-height: 0; height: 480px; --R: min(92px, 16.2vw); }
+  .mosaic { grid-template-columns: 1fr 1fr; }
+  .shade { min-height: 270px; padding: 28px 12px 16px var(--gutter); }
+  .shade > img { height: 140px; }
+  .broad, .low { grid-column: 1 / -1; }
+  .icon > img { height: 132px; }
+  .broad > img { width: 100%; height: auto; }
+  .low { min-height: 220px; }
+  .low > img { width: min(84%, 340px); height: auto; }
+  .phones { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .pads { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .pics { --row: 23vw; gap: 10px; }
+}
+@media (max-width: 380px) {
+  .naps .say { left: calc(var(--sx) + var(--sw) + 14px); font-size: 1.25rem; }
+}
+
+/* On paper: the words and the facts. The fact sheet is the one to print. */
+@media print {
+  .press, .words, .facts-page, .name, .naps, .logos, .write { background: none; color: #000; padding-block: 16px; }
+  .kit { margin: 0; padding-block: 0; min-height: 0; }
+  .kit > :not(.open), .open > :not(h1), .take, .naps .state, .logos .split, .mosaic, .screens, .pictures { display: none; }
+  .open { max-width: none; }
+  .open .h1, .mail a { color: #000; }
+  .length, .rest div, .big3 div, .rules p, .dos li { break-inside: avoid; }
+}

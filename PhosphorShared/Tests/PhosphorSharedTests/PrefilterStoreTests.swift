@@ -53,6 +53,26 @@ private func makeContainer() throws -> URL {
     #expect(try store.loadMetadata() == nil)
 }
 
+@Test func prefilterIsOutOfDateUntilRebuiltAfterAListChange() throws {
+    let container = try makeContainer()
+    defer { try? FileManager.default.removeItem(at: container) }
+
+    let lists = FilterListStore(containerURL: container)
+    let store = PrefilterStore(containerURL: container)
+    #expect(!store.isOutOfDate(for: lists))
+
+    var list = FilterList(name: "Ads", category: .ads, source: .bundled)
+    try lists.saveRules([FilterRule(url: "ads.example.com")], for: &list)
+    #expect(store.isOutOfDate(for: lists))
+
+    try store.rebuild(from: lists)
+    #expect(!store.isOutOfDate(for: lists))
+
+    list.isEnabled = false
+    try lists.upsertList(list)
+    #expect(store.isOutOfDate(for: lists))
+}
+
 @Test func prefilterMetadataIsNilBeforeFirstBuild() throws {
     let container = try makeContainer()
     defer { try? FileManager.default.removeItem(at: container) }

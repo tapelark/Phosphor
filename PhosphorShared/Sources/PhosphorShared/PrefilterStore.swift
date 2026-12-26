@@ -48,10 +48,14 @@ public final class PrefilterStore: Sendable {
     public static func normalized(_ urls: [String]) -> [String] {
         var seen = Set<String>()
         for url in urls {
-            let lowered = url.lowercased()
-            seen.insert(lowered.hasPrefix("www.") ? String(lowered.dropFirst(4)) : lowered)
+            seen.insert(normalized(url))
         }
         return seen.sorted()
+    }
+
+    static func normalized(_ url: String) -> String {
+        let lowered = url.lowercased()
+        return lowered.hasPrefix("www.") ? String(lowered.dropFirst(4)) : lowered
     }
 
     // MARK: - Building (app only)
@@ -85,6 +89,14 @@ public final class PrefilterStore: Sendable {
         try JSONEncoder().encode(metadata).write(to: metadataURL, options: .atomic)
         logger.info("Saved prefilter: \(urls.count) URLs, \(filter.bitCount) bits, \(filter.hashCount) hashes")
         return metadata
+    }
+
+    /// Whether the lists changed after the filter was built. Every change is followed by a
+    /// rebuild, so this means the app was closed in between.
+    public func isOutOfDate(for store: FilterListStore) -> Bool {
+        guard let listsChanged = store.lastChange else { return false }
+        let built = try? FileManager.default.attributesOfItem(atPath: metadataURL.path())[.modificationDate] as? Date
+        return (built ?? .distantPast) < listsChanged
     }
 
     /// Rebuilds from the current lists and returns the saved filter's parameters, or nil

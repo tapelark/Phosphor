@@ -1,61 +1,85 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
+<title>App Store screenshots</title>
+<link rel="stylesheet" href="../../website/themes/phosphor/assets/tokens.css">
+<!-- render.sh opens this page once per picture: ?shot=<name>. Without a name it shows them all.
+     The rules for the words are in render.sh. -->
 <style>
-  :root { --ink950:#0B0908; --ink50:#F6F3EE; --phosphor:#39FF7A; --line:rgba(246,243,238,.14); }
-  html, body { margin:0; width:1242px; height:2688px; background:var(--ink950); overflow:hidden; }
-  body {
-    font-family: -apple-system, "SF Pro Display", system-ui, sans-serif;
-    background:
-      radial-gradient(900px 900px at 50% 0%, rgba(57,255,122,.18), transparent 70%),
-      var(--ink950);
-    display:flex; flex-direction:column; align-items:center;
-  }
-  .eyebrow {
-    margin-top:150px; font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size:34px; letter-spacing:.14em; text-transform:uppercase; color:var(--phosphor);
-  }
-  h1 {
-    margin:34px 60px 0; text-align:center; font-size:104px; line-height:1.08;
-    font-weight:700; letter-spacing:-.035em; color:var(--ink50);
-  }
-  h1 .lit { color:var(--phosphor); display:block; }
-  .phone {
-    margin-top:96px; width:900px; height:1956px; border-radius:120px; padding:22px;
-    background:#151210; border:3px solid var(--line); box-sizing:border-box;
-    box-shadow: 0 40px 120px rgba(0,0,0,.6), 0 0 160px rgba(57,255,122,.10);
-  }
-  .phone img { width:100%; height:100%; border-radius:100px; display:block; object-fit:cover; }
-  /* iPad 13" canvas: 2064x2752 */
-  body.ipad { width:2064px; height:2752px; }
-  html:has(body.ipad) { width:2064px; height:2752px; }
-  body.ipad .eyebrow { margin-top:170px; font-size:44px; }
-  body.ipad h1 { font-size:128px; margin-top:40px; }
-  body.ipad .phone { margin-top:110px; width:1560px; height:2080px; border-radius:80px; padding:30px; }
-  body.ipad .phone img { border-radius:52px; }
+  body { margin: 0; }
+  body.sheet { display: flex; flex-wrap: wrap; gap: 60px; padding: 60px; zoom: .25; background: #fff; }
+
+  /* --w is the width of the picture. Everything is measured in --u, 1/1000 of it, so that one
+     drawing fits every size App Store Connect asks for. */
+  .shot { --u: calc(var(--w) / 1000 * 1px); position: relative; overflow: hidden; flex: none;
+          width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); background: var(--ground); }
+  h2 { position: absolute; left: calc(var(--edge) * var(--u)); margin: 0; white-space: nowrap;
+       font: 400 calc(var(--size) * var(--u)) / var(--leading) var(--font-big); letter-spacing: -.012em; color: var(--type); }
+  h2 span { display: block; }
+
+  /* The filter is a paid part of the app, and App Review wants pictures to say so (guideline 2.3.2). */
+  p { position: absolute; margin: 0; right: calc(62 * var(--u)); top: calc(32 * var(--u)); color: var(--type);
+      font: 600 calc(25 * var(--u)) / 1 var(--font-text); }
+
+  /* The device is drawn like the stem of the p: thick, round and in one colour. */
+  .device { position: absolute; box-sizing: content-box; overflow: hidden; background: var(--frame);
+            left: calc(var(--x) * var(--u)); width: calc(var(--screen) * var(--u));
+            border: calc(var(--bezel) * var(--u)) solid var(--frame);
+            border-radius: calc((var(--corner) + var(--bezel)) * var(--u)); }
+  .device img { display: block; width: 100%; border-radius: calc(var(--corner) * var(--u)); }
 </style>
 </head>
 <body>
-  <div class="eyebrow" id="eyebrow"></div>
-  <h1><span id="line1"></span><span class="lit" id="line2"></span></h1>
-  <div class="phone"><img id="shot" alt=""></div>
 <script>
+  // Written out, because the site's own colours for these change in the dark.
+  const raspberry = "#D6336C", lamp = "#FFC833", night = "#210B1C", petal = "#FFE9E6", nap = "#EDB3C4", berry = "#8E2450",
+        ink = "#2E1126", stem = "#FFDFDF";
+
+  // size: of the words. leading: more than .93 where a g or p would touch the line below.
+  // top or bottom: where the words start, from that edge.
+  // x, y: of the device (y counts from the bottom if the words are there). screen: how wide its
+  // screen is. All in thousandths of the width of the picture. The pictures end between two
+  // controls, never through one: check that again after a change here or in the app.
   const shots = {
-    welcome:  ["Ad blocking for iOS 26", "Every app.", "Not just Safari."],
-    setup:    ["Apple Private Information Retrieval", "Encrypted lookups.", "Even from us."],
-    lists:    ["159,000+ domains, updated daily", "Five lists built in.", "Add your own."],
-    settings: ["No VPN · No account · No telemetry", "Pause with one tap.", "Choose what to block."],
+    "iphone-1-on":     { image: "iphone-home",      words: ["Light on.", "Ads off."], note: "Blocking needs a subscription.", ground: raspberry, type: "#fff", size: 222, leading: 1.02, top: 70, x: 45, y: 572, screen: 866 },
+    "iphone-2-choose": { image: "iphone-blocking",  words: ["No VPN.", "No account.", "Four switches."], ground: lamp, type: ink, size: 133, top: 84, x: -23, y: 528, screen: 1002 },
+    "iphone-3-check":  { image: "iphone-check",     words: ["Page not", "loading?", "Check it."], ground: night, type: lamp, frame: stem, size: 162, leading: 1, top: 74, x: 45, y: 584, screen: 866 },
+    "iphone-4-allow":  { image: "iphone-allowed",   words: ["Need it?", "Let it in."], ground: petal, type: ink, size: 214, top: 84, x: -23, y: 540, screen: 1002 },
+    "iphone-5-nap":    { image: "iphone-paused",    words: ["Want a break?", "It naps."], ground: nap, type: ink, size: 134, bottom: 84, x: 45, y: 388, screen: 866 },
+    "iphone-6-watch":  { image: "iphone-dark-home", words: ["Keeps watch.", "Takes no notes."], ground: berry, type: "#fff", frame: stem, size: 128, leading: 1, top: 82, x: 28, y: 383, screen: 900 },
+
+    "ipad-1-on":     { image: "ipad-home",           words: ["Light on.", "Ads off."], note: "Blocking needs a subscription.", ground: raspberry, type: "#fff", size: 184, leading: 1.02, top: 66, x: 58, y: 467, screen: 852 },
+    "ipad-2-choose": { image: "ipad-wide-home",      words: ["No VPN.", "No account.", "Four switches."], ground: lamp, type: ink, size: 130, top: 74, x: -590, y: 478, screen: 1500 },
+    "ipad-3-nap":    { image: "ipad-wide-paused",    words: ["Want a break?", "It naps."], ground: nap, type: ink, size: 128, bottom: 74, x: 62, y: 350, screen: 1358 },
+    "ipad-4-watch":  { image: "ipad-wide-dark-home", words: ["Keeps watch.", "Takes no notes."], ground: berry, type: "#fff", frame: stem, size: 124, leading: 1, top: 66, x: 58, y: 340, screen: 1350 },
+
+    // For the README of the repository: the whole iPad, no words.
+    "readme-ipad":      { image: "ipad-wide-home",      words: [], top: 0, x: 0, y: 0, screen: 968 },
+    "readme-ipad-dark": { image: "ipad-wide-dark-home", words: [], frame: stem, top: 0, x: 0, y: 0, screen: 968 },
   };
-  const params = new URLSearchParams(location.search);
-  const key = params.get("shot") || "welcome";
-  const ipad = params.get("device") === "ipad";
-  if (ipad) document.body.classList.add("ipad");
-  const [eyebrow, l1, l2] = shots[key];
-  document.getElementById("eyebrow").textContent = eyebrow;
-  document.getElementById("line1").textContent = l1;
-  document.getElementById("line2").textContent = l2;
-  document.getElementById("shot").src = "raw/" + (ipad ? "ipad-" : "") + key + ".png";
+
+  const query = new URLSearchParams(location.search);
+  const only = query.get("shot");
+  document.body.classList.toggle("sheet", !only);
+  for (const [name, shot] of Object.entries(shots)) {
+    if (only && name !== only) continue;
+    const isPad = name.includes("ipad");
+    const w = +(query.get("w") ?? (isPad ? 2064 : 1242)), h = +(query.get("h") ?? (isPad ? 2752 : 2688));
+    const picture = document.createElement("section"), device = document.createElement("div"), words = document.createElement("h2");
+    picture.className = "shot";
+    const values = { w, h, leading: .93, edge: 60, bezel: isPad ? 16 : 22, corner: isPad ? 24 : 116, frame: ink, ground: "none", type: ink, size: 0, ...shot };
+    for (const key of ["w", "h", "ground", "type", "size", "leading", "edge", "bezel", "corner", "frame", "x", "screen"]) picture.style.setProperty("--" + key, values[key]);
+    const side = shot.bottom === undefined ? "top" : "bottom";
+    words.style[side] = `calc(${shot[side]} * var(--u))`;
+    device.style[side] = `calc(${shot.y} * var(--u))`;
+    device.className = "device";
+    device.append(Object.assign(new Image(), { src: `raw/${shot.image}.png`, alt: "" }));
+    words.append(...shot.words.map(line => Object.assign(document.createElement("span"), { textContent: line })));
+    picture.append(device, words);
+    if (shot.note) picture.append(Object.assign(document.createElement("p"), { textContent: shot.note }));
+    document.body.append(picture);
+  }
 </script>
 </body>
 </html>

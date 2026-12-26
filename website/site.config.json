@@ -1,0 +1,1294 @@
+{
+  "site": {
+    "title": "Phosphor",
+    "url": "https://phosphor.online",
+    "description": "Phosphor is an ad blocker for iPhone and iPad. It keeps ads, trackers, dangerous sites and adult sites out of Safari and many of your apps.",
+    "language": "en",
+    "theme": "phosphor",
+    "favicon": "/favicon.svg",
+    "appleTouchIcon": "/apple-touch-icon.png",
+    "socialImage": "/og.png",
+    "repo": "tapelark/Phosphor",
+    "repoDir": "website",
+    "buildWorkflow": "deploy-website.yml"
+  },
+  "collections": {
+    "facts": {
+      "path": "content/facts",
+      "render": false,
+      "label": "App Store, prices, shared facts",
+      "single": true,
+      "help": "What more than one page says, written once. There is one entry here, and the switch for release day is at the top of it.",
+      "body": false,
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Name of this entry",
+          "required": true,
+          "help": "Only seen here."
+        },
+        {
+          "name": "release",
+          "type": "select",
+          "options": [
+            "soon",
+            "live"
+          ],
+          "required": true,
+          "group": "Release day",
+          "label": "Is Phosphor in the App Store?",
+          "optionLabels": {
+            "soon": "soon: not yet",
+            "live": "live: yes, people can get it"
+          },
+          "help": "This one switch changes the whole site. “soon”: both buttons on the home page and the press page say that it is coming soon. “live”: the buttons become links to the address below, and the press page says that Phosphor is out. After the change, somebody has to build the press kit again (website/README.md, “Release day”)."
+        },
+        {
+          "name": "appStoreUrl",
+          "type": "text",
+          "label": "App Store address",
+          "help": "It starts with https://apps.apple.com/. The site can’t go “live” without it."
+        },
+        {
+          "name": "soonButton",
+          "type": "text",
+          "label": "Button until release",
+          "required": true
+        },
+        {
+          "name": "liveButton",
+          "type": "text",
+          "label": "Button after release",
+          "required": true
+        },
+        {
+          "name": "soonSentence",
+          "type": "text",
+          "label": "Sentence until release",
+          "required": true,
+          "help": "Fills in {status} in the press texts. Six words, like the one below it, so that “50 words” stays 50."
+        },
+        {
+          "name": "liveSentence",
+          "type": "text",
+          "label": "Sentence after release",
+          "required": true
+        },
+        {
+          "name": "soonIts",
+          "type": "text",
+          "label": "The same, starting with “It’s”, until release",
+          "required": true,
+          "help": "Fills in {its-status}. Seven words, like the one below it, so that “150 words” stays 150."
+        },
+        {
+          "name": "liveIts",
+          "type": "text",
+          "label": "The same, starting with “It’s”, after release",
+          "required": true
+        },
+        {
+          "name": "yearlyPrice",
+          "type": "text",
+          "label": "Price of a year",
+          "required": true,
+          "group": "Prices, in US dollars",
+          "help": "Fills in {yearly-price}. The Terms page states both prices in its own words: change them there too."
+        },
+        {
+          "name": "monthlyPrice",
+          "type": "text",
+          "label": "Price of a month",
+          "required": true,
+          "help": "Fills in {monthly-price}."
+        },
+        {
+          "name": "yearByMonth",
+          "type": "text",
+          "label": "A year, worked out for one month",
+          "required": true,
+          "help": "Fills in {year-by-month}."
+        },
+        {
+          "name": "freeDays",
+          "type": "text",
+          "label": "Free days",
+          "required": true,
+          "help": "Fills in {free-days}. The days in “Home: the free week” are written by hand: change them too."
+        },
+        {
+          "name": "addresses",
+          "type": "text",
+          "label": "Addresses on the lists",
+          "required": true,
+          "group": "Other facts",
+          "help": "Fills in {addresses}."
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "label": "E-mail address for questions",
+          "required": true,
+          "help": "Fills in {email}, as a link."
+        },
+        {
+          "name": "sharePicture",
+          "type": "text",
+          "label": "The picture in link previews, in words",
+          "required": true,
+          "help": "For people who can’t see it. The picture itself is og.png."
+        }
+      ]
+    },
+    "home": {
+      "path": "content/home",
+      "urlPattern": "/:slug/",
+      "template": "home",
+      "label": "Home page",
+      "single": true,
+      "help": "The words of the home page, from top to bottom. A | starts a new line in headings and texts. Buttons, hints, messages and descriptions take plain words only. Words in curly brackets, like {yearly-price}, are filled in from “App Store, prices, shared facts”. What comes in rows has its own list on the left: the three states, what it blocks, who knows what, the free week, the questions.",
+      "body": false,
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Title in the browser tab",
+          "required": true,
+          "group": "Browser tab, search and link previews"
+        },
+        {
+          "name": "description",
+          "type": "textarea",
+          "label": "Description for search engines and link previews",
+          "required": true
+        },
+        {
+          "name": "topHeading",
+          "type": "text",
+          "label": "Headline",
+          "required": true,
+          "group": "The top"
+        },
+        {
+          "name": "topText",
+          "type": "textarea",
+          "label": "Text",
+          "required": true
+        },
+        {
+          "name": "topLink",
+          "type": "text",
+          "label": "Link to How it works"
+        },
+        {
+          "name": "topPrice",
+          "type": "text",
+          "label": "Price line"
+        },
+        {
+          "name": "topDark",
+          "type": "text",
+          "label": "Headline when the light is off"
+        },
+        {
+          "name": "topNote",
+          "type": "text",
+          "label": "Small note under the made-up ads"
+        },
+        {
+          "name": "topHint",
+          "type": "text",
+          "required": true,
+          "label": "Hint beside the firefly"
+        },
+        {
+          "name": "friendHello",
+          "type": "text",
+          "required": true,
+          "label": "Hint when a friend sent an ad"
+        },
+        {
+          "name": "friendAfter",
+          "type": "text",
+          "required": true,
+          "label": "Hint after the friend’s ad is gone",
+          "help": "The friend’s word goes where {word} is."
+        },
+        {
+          "name": "friendBack",
+          "type": "text",
+          "required": true,
+          "label": "Link to send one back"
+        },
+        {
+          "name": "glanceHeading",
+          "type": "text",
+          "label": "Heading",
+          "required": true,
+          "group": "One look tells you"
+        },
+        {
+          "name": "glanceText",
+          "type": "textarea",
+          "label": "Text"
+        },
+        {
+          "name": "blocksHeading",
+          "type": "text",
+          "label": "Heading",
+          "required": true,
+          "group": "What it blocks"
+        },
+        {
+          "name": "limitsHeading",
+          "type": "text",
+          "label": "Second heading"
+        },
+        {
+          "name": "limitsText",
+          "type": "textarea",
+          "label": "First paragraph"
+        },
+        {
+          "name": "limitsMore",
+          "type": "textarea",
+          "label": "Second paragraph"
+        },
+        {
+          "name": "fixHeading",
+          "type": "text",
+          "label": "Heading",
+          "required": true,
+          "group": "Page not loading?"
+        },
+        {
+          "name": "fixAnswer",
+          "type": "text",
+          "label": "Heading above the first text"
+        },
+        {
+          "name": "fixText",
+          "type": "textarea",
+          "label": "First text"
+        },
+        {
+          "name": "breakHeading",
+          "type": "text",
+          "label": "Heading above the second text"
+        },
+        {
+          "name": "breakText",
+          "type": "textarea",
+          "label": "Second text, first paragraph"
+        },
+        {
+          "name": "breakMore",
+          "type": "textarea",
+          "label": "Second text, second paragraph"
+        },
+        {
+          "name": "makerHeading",
+          "type": "text",
+          "label": "Heading",
+          "required": true,
+          "group": "Send a friend an ad"
+        },
+        {
+          "name": "makerText",
+          "type": "textarea",
+          "label": "Text"
+        },
+        {
+          "name": "makerLabel",
+          "type": "text",
+          "label": "Label of the field",
+          "required": true
+        },
+        {
+          "name": "makerWord",
+          "type": "text",
+          "label": "Word in the field at the start",
+          "required": true
+        },
+        {
+          "name": "makerButton",
+          "type": "text",
+          "label": "Button",
+          "required": true
+        },
+        {
+          "name": "makerShare",
+          "type": "text",
+          "label": "Button on a phone",
+          "required": true
+        },
+        {
+          "name": "makerNote",
+          "type": "text",
+          "label": "Small text under the field"
+        },
+        {
+          "name": "makerCopied",
+          "type": "text",
+          "label": "Message after copying",
+          "required": true
+        },
+        {
+          "name": "makerEmpty",
+          "type": "text",
+          "label": "Message when the field is empty",
+          "required": true
+        },
+        {
+          "name": "watchHeading",
+          "type": "text",
+          "label": "Heading",
+          "required": true,
+          "group": "It keeps watch"
+        },
+        {
+          "name": "watchText",
+          "type": "textarea",
+          "label": "Text"
+        },
+        {
+          "name": "watchFacts",
+          "type": "textarea",
+          "label": "Line at the end"
+        },
+        {
+          "name": "watchLink",
+          "type": "text",
+          "label": "Link to How it works"
+        },
+        {
+          "name": "priceBefore",
+          "type": "text",
+          "label": "Line above the price",
+          "required": true,
+          "group": "Price"
+        },
+        {
+          "name": "priceFor",
+          "type": "text",
+          "label": "After the price",
+          "required": true,
+          "help": "The big price itself is in “App Store, prices, shared facts”."
+        },
+        {
+          "name": "priceText",
+          "type": "textarea",
+          "label": "Text"
+        },
+        {
+          "name": "priceSmall",
+          "type": "textarea",
+          "label": "Small text"
+        },
+        {
+          "name": "questionsHeading",
+          "type": "text",
+          "label": "Heading",
+          "required": true,
+          "group": "Questions"
+        },
+        {
+          "name": "questionsAfter",
+          "type": "text",
+          "label": "Line after the questions"
+        },
+        {
+          "name": "endText",
+          "type": "text",
+          "label": "Big line",
+          "required": true,
+          "group": "The end of the page"
+        }
+      ]
+    },
+    "states": {
+      "path": "content/states",
+      "render": false,
+      "sortBy": "order",
+      "sortOrder": "asc",
+      "label": "Home: the three states",
+      "one": "state",
+      "help": "On, paused and off: the three pictures under “One look tells you”.",
+      "body": {
+        "label": "Text under the word"
+      },
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "The big word",
+          "required": true
+        },
+        {
+          "name": "before",
+          "type": "text",
+          "label": "Line above it",
+          "required": true
+        },
+        {
+          "name": "picture",
+          "type": "select",
+          "options": [
+            "on",
+            "paused",
+            "off"
+          ],
+          "required": true,
+          "label": "Picture of the firefly"
+        },
+        {
+          "name": "order",
+          "type": "text",
+          "label": "Place on the page",
+          "help": "1 comes first. 2.5 goes between 2 and 3.",
+          "required": true
+        }
+      ]
+    },
+    "kinds": {
+      "path": "content/kinds",
+      "render": false,
+      "sortBy": "order",
+      "sortOrder": "asc",
+      "label": "Home: what it blocks",
+      "one": "kind",
+      "help": "The four kinds of thing Phosphor blocks. The stem beside them is drawn with room for four.",
+      "body": {
+        "label": "Text"
+      },
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Name",
+          "required": true
+        },
+        {
+          "name": "picture",
+          "type": "select",
+          "options": [
+            "sale",
+            "eye",
+            "virus",
+            "blank"
+          ],
+          "required": true,
+          "label": "Made-up ad beside it"
+        },
+        {
+          "name": "order",
+          "type": "text",
+          "label": "Place on the page",
+          "help": "1 comes first. 2.5 goes between 2 and 3.",
+          "required": true
+        }
+      ]
+    },
+    "knows": {
+      "path": "content/knows",
+      "render": false,
+      "sortBy": "order",
+      "sortOrder": "asc",
+      "label": "Who knows what",
+      "one": "column",
+      "help": "Your iPhone, Apple’s relay, our server. On the home page and on How it works.",
+      "body": {
+        "label": "What it knows and doesn’t",
+        "help": "Two short paragraphs with an empty line between them."
+      },
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Who",
+          "required": true
+        },
+        {
+          "name": "order",
+          "type": "text",
+          "label": "Place on the page",
+          "help": "1 comes first. 2.5 goes between 2 and 3.",
+          "required": true
+        }
+      ]
+    },
+    "days": {
+      "path": "content/days",
+      "render": false,
+      "sortBy": "order",
+      "sortOrder": "asc",
+      "label": "Home: the free week",
+      "one": "day",
+      "help": "What happens on which day, under the price.",
+      "body": {
+        "label": "What happens"
+      },
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Day",
+          "required": true
+        },
+        {
+          "name": "order",
+          "type": "text",
+          "label": "Place on the page",
+          "help": "1 comes first. 2.5 goes between 2 and 3.",
+          "required": true
+        }
+      ]
+    },
+    "questions": {
+      "path": "content/questions",
+      "render": false,
+      "sortBy": "order",
+      "sortOrder": "asc",
+      "label": "Home: questions",
+      "one": "question",
+      "help": "The first half goes in the left column. The first question is open when the page loads.",
+      "body": {
+        "label": "Answer"
+      },
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Question",
+          "required": true
+        },
+        {
+          "name": "order",
+          "type": "text",
+          "label": "Place on the page",
+          "help": "1 comes first. 2.5 goes between 2 and 3.",
+          "required": true
+        }
+      ]
+    },
+    "pressPage": {
+      "path": "content/press",
+      "urlPattern": "/:slug/",
+      "template": "press",
+      "label": "Press page",
+      "single": true,
+      "help": "The words of the press page, from top to bottom, and of the fact sheet. A | starts a new line in headings and texts. Buttons, hints, messages and descriptions take plain words only. Words in curly brackets, like {yearly-price}, are filled in from “App Store, prices, shared facts”. The texts to copy, the facts, the logos and the pictures have their own lists on the left.",
+      "body": false,
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Title in the browser tab",
+          "required": true,
+          "group": "Browser tab, search and link previews"
+        },
+        {
+          "name": "description",
+          "type": "textarea",
+          "label": "Description for search engines and link previews",
+          "required": true
+        },
+        {
+          "name": "topHeading",
+          "type": "text",
+          "label": "Headline",
+          "required": true,
+          "group": "The top"
+        },
+        {
+          "name": "topText",
+          "type": "textarea",
+          "label": "Text"
+        },
+        {
+          "name": "topButton",
+          "type": "text",
+          "label": "Download button",
+          "required": true
+        },
+        {
+          "name": "topInside",
+          "type": "text",
+          "label": "What is in the download",
+          "help": "{kit-size} is the size of the file."
+        },
+        {
+          "name": "topShy",
+          "type": "text",
+          "label": "Line beside the firefly"
+        },
+        {
+          "name": "wordsHeading",
+          "type": "text",
+          "label": "Heading",
+          "required": true,
+          "group": "The words"
+        },
+        {
+          "name": "wordsText",
+          "type": "text",
+          "label": "Text"
+        },
+        {
+          "name": "copyButton",
+          "type": "text",
+          "label": "Copy button",
+          "required": true
+        },
+        {
+          "name": "copyDone",
+          "type": "text",
+          "label": "Message after copying",
+          "required": true
+        },
+        {
+          "name": "copyFailed",
+          "type": "text",
+          "label": "Message when copying didn’t work",
+          "required": true
+        },
+        {
+          "name": "factsHeading",
+          "type": "text",
+          "label": "Heading",
+          "required": true,
+          "group": "The facts"
+        },
+        {
+          "name": "factsText",
+          "type": "text",
+          "label": "Text"
+        },
+        {
+          "name": "nameHeading",
+          "type": "text",
+          "label": "Small line above the name",
+          "required": true,
+          "group": "How to write it"
+        },
+        {
+          "name": "fireflyHeading",
+          "type": "text",
+          "label": "Heading",
+          "required": true,
+          "group": "The firefly"
+        },
+        {
+          "name": "fireflyText",
+          "type": "textarea",
+          "label": "Text"
+        },
+        {
+          "name": "fireflyAwake",
+          "type": "text",
+          "label": "Under the picture where it is awake"
+        },
+        {
+          "name": "fireflyAsleep",
+          "type": "text",
+          "label": "Under the picture where it sleeps"
+        },
+        {
+          "name": "logoHeading",
+          "type": "text",
+          "label": "Heading",
+          "required": true,
+          "group": "The logo"
+        },
+        {
+          "name": "logoText",
+          "type": "textarea",
+          "label": "Text"
+        },
+        {
+          "name": "doHeading",
+          "type": "text",
+          "label": "Heading of the things to do",
+          "required": true
+        },
+        {
+          "name": "dontHeading",
+          "type": "text",
+          "label": "Heading of the things not to do",
+          "required": true
+        },
+        {
+          "name": "screensHeading",
+          "type": "text",
+          "label": "Heading",
+          "required": true,
+          "group": "Screenshots"
+        },
+        {
+          "name": "screensText",
+          "type": "textarea",
+          "label": "Text"
+        },
+        {
+          "name": "picturesHeading",
+          "type": "text",
+          "label": "Heading",
+          "required": true,
+          "group": "Pictures"
+        },
+        {
+          "name": "picturesText",
+          "type": "textarea",
+          "label": "Text"
+        },
+        {
+          "name": "contactHeading",
+          "type": "text",
+          "label": "Heading above the e-mail address",
+          "required": true,
+          "group": "The end of the page"
+        },
+        {
+          "name": "sheetLine",
+          "type": "text",
+          "label": "Big line",
+          "required": true,
+          "group": "The fact sheet (PDF)",
+          "help": "These four are only on the PDF. It is drawn again with the press kit."
+        },
+        {
+          "name": "sheetText",
+          "type": "textarea",
+          "label": "What Phosphor is",
+          "required": true
+        },
+        {
+          "name": "sheetCaption",
+          "type": "text",
+          "label": "Line above the screenshot",
+          "required": true
+        },
+        {
+          "name": "sheetDate",
+          "type": "text",
+          "label": "Date of the facts",
+          "required": true
+        }
+      ]
+    },
+    "pressWords": {
+      "path": "content/press-words",
+      "render": false,
+      "sortBy": "order",
+      "sortOrder": "asc",
+      "label": "Press: texts to copy",
+      "one": "text",
+      "help": "One sentence, 50 words, 150 words. Words in curly brackets, like {yearly-price}, are filled in from “App Store, prices, shared facts”.",
+      "body": {
+        "label": "The text"
+      },
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Heading",
+          "required": true
+        },
+        {
+          "name": "copies",
+          "type": "text",
+          "label": "What the Copy button copies",
+          "required": true,
+          "help": "Read out after “Copy”."
+        },
+        {
+          "name": "count",
+          "type": "text",
+          "label": "Number of words",
+          "help": "The heading promises it, so the press kit is only built if the text has exactly this many."
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "normal",
+            "medium",
+            "big"
+          ],
+          "required": true,
+          "label": "Size of the letters"
+        },
+        {
+          "name": "order",
+          "type": "text",
+          "label": "Place on the page",
+          "help": "1 comes first. 2.5 goes between 2 and 3.",
+          "required": true
+        }
+      ]
+    },
+    "pressFacts": {
+      "path": "content/press-facts",
+      "render": false,
+      "sortBy": "order",
+      "sortOrder": "asc",
+      "label": "Press: facts",
+      "one": "fact",
+      "help": "The facts on the press page and on the fact sheet. Words in curly brackets, like {yearly-price}, are filled in from “App Store, prices, shared facts”.",
+      "body": {
+        "label": "The fact"
+      },
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "What it is about",
+          "required": true
+        },
+        {
+          "name": "more",
+          "type": "textarea",
+          "label": "Smaller text after it",
+          "help": "Only for the three big facts."
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "normal",
+            "big"
+          ],
+          "required": true,
+          "label": "Size"
+        },
+        {
+          "name": "where",
+          "type": "select",
+          "options": [
+            "both",
+            "page",
+            "sheet"
+          ],
+          "required": true,
+          "label": "Where it goes",
+          "optionLabels": {
+            "both": "both: press page and fact sheet",
+            "page": "page: only the press page",
+            "sheet": "sheet: only the fact sheet (PDF)"
+          }
+        },
+        {
+          "name": "pageEnd",
+          "type": "text",
+          "label": "Added at the end on the press page"
+        },
+        {
+          "name": "sheetEnd",
+          "type": "text",
+          "label": "Added at the end on the fact sheet"
+        },
+        {
+          "name": "order",
+          "type": "text",
+          "label": "Place on the page",
+          "help": "1 comes first. 2.5 goes between 2 and 3.",
+          "required": true
+        }
+      ]
+    },
+    "pressRules": {
+      "path": "content/press-rules",
+      "render": false,
+      "sortBy": "order",
+      "sortOrder": "asc",
+      "label": "Press: how to write it",
+      "one": "rule",
+      "body": {
+        "label": "Text after the rule"
+      },
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Rule",
+          "required": true
+        },
+        {
+          "name": "order",
+          "type": "text",
+          "label": "Place on the page",
+          "help": "1 comes first. 2.5 goes between 2 and 3.",
+          "required": true
+        }
+      ]
+    },
+    "logos": {
+      "path": "content/logos",
+      "render": false,
+      "sortBy": "order",
+      "sortOrder": "asc",
+      "label": "Press: logos",
+      "one": "logo",
+      "help": "Each version on the ground it is for, with its two files to download.",
+      "body": false,
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Name",
+          "required": true
+        },
+        {
+          "name": "alt",
+          "type": "text",
+          "label": "The picture in words",
+          "required": true
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "label": "Small note under the name"
+        },
+        {
+          "name": "image",
+          "type": "image",
+          "label": "Picture on the page",
+          "required": true
+        },
+        {
+          "name": "svg",
+          "type": "image",
+          "label": "SVG file to download",
+          "required": true
+        },
+        {
+          "name": "svgName",
+          "type": "text",
+          "label": "Name of the SVG file when saved",
+          "required": true
+        },
+        {
+          "name": "png",
+          "type": "image",
+          "label": "PNG file to download",
+          "required": true
+        },
+        {
+          "name": "pngName",
+          "type": "text",
+          "label": "Name of the PNG file when saved",
+          "required": true
+        },
+        {
+          "name": "ground",
+          "type": "select",
+          "options": [
+            "light",
+            "blush",
+            "petal",
+            "lamp",
+            "night",
+            "pink"
+          ],
+          "required": true,
+          "label": "Colour behind it",
+          "optionLabels": {
+            "light": "light: nearly white",
+            "blush": "blush: soft pink",
+            "petal": "petal: pale pink",
+            "lamp": "lamp: yellow",
+            "night": "night: dark",
+            "pink": "pink: raspberry"
+          }
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "normal",
+            "broad",
+            "icon",
+            "low"
+          ],
+          "required": true,
+          "label": "Size of the box",
+          "optionLabels": {
+            "broad": "broad: two columns wide",
+            "icon": "icon: with round corners",
+            "low": "low: for a wide logo"
+          }
+        },
+        {
+          "name": "order",
+          "type": "text",
+          "label": "Place on the page",
+          "help": "1 comes first. 2.5 goes between 2 and 3.",
+          "required": true
+        }
+      ]
+    },
+    "logoRules": {
+      "path": "content/logo-rules",
+      "render": false,
+      "sortBy": "order",
+      "sortOrder": "asc",
+      "label": "Press: logo, do and don’t",
+      "one": "rule",
+      "body": false,
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Rule",
+          "required": true
+        },
+        {
+          "name": "list",
+          "type": "select",
+          "options": [
+            "do",
+            "dont"
+          ],
+          "required": true,
+          "label": "Which list",
+          "optionLabels": {
+            "do": "Do",
+            "dont": "Don’t"
+          }
+        },
+        {
+          "name": "order",
+          "type": "text",
+          "label": "Place on the page",
+          "help": "1 comes first. 2.5 goes between 2 and 3.",
+          "required": true
+        }
+      ]
+    },
+    "screenshots": {
+      "path": "content/screenshots",
+      "render": false,
+      "sortBy": "order",
+      "sortOrder": "asc",
+      "label": "Press: screenshots",
+      "one": "screenshot",
+      "help": "The small picture is on the page, the full one opens from it. The press kit takes its screenshots from media/press/screenshots and draws the small ones itself.",
+      "body": false,
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Name",
+          "required": true
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "label": "Device and appearance",
+          "required": true
+        },
+        {
+          "name": "device",
+          "type": "select",
+          "options": [
+            "iphone",
+            "ipad"
+          ],
+          "required": true,
+          "label": "Row",
+          "optionLabels": {
+            "iphone": "iPhone",
+            "ipad": "iPad"
+          }
+        },
+        {
+          "name": "alt",
+          "type": "textarea",
+          "label": "The picture in words",
+          "required": true
+        },
+        {
+          "name": "image",
+          "type": "image",
+          "label": "Full picture",
+          "required": true
+        },
+        {
+          "name": "preview",
+          "type": "image",
+          "label": "Small picture",
+          "required": true
+        },
+        {
+          "name": "order",
+          "type": "text",
+          "label": "Place on the page",
+          "help": "1 comes first. 2.5 goes between 2 and 3.",
+          "required": true
+        }
+      ]
+    },
+    "pictures": {
+      "path": "content/pictures",
+      "render": false,
+      "sortBy": "order",
+      "sortOrder": "asc",
+      "label": "Press: pictures",
+      "one": "picture",
+      "help": "The drawings at the end of the press page. They are drawn by website/sources/social.",
+      "body": false,
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Name",
+          "required": true,
+          "help": "Only seen here."
+        },
+        {
+          "name": "alt",
+          "type": "textarea",
+          "label": "The picture in words",
+          "required": true
+        },
+        {
+          "name": "image",
+          "type": "image",
+          "label": "Full picture",
+          "required": true
+        },
+        {
+          "name": "preview",
+          "type": "image",
+          "label": "Small picture",
+          "required": true
+        },
+        {
+          "name": "order",
+          "type": "text",
+          "label": "Place on the page",
+          "help": "1 comes first. 2.5 goes between 2 and 3.",
+          "required": true
+        }
+      ]
+    },
+    "pages": {
+      "path": "content/pages",
+      "urlPattern": "/:slug/",
+      "template": "page",
+      "label": "Pages",
+      "one": "page",
+      "help": "How it works, Help, Privacy Policy, Terms of Service.",
+      "body": {
+        "label": "The page",
+        "help": "## starts a section. {#name} after a heading gives it an address of its own, for links like /support/#name. {who-knows-what}, on a line of its own, puts the drawing with “Who knows what” there."
+      },
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Title in the browser tab",
+          "required": true
+        },
+        {
+          "name": "heading",
+          "type": "text",
+          "label": "Heading on the page",
+          "help": "Empty: the same as the title."
+        },
+        {
+          "name": "description",
+          "type": "textarea",
+          "label": "Description for search engines and link previews",
+          "required": true
+        },
+        {
+          "name": "date",
+          "type": "date",
+          "label": "Last updated",
+          "help": "Shown under the heading. Leave it empty on pages without a date."
+        }
+      ]
+    },
+    "footerLinks": {
+      "path": "content/footer-links",
+      "render": false,
+      "sortBy": "order",
+      "sortOrder": "asc",
+      "label": "Links at the bottom",
+      "one": "link",
+      "help": "On every page. The menu at the top is under “Navigation”, and the lines below these links are under “Settings”, “Footer note”.",
+      "body": false,
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Words",
+          "required": true
+        },
+        {
+          "name": "address",
+          "type": "text",
+          "label": "Address",
+          "required": true
+        },
+        {
+          "name": "order",
+          "type": "text",
+          "label": "Place on the page",
+          "help": "1 comes first. 2.5 goes between 2 and 3.",
+          "required": true
+        }
+      ]
+    },
+    "notFound": {
+      "path": "content/not-found",
+      "render": false,
+      "label": "Page not found",
+      "single": true,
+      "help": "What people see at an address that doesn’t exist.",
+      "body": {
+        "label": "Text"
+      },
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Title in the browser tab",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "label": "What this page is, in a few words",
+          "required": true,
+          "help": "For browsers and search engines."
+        },
+        {
+          "name": "heading",
+          "type": "text",
+          "label": "Headline",
+          "required": true
+        },
+        {
+          "name": "button",
+          "type": "text",
+          "label": "Button to the home page",
+          "required": true
+        },
+        {
+          "name": "help",
+          "type": "text",
+          "label": "Link to Help",
+          "required": true
+        }
+      ]
+    }
+  },
+  "plugins": [
+    "phosphor",
+    "field-labels",
+    "static-root"
+  ]
+}

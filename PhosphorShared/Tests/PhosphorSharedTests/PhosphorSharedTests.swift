@@ -15,11 +15,11 @@ import Testing
     #expect(FilterCategory.allCases.count == 4)
 }
 
-@Test func filterCategoryDisplayNames() {
-    #expect(FilterCategory.ads.displayName == "Ads")
-    #expect(FilterCategory.trackers.displayName == "Trackers")
-    #expect(FilterCategory.malware.displayName == "Malware")
-    #expect(FilterCategory.adultContent.displayName == "Adult Content")
+@Test func filterCategoryNames() {
+    #expect(FilterCategory.ads.name == "Ads")
+    #expect(FilterCategory.trackers.name == "Trackers")
+    #expect(FilterCategory.malware.name == "Dangerous sites")
+    #expect(FilterCategory.adultContent.name == "Adult sites")
 }
 
 @Test func filterCategoryCodable() throws {
@@ -160,6 +160,35 @@ import Testing
     #expect(blockURLs.contains("https://ads.example.com"))
     #expect(!blockURLs.contains("https://good.example.com"))
     #expect(!blockURLs.contains("https://should-not-appear.example.com"))
+}
+
+/// An earlier version had a switch for the allowed domains.
+@Test func allowedDomainsLeftOffAreSwitchedOn() throws {
+    let tempDir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: tempDir) }
+
+    let store = FilterListStore(containerURL: tempDir)
+    #expect(try !store.enableAllowedDomains())
+    var ads = FilterList(name: "Ads", category: .ads, source: .bundled)
+    try store.saveRules([FilterRule(url: "ads.example"), FilterRule(url: "other.example")], for: &ads)
+    var trackers = FilterList(name: "Trackers", category: .trackers, source: .bundled, isEnabled: false)
+    try store.saveRules([FilterRule(url: "tracker.example")], for: &trackers)
+    var retired = FilterList(name: "My Rules", category: .ads, source: .manual, isEnabled: false)
+    retired.isRetired = true
+    try store.upsertList(retired)
+    try store.allowDomains(["ads.example"])
+    #expect(try !store.enableAllowedDomains())
+
+    var allowed = try #require(try store.loadVisibleLists().first(where: \.isAllowList))
+    allowed.isEnabled = false
+    try store.upsertList(allowed)
+    #expect(try store.loadAllEnabledBlockRules() == ["ads.example", "other.example"])
+
+    #expect(try store.enableAllowedDomains())
+    #expect(try store.loadAllEnabledBlockRules() == ["other.example"])
+    // Nothing else is switched on.
+    #expect(try store.loadLists().filter(\.isEnabled).map(\.name).sorted() == ["Ads", FilterList.allowedDomainsName])
 }
 
 @Test func storeRemoveList() throws {

@@ -1,15 +1,18 @@
 # TODO
 
-State as of 2026-10-01. URL filtering works on device (iPhone 15 Pro Max on
+State as of 2026-12-25. URL filtering works on device (iPhone 15 Pro Max on
 iOS 27.0, iPhone 11 Pro Max on iOS 26.6.1): adult sites, ad and tracker hosts, and
-Apple's onboarding test URL are blocked. Xcode 27 (27A266a, iOS 27.0 SDK) is installed
-and builds the app. On iOS 27 subdomains of listed domains are now blocked too.
+Apple's onboarding test URL are blocked. The app needs Xcode 27 (iOS 27 SDK) to build, for
+`FilterParsing`. On 2026-12-25 the Mac Studio had Xcode 27.3 and the MacBook only 26.6. On iOS 27 subdomains of listed domains are now blocked too.
 
 ## Next session: start here
 
-1. Test the paywall and trial with local StoreKit (see Subscription below).
-2. App Store Connect: change the prices (see App Store).
-3. Commit the subscription gating, new prices and site copy (uncommitted on `main`).
+1. Archive 1.0 (7) with Xcode 27 or Xcode Cloud and check the items under "Build 7" on a
+   phone.
+2. Upload build 7 and the new Lists and Settings screenshots, then submit.
+3. Publish the website changes that came with build 7. The website is now a Plain CMS site on
+   Cloudflare Pages (`website/README.md`), and it goes live when this reaches `main`. Until then
+   phosphor.online shows a copy of the old site that was uploaded by hand.
 
 ## Where things are
 
@@ -20,6 +23,31 @@ and builds the app. On iOS 27 subdomains of listed domains are now blocked too.
   and `LiveProbeTests.swift` for querying the live PIR server from a Mac.
 - `build/pmd` (git-ignored) is a venv with `pymobiledevice3` for reading device logs
   over USB.
+
+## Build 7
+
+1.0 blocks only what the PIR server lists, and the server lists the built-in domains.
+
+- [x] "Update frequency", "Update now" and "Refresh" are gone. Refreshing on the phone
+      could not block a new domain and stopped blocking those the source had dropped.
+- [x] Built-in lists change with the app. Raise `BundledListLoader.bundledListVersion`
+      when they do: the import then replaces their contents and keeps them on or off.
+      Rebuild the server database from the same files. Version 4 also restores lists an
+      earlier build refreshed.
+- [x] Custom lists and manual block entries are hidden. Those on test installs are
+      retired: switched off and hidden, with their rules kept.
+- [x] Allowing a domain stays, since it leaves the domain out of the prefilter and needs
+      no server. It covers the domain with and without `www.`; subdomains with their own
+      entry stay blocked, and a subdomain cannot be allowed while its parent is listed.
+      About 1 in 1,000 allowed domains stays blocked by chance, as a prefilter false
+      positive that the server then confirms.
+- [x] Import only switches the built-in lists on or off. It used to replace the lists
+      with ones whose rules were not on the phone, which left nothing to block.
+- [ ] On a phone: update a build 6 install to build 7 and check that filtering still
+      runs without setting it up again.
+- [ ] On a phone: allow a listed domain, reopen Safari and check that it loads; delete it
+      from "Allowed domains" and check that it is blocked again.
+- [ ] Custom blocking can return once the server can list custom domains.
 
 ## Checking the filter
 
@@ -177,7 +205,7 @@ it is the default), monthly $1.99, 7-day free trial on both, no lifetime plan.
       (there was none before). Description, promotional text and review notes updated:
       new prices, no "first app" or dashboard claims, trial steps in the notes.
 - [x] App Review note updated (trial steps, starting wait, subscription behaviour).
-- [ ] Apple's relay onboarding for NE URL Filter configuration
+- [x] (Onboarded 2026-12-25.) Apple's relay onboarding for NE URL Filter configuration
       `b2f98894-6a27-4a1d-b050-79e23fd81022`: Status Approved, Onboarding Status
       "Queued" on 2026-10-01 (CloudKit Console > Identity & Trust). App Store and
       TestFlight builds reach the PIR server only through the relay, so do not submit
@@ -204,7 +232,11 @@ it is the default), monthly $1.99, 7-day free trial on both, no lifetime plan.
       `Tools/appstore-screenshots` from the debug screenshot mode; no "99.9%", "four
       lists" or "resume automatically" claims. The setup and About screens no longer say
       99.9%, and bundled lists show under Built-in again. These app changes are not in
-      TestFlight build 5: upload build 6 before submitting.
+      TestFlight build 5: upload build 6 before submitting. The Lists and Settings
+      screenshots were retaken 2026-12-25 for build 7 and have to be uploaded again.
+- [x] TestFlight build 6 on a phone (2026-12-25): doubleclick.com and xvideos.com are
+      blocked, both load while paused, and the trial purchase works. CloudKit Console
+      shows the relay configuration as Onboarded.
 - [ ] Resubmit with a note for App Review that
       Safari has to be reopened after a list is changed. Not needed after first setup:
       on a clean install Safari blocked at once without being reopened (2026-10-01).

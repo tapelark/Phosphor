@@ -1,0 +1,6 @@
+{
+  "name": "phosphor",
+  "version": "1.0.0",
+  "description": "Phosphor's own: gets the content ready for the phosphor theme. Shared facts and the release switch, line breaks in headings, sections of a page, sizes of pictures.",
+  "hooks": ["transformContent", "renderPage", "afterBuild"]
+}

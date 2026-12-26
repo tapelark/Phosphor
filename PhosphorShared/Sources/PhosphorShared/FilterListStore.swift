@@ -45,6 +45,11 @@ public final class FilterListStore: Sendable {
         containerURL.appendingPathComponent(Self.metadataFilename)
     }
 
+    /// When the lists last changed, or nil before the first import.
+    var lastChange: Date? {
+        try? FileManager.default.attributesOfItem(atPath: metadataURL.path())[.modificationDate] as? Date
+    }
+
     private var statsURL: URL {
         containerURL.appendingPathComponent(Self.statsFilename)
     }
@@ -69,6 +74,31 @@ public final class FilterListStore: Sendable {
         }
         let data = try Data(contentsOf: metadataURL)
         return try decoder.decode([FilterList].self, from: data)
+    }
+
+    /// The lists to show in the app and to count: all but the retired ones.
+    public func loadVisibleLists() throws -> [FilterList] {
+        try loadLists().filter { !$0.isRetired }
+    }
+
+    /// Switches the built-in lists on or off as in an exported configuration, matching
+    /// them by name. Everything else in the file is ignored: an export has no rules in
+    /// it, and custom lists cannot block. Returns how many built-in lists it named.
+    @discardableResult
+    public func applyListStates(from imported: [FilterList]) throws -> Int {
+        var states: [String: Bool] = [:]
+        for list in imported where !list.isAllowList && !list.isRetired {
+            states[list.name] = list.isEnabled
+        }
+        var lists = try loadLists()
+        var matched = 0
+        for index in lists.indices where !lists[index].isAllowList && !lists[index].isRetired {
+            guard let isEnabled = states[lists[index].name] else { continue }
+            lists[index].isEnabled = isEnabled
+            matched += 1
+        }
+        if matched > 0 { try saveLists(lists) }
+        return matched
     }
 
     /// Save all filter list metadata atomically.
@@ -128,22 +158,23 @@ public final class FilterListStore: Sendable {
 
     /// Load all block rules from enabled lists. Used by the extension to build the Bloom filter.
     public func loadAllEnabledBlockRules() throws -> [String] {
-        let lists = try loadLists().filter(\.isEnabled)
+        let lists = try loadVisibleLists().filter(\.isEnabled)
         var urls: [String] = []
         for list in lists {
             let rules = try loadRules(for: list)
             let blockURLs = rules.filter { $0.action == .block }.map(\.url)
             urls.append(contentsOf: blockURLs)
         }
-        // Remove any URLs that appear in allow rules
-        let allowURLs = try loadAllAllowRules()
-        let allowSet = Set(allowURLs)
-        return urls.filter { !allowSet.contains($0) }
+        // Remove any URLs that appear in allow rules. Both sides are compared in the form
+        // the system looks up, so allowing `example.com` also drops `www.example.com`.
+        let allowSet = Set(PrefilterStore.normalized(try loadAllAllowRules()))
+        guard !allowSet.isEmpty else { return urls }
+        return urls.filter { !allowSet.contains(PrefilterStore.normalized($0)) }
     }
 
     /// Load all allow rules from enabled lists.
     private func loadAllAllowRules() throws -> [String] {
-        let lists = try loadLists().filter(\.isEnabled)
+        let lists = try loadVisibleLists().filter(\.isEnabled)
         var urls: [String] = []
         for list in lists {
             let rules = try loadRules(for: list)
@@ -151,6 +182,36 @@ public final class FilterListStore: Sendable {
             urls.append(contentsOf: allowURLs)
         }
         return urls
+    }
+
+    /// Adds domains to the list of allowed domains, creating it if needed. A domain on it
+    /// is left out of the prefilter, so the system lets it through without asking the
+    /// server.
+    public func allowDomains(_ domains: [String]) throws {
+        guard !domains.isEmpty else { return }
+        var list = try loadVisibleLists().first(where: \.isAllowList)
+            ?? FilterList(name: FilterList.allowedDomainsName, category: .ads, source: .manual)
+        var rules = try loadRules(for: list)
+        var known = Set(rules.map(\.url))
+        for domain in domains where known.insert(domain).inserted {
+            rules.append(FilterRule(url: domain, action: .allow))
+        }
+        // Someone who allows a domain expects it to work, even if the list was off.
+        list.isEnabled = true
+        try saveRules(rules, for: &list)
+    }
+
+    /// Switches the list of allowed domains on. Earlier versions had a switch for it. Now
+    /// there is none, and a list that was left off would show its domains as allowed while
+    /// they are blocked. Returns whether it was off.
+    @discardableResult
+    public func enableAllowedDomains() throws -> Bool {
+        var lists = try loadLists()
+        let off = lists.indices.filter { lists[$0].isAllowList && !lists[$0].isRetired && !lists[$0].isEnabled }
+        guard !off.isEmpty else { return false }
+        for index in off { lists[index].isEnabled = true }
+        try saveLists(lists)
+        return true
     }
 
     // MARK: - Block Stats

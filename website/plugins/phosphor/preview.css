@@ -1,0 +1,9 @@
+
+/* The editor's preview of a page: the look of .doc in theme.css, for the preview's own markup. */
+body { font: 500 var(--size-text)/1.5 var(--font-text); color: var(--text); background: var(--paper); }
+.prose h2 { font: 700 1.5rem/1.25 var(--font-text); letter-spacing: -.01em; margin-top: var(--space-7); padding-top: var(--space-6); border-top: 2px solid var(--line); }
+.prose h3 { font: 700 1.125rem/1.4 var(--font-text); letter-spacing: 0; margin-top: 24px; }
+.prose p, .prose ul, .prose ol { margin-top: 14px; }
+.prose a { color: var(--accent); font-weight: 600; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose li { margin-top: 8px; padding-left: .3em; }
