@@ -7,12 +7,10 @@ Apple's onboarding test URL are blocked. The app needs Xcode 27 (iOS 27 SDK) to 
 
 ## Next session: start here
 
-1. Archive 1.0 (7) with Xcode 27 or Xcode Cloud and check the items under "Build 7" on a
-   phone.
-2. Upload build 7 and the new Lists and Settings screenshots, then submit.
-3. Publish the website changes that came with build 7. The website is now a Plain CMS site on
-   Cloudflare Pages (`website/README.md`), and it goes live when this reaches `main`. Until then
-   phosphor.online shows a copy of the old site that was uploaded by hand.
+1. Test 1.0 (7) from TestFlight on a phone: the items under "Build 7". It was uploaded on
+   2026-12-26 with the new design.
+2. Check the product page in App Store Connect, then submit. Its pictures are in
+   `Tools/appstore-screenshots/out/`.
 
 ## Where things are
 

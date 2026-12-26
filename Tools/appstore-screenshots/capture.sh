@@ -21,12 +21,15 @@ WORK=/tmp/phosphor-screenshots
 
 # name | device | appearance | screen | state
 # iphone is held upright; ipad-wide is the iPad on its side.
+# The two plans are for App Review: App Store Connect wants a picture with each subscription.
 SHOTS='
 iphone-home|iphone|light|home|
 iphone-paused|iphone|light|home|paused
 iphone-blocking|iphone|light|blocking|
 iphone-check|iphone|light|check|
 iphone-allowed|iphone|light|check|just-allowed
+iphone-plans-yearly|iphone|light|paywall|yearly
+iphone-plans-monthly|iphone|light|paywall|monthly
 iphone-dark-home|iphone|dark|home|
 iphone-dark-check|iphone|dark|check|
 iphone-dark-blocking|iphone|dark|blocking|empty
