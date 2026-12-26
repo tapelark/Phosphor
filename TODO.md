@@ -13,10 +13,11 @@ Apple's onboarding test URL are blocked. The app needs Xcode 27 (iOS 27 SDK) to 
    `Tools/appstore-screenshots/out/`: 1 to 6 on the main page, `trackers` and `adult` first
    on the two custom product pages, `review/` with the two subscriptions (their pictures are
    drawn from the `subscription-*.svg` files).
-3. Do not use "Resubmit to App Review" on the submission of May 2: it holds only the app, and
-   App Store Connect adds nothing to a submission with unresolved issues. The first
-   subscriptions must be reviewed with the app, so put version 1.0, the group "Phosphor
-   Premium" and both subscriptions in one new submission.
+3. The draft submission of 2026-12-26 holds version 1.0, the group "Phosphor Premium" and both
+   subscriptions; the first subscriptions must be reviewed with the app. The rejected one of
+   May 2 held only the app and could not take more, so it was cancelled.
+4. After approval, submit the two custom product pages. Not with the app: what is submitted
+   together is approved together.
 
 ## Where things are
 
