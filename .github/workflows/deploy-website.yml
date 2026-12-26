@@ -29,9 +29,10 @@ jobs:
       run:
         working-directory: website
     steps:
+      # Not with persist-credentials: false. It makes this step run "git submodule foreach", which stops with an error here:
+      # PIRServer/privacy-gateway-server-go is a submodule without an entry in .gitmodules. The token left behind can only
+      # read this public repository, and only until the job ends.
       - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: 22 # Plain needs 20, but wrangler 4 needs 22.19 or later
