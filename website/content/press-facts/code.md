@@ -5,4 +5,4 @@ where: both
 order: "11"
 ---
 
-Open, under the MIT licence: [github.com/tapelark/Phosphor](https://github.com/tapelark/Phosphor)
+Open for anyone to read. Free for non-commercial use, with credit: [github.com/tapelark/Phosphor](https://github.com/tapelark/Phosphor)

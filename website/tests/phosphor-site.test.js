@@ -94,6 +94,16 @@ test('the visitor counter is the only other site a page asks for anything', asyn
   }
 });
 
+test('every page credits Plain CMS, and none calls the code MIT or open source', async () => {
+  const { page } = await site('credit');
+  for (const file of PAGES) {
+    const text = page(file);
+    assert.match(text.slice(text.indexOf('<footer>')), /Built with <a href="https:\/\/github\.com\/plain-cms\/plain"[^>]*>Plain CMS<\/a>/, file);
+    // "open-source" on the privacy page is about GoatCounter.
+    assert.doesNotMatch(text, /MIT licen[cs]e|\bopen source\b/i, file);
+  }
+});
+
 test('Cloudflare is told to leave the e-mail addresses alone on every page', async () => {
   // Without these comments it swaps each address for "[email protected]", which only turns back with scripts on.
   const { page } = await site('email');

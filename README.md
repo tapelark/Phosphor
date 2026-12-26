@@ -1,6 +1,6 @@
 # Phosphor
 
-![App Store: pending review](https://img.shields.io/badge/App%20Store-pending%20review-orange?logo=apple) ![iOS 26+](https://img.shields.io/badge/iOS-26%2B-black) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+![App Store: pending review](https://img.shields.io/badge/App%20Store-pending%20review-orange?logo=apple) ![iOS 26+](https://img.shields.io/badge/iOS-26%2B-black) [![Licence: noncommercial, with credit](https://img.shields.io/badge/licence-noncommercial%2C%20with%20credit-D6336C)](LICENSE)
 
 **Privacy-preserving, system-wide URL filtering for iOS 26 — powered by Apple's `NEURLFilterManager` API.**
 
@@ -26,7 +26,8 @@ works through Apple's Oblivious HTTP relay, and is being prepared for review.
 Development builds talk to the server directly.
 
 On the App Store it will be a subscription (7 days free, then $12.99 a year or $1.99 a
-month) that pays for the PIR server. The code is MIT-licensed and you can build it yourself.
+month) that pays for the PIR server. The code is here for anyone to read, and you can build it
+yourself for noncommercial use. See [License](#license).
 
 ## How It Works
 
@@ -150,7 +151,7 @@ Phosphor/
 | No VPN required | **Yes** | No* | No | No | No |
 | Privacy model | PIR + HE | Trust DNS | Trust VPN | On-device | Trust Cloudflare |
 | App sees your URLs | **Never** | Yes (DNS) | Yes (VPN) | No | Yes (DNS) |
-| Open source | **Yes** | No | Partial | Yes | No |
+| Code you can read | **Yes** | No | Partial | Yes | No |
 | Custom filter lists | Not yet | Yes | Yes | Limited | No |
 | iOS 26 native API | **Yes** | No | No | No | No |
 | Price | $12.99/yr, 7 days free (App Store); free to build yourself† | Freemium | Paid | Free | Freemium |
@@ -169,6 +170,11 @@ See [SECURITY.md](SECURITY.md) for the threat model and vulnerability disclosure
 
 ## License
 
-The source code is licensed under the [MIT License](LICENSE) — free to use, modify, and distribute.
+Phosphor's code is public, but it is not open source in the usual sense. The terms are in [LICENSE](LICENSE). In short:
 
-> **Note:** The Phosphor name, logo, and branding are proprietary and may not be used without permission. You are free to fork and modify the code, but please use your own name and branding for derivative works.
+- **Noncommercial use is free.** You may read, use, change and share the code for noncommercial purposes, under the [PolyForm Noncommercial License 1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0.md).
+- **Credit Phosphor with a link.** An app, website or anything else based on this code has to say so where people can see it: "Based on [Phosphor](https://phosphor.online)". The link goes to phosphor.online or to Phosphor's page in the App Store.
+- **Commercial use needs permission.** That includes selling an app based on this code. Write to legal@phosphor.online first.
+- **The name, logo, app icon and firefly are not included.** Use your own name and branding.
+
+The filter lists, the fonts and [Plain CMS](https://github.com/plain-cms/plain), which builds the website, are the work of others and keep their own licences.

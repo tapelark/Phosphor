@@ -19,7 +19,7 @@ Phosphor's security properties are largely inherited from Apple's `NEURLFilterMa
 
 | Risk | Description | Mitigation |
 |------|-------------|------------|
-| **PIR server + Privacy Pass issuer collusion** | Both are operated by the app developer. A malicious developer could theoretically correlate token issuance with PIR queries. | This is a known limitation of the architecture. Phosphor is open source — you can audit the server and self-host. |
+| **PIR server + Privacy Pass issuer collusion** | Both are operated by the app developer. A malicious developer could theoretically correlate token issuance with PIR queries. | This is a known limitation of the architecture. The code is public: you can audit it, and run your own server. |
 | **Bloom filter false positives** | A crafted Bloom filter could force all URLs through PIR, increasing the server's ability to infer browsing patterns (via timing and volume). | Phosphor uses standard optimal parameters with 0.1% false positive rate. The filter is deterministically built from the published block list. |
 | **Malicious filter lists** | A list could block legitimate sites (denial of service) or fail to block malicious sites. | The app uses only its bundled lists, from well-known, community-maintained sources. Users control which are enabled and can allow single domains. |
 | **Extension memory exhaustion** | A very large filter list could exceed the 15 MB extension memory limit, crashing the extension. | Rules are stored in separate files per list. The Bloom filter is compact (~220 KB for 123K URLs). |
@@ -70,5 +70,5 @@ The following are **out of scope**:
 1. **Least privilege** — The extension only reads filter data; it never sees URLs. The app never sees browsing activity.
 2. **No telemetry** — Zero analytics, crash reporting, or network calls beyond PIR queries and App Store purchases.
 3. **Minimal data** — The shared container stores only domain lists and aggregate counters. No PII, no browsing history, no timestamps of individual events.
-4. **Open source** — All code is auditable. The PIR server can be self-hosted.
+4. **Public code** — All code is auditable. The PIR server can be self-hosted.
 5. **Fail open** — By default (`shouldFailClosed = false`), if PIR fails, URLs are allowed rather than blocked. Availability over false security.

@@ -36,6 +36,6 @@ All five are public. They come with the app and change when the app is updated.
 
 ## For the curious. {#curious}
 
-The first check is a Bloom filter. The sealed question is Private Information Retrieval with homomorphic encryption, sent over Oblivious HTTP. The blocking itself is done by iOS, through NEURLFilter. All our code is open, under the MIT licence.
+The first check is a Bloom filter. The sealed question is Private Information Retrieval with homomorphic encryption, sent over Oblivious HTTP. The blocking itself is done by iOS, through NEURLFilter. All our code is open for anyone to read.
 
 [Read the code](https://github.com/tapelark/Phosphor)

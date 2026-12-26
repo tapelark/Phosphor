@@ -1,21 +1,69 @@
-MIT License
+PHOSPHOR LICENCE
 
-Copyright (c) 2026 Phosphor Contributors
+Copyright (c) 2026 Phosphor (https://phosphor.online)
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+In short: you may read this code, and you may use it, change it and build on it
+for noncommercial purposes, if what you make credits Phosphor with a link. Any
+commercial use needs written permission first: legal@phosphor.online
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The short version is only a summary. These are the terms.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+
+1. THE LICENCE
+
+The licensor is the owner of Phosphor, who can be reached at the address above.
+The software is everything in this repository, except what section 3 names.
+
+The software is licensed under the PolyForm Noncommercial License 1.0.0. Its
+text is in LICENSE-PolyForm-Noncommercial-1.0.0.md, next to this file, and at
+https://polyformproject.org/licenses/noncommercial/1.0.0
+
+Section 2 is an added condition of the licensor. It is not part of the PolyForm
+license. You have a licence only if you keep to both.
+
+These lines have to go with every copy of any part of the software:
+
+Required Notice: Copyright (c) 2026 Phosphor (https://phosphor.online)
+Required Notice: Based on Phosphor, https://phosphor.online
+
+
+2. CREDIT
+
+This section applies when you give other people an app, a website, a service or
+any other work that contains part of the software, or is based on it, changed or
+not. That work has to show this credit:
+
+    Based on Phosphor (https://phosphor.online)
+
+a. "Phosphor" has to be a working link to https://phosphor.online or to the page
+   of the Phosphor app in the App Store.
+b. People have to be able to find it and read it without searching for it. In an
+   app, put it on the About, Settings or a similar screen. On a website, put it
+   in the footer or on the home page. For anything else, and for source code, put
+   it in the README or the main documentation.
+c. You may translate it, or word it differently, if it still says that your work
+   is based on Phosphor. It must not suggest that Phosphor made your work or
+   approves of it.
+
+Written permission for commercial use does not lift this section, unless it says
+that it does.
+
+
+3. WHAT THIS LICENCE DOES NOT COVER
+
+a. The Phosphor name, logo and app icon, the firefly, and the pictures and
+   screenshots of the app. Do not use them in or for your own work. You may use
+   the name to give the credit in section 2. For articles and reviews, see
+   https://phosphor.online/press/
+b. Work of other people in this repository. It stays under its own terms:
+   - the filter lists in Phosphor/Resources/BundledLists. The app names their
+     authors and terms under "List and font credits"
+   - the fonts Bagel Fat One and Figtree: SIL Open Font License 1.1, in the
+     OFL-*.txt files next to them
+   - Plain CMS, which builds the website: MIT License, in website/LICENSE. The
+     files that belong to it are listed in website/engine.json
+c. The app from the App Store and the server it talks to. For those, see
+   https://phosphor.online/terms/
+
+
+This licence covers the software as published from 26 December 2026 on.
