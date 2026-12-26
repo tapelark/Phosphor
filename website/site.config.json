@@ -1179,7 +1179,7 @@
       "template": "page",
       "label": "Pages",
       "one": "page",
-      "help": "How it works, Help, Privacy Policy, Terms of Service.",
+      "help": "How it works, Help, About, Privacy Policy, Terms of Service.",
       "body": {
         "label": "The page",
         "help": "## starts a section. {#name} after a heading gives it an address of its own, for links like /support/#name. {who-knows-what}, on a line of its own, puts the drawing with “Who knows what” there."
@@ -1208,6 +1208,24 @@
           "type": "date",
           "label": "Last updated",
           "help": "Shown under the heading. Leave it empty on pages without a date."
+        },
+        {
+          "name": "photo",
+          "type": "image",
+          "label": "Photo of a person",
+          "help": "A square picture. Shown in a circle, with the two fields below it. Leave it empty on pages without a person."
+        },
+        {
+          "name": "person",
+          "type": "text",
+          "label": "Name of the person",
+          "help": "Also says what the photo shows, for people who can’t see it."
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "label": "What the person does",
+          "help": "A few words, under the name."
         }
       ]
     },
