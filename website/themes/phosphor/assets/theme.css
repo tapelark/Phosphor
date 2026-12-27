@@ -322,6 +322,12 @@ details p { padding-bottom: 24px; max-width: 34em; line-height: 1.55; }
 .doc .who h2 { margin: 0; padding: 0; border: 0; }
 .doc .who p { font-size: 1.125rem; margin-top: 8px; }
 
+/* A person, in the light. On a wide screen the photo stands in the empty space beside the column. */
+.person { display: flex; align-items: center; gap: 56px; margin: 64px 0 60px 32px; }
+.person img { flex: none; width: 148px; height: 148px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 10px var(--lamp), 0 0 0 21px var(--ring-3), 0 0 0 32px var(--ring-1); }
+.person b { display: block; font: 700 1.375rem/1.25 var(--font-text); letter-spacing: -.01em; }
+.person span { display: block; margin-top: 4px; color: var(--text-2); }
+
 /* ---- 404 ------------------------------------------------------------------ */
 .lost { background: var(--ground-off); min-height: 100svh; display: flex; flex-direction: column; }
 .lost main { flex: 1; position: relative; min-height: 640px; --R: 132px; --sx: var(--gutter); --sw: calc(var(--R)*.66); --cx: calc(var(--sx) + var(--sw)/2 + 1.13*var(--R)); --cy: calc(100% - 56px - 1.06*var(--R)); --ring-1: var(--halo-off); overflow: hidden; }
@@ -396,6 +402,12 @@ details p { padding-bottom: 24px; max-width: 34em; line-height: 1.55; }
   .who h3 { font-size: 1.875rem; }
   .doc .who { grid-template-columns: 1fr; gap: 28px; }
 }
+@media (min-width: 1240px) {
+  .doc:has(.person) { position: relative; }
+  .person { position: absolute; left: calc(var(--gutter) + 32px); top: calc(var(--space-8) + 40px); display: block; width: 250px; margin: 0; }
+  .person img { width: 232px; height: 232px; }
+  .person figcaption { margin-top: 56px; width: 232px; text-align: center; }
+}
 @media (min-width: 761px) {
   /* The section cuts the phone off above this line. */
   .quietly { visibility: hidden; }
@@ -410,7 +422,7 @@ details p { padding-bottom: 24px; max-width: 34em; line-height: 1.55; }
   .top { height: 64px; }
   .top img { height: 32px; }
   .top nav { gap: 18px; font-size: 1rem; }
-  .top nav .price-link { display: none; }
+  .top nav .price-link, .top nav a:nth-child(n+4) { display: none; } /* The rest is at the bottom of the page. */
 
   /* The stem ends above the browser's bar, so the firefly is in reach when it sleeps. The light closes faster at first: the ads should show early. */
   .hero { --R: 78px; --sx: 20px; --h: 700px; --st: 44px; --sb: clamp(456px, 100svh - 84px, 660px); --rmax: clamp(640px, 90vw + 280px, 860px); --r: calc((1 - var(--p))*(1 - var(--p))*var(--rmax)); }
@@ -475,6 +487,8 @@ details p { padding-bottom: 24px; max-width: 34em; line-height: 1.55; }
   .space br { display: none; }
 
   .doc { padding-top: var(--space-7); }
+  .person { gap: 38px; margin: 46px 0 44px 20px; }
+  .person img { width: 104px; height: 104px; box-shadow: 0 0 0 6px var(--lamp), 0 0 0 13px var(--ring-3), 0 0 0 20px var(--ring-1); }
   .doc .wire { margin-top: 164px; }
   .lost main { --R: 96px; min-height: 740px; }
   .lost .words { left: calc(var(--sx) + var(--sw) + 22px); }

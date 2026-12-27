@@ -56,7 +56,7 @@ const tokens = (facts) => ({
 });
 
 /** What search engines read about the app. The prices are the ones on the page. */
-function structuredData(home, facts, site) {
+function structuredData(home, facts, site, maker) {
   const url = `${site.url}/`;
   const offer = (name, price, per) => ({ '@type': 'Offer', name, price: price.replace(/[^\d.]/g, ''), priceCurrency: 'USD', description: `${facts.freeDays} days free, then ${price} ${per} until cancelled.` });
   return JSON.stringify({
@@ -67,6 +67,7 @@ function structuredData(home, facts, site) {
         '@type': 'MobileApplication', '@id': `${url}#app`, name: site.title, url, description: home.description, image: site.url + site.socialImage,
         operatingSystem: 'iOS 26 or later, iPadOS 26 or later', applicationCategory: 'UtilitiesApplication', isAccessibleForFree: false,
         softwareHelp: `${url}support/`, license: `https://github.com/${site.repo}/blob/main/LICENSE`,
+        ...(maker ? { author: { '@type': 'Person', '@id': `${site.url}${maker.url}#person`, name: maker.person, url: site.url + maker.url, ...(maker.photo ? { image: site.url + maker.photo } : {}) } } : {}),
         ...(facts.live ? { installUrl: facts.appStoreUrl } : {}),
         offers: [offer('Yearly', facts.yearlyPrice, 'a year'), offer('Monthly', facts.monthlyPrice, 'a month')],
       },
@@ -113,9 +114,10 @@ function prepare(site) {
 
   for (const page of collections.pages) {
     give(page, 'parts', parts(page.body));
+    if (page.photo) give(page, 'measure', measure(page, page.photo));
     page.body = plain(page.body);
   }
-  give(home, 'structuredData', structuredData(home, facts, config.site));
+  give(home, 'structuredData', structuredData(home, facts, config.site, collections.pages.find((page) => page.slug === 'about' && page.person)));
   give(home, 'loudWord', home.makerWord.toUpperCase());
   for (const logo of collections.logos) give(logo, 'measure', measure(logo, logo.image));
   for (const shot of collections.screenshots) give(shot, 'measure', measure(shot, shot.preview));

@@ -14,7 +14,7 @@ import { fill, inline, parts } from '../plugins/phosphor/words.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const work = path.join(root, 'tests/.tmp-phosphor');
 const STORE = 'https://apps.apple.com/app/id1234567890';
-const PAGES = ['index.html', '404.html', ...['how-it-works', 'support', 'privacy', 'terms', 'press'].map((name) => `${name}/index.html`)];
+const PAGES = ['index.html', '404.html', ...['how-it-works', 'support', 'about', 'privacy', 'terms', 'press'].map((name) => `${name}/index.html`)];
 
 /** Builds a copy of the content after `change` had its way with the shared facts, or with another file of the content. */
 async function site(name, change = (text) => text, file = 'facts/phosphor.md') {
@@ -102,6 +102,14 @@ test('every page credits Plain CMS, and none calls the code MIT or open source',
     // "open-source" on the privacy page is about GoatCounter.
     assert.doesNotMatch(text, /MIT licen[cs]e|\bopen source\b/i, file);
   }
+});
+
+test('every page says who makes Phosphor, and the About page shows them', async () => {
+  const { page } = await site('maker');
+  for (const file of PAGES) assert.match(page(file).slice(page(file).indexOf('<footer>')), /Made by <a href="\/about\/">Victor Antofica<\/a>/, file);
+  assert.match(page('about/index.html'), /<figure class="person">\s*<img src="\/media\/about\/[^"]+" width="\d+" height="\d+" alt="Victor Antofica">/);
+  assert.match(page('index.html'), /"author": \{\s*"@type": "Person",[^}]*"name": "Victor Antofica"/);
+  for (const file of PAGES) if (file !== 'about/index.html') assert.ok(!page(file).includes('class="person"'), file);
 });
 
 test('Cloudflare is told to leave the e-mail addresses alone on every page', async () => {

@@ -10,5 +10,9 @@
   {
     "label": "Help",
     "url": "/support/"
+  },
+  {
+    "label": "About",
+    "url": "/about/"
   }
 ]

@@ -1,6 +1,10 @@
 <main id="main" class="doc" tabindex="-1">{{#each page.parts as part}}
   <div class="col">{{#if part.first}}
-    <h1>{{#if page.heading}}{{{ page.html.heading }}}{{else}}{{{ page.html.title }}}{{/if}}</h1>{{#if page.date}}
+    <h1>{{#if page.heading}}{{{ page.html.heading }}}{{else}}{{{ page.html.title }}}{{/if}}</h1>{{#if page.photo}}
+    <figure class="person">
+      <img src="{{ page.photo }}" width="{{ page.measure.width }}" height="{{ page.measure.height }}" alt="{{#if page.person}}{{ page.person }}{{/if}}">
+      <figcaption>{{#if page.person}}<b>{{ page.person }}</b>{{/if}}{{#if page.role}} <span>{{ page.role }}</span>{{/if}}</figcaption>
+    </figure>{{/if}}{{#if page.date}}
     <p class="date">{{ strings.updated }} {{ page.dateFormatted }}</p>{{/if}}{{/if}}
     {{{ part.intro }}}{{#each part.sections as section}}
     <section>
