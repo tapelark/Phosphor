@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 description: Phosphor never sees, collects, stores or transmits the URLs you visit. This policy explains how that is enforced by the architecture, not just promised.
-date: 2026-12-25
+date: 2026-12-28
 ---
 
 Phosphor ("we," "our," or "the app") is a URL filtering application for iOS that uses Apple's NEURLFilterManager API with Private Information Retrieval (PIR). This privacy policy explains how we handle your data.
@@ -63,6 +63,14 @@ The filter lists come with the app. They are compiled from public projects (Pete
 This website (phosphor.online) uses [GoatCounter](https://www.goatcounter.com), a privacy-friendly, open-source analytics service, to count page views. GoatCounter does not use cookies, does not store IP addresses, and does not track you across sites. It records only aggregate data such as the page visited, referrer, browser, screen size and approximate country.
 
 This applies to the website only. The Phosphor app itself contains no analytics of any kind.
+
+## If We Wrote to You About Phosphor
+
+We sometimes e-mail journalists, people who write or teach about iPhones, apps, privacy or family technology, and clubs, libraries and app directories. This has nothing to do with the app or its users.
+
+For that we keep the address you or your outlet published for messages like ours and the page we found it on; the name, outlet, website, country and language given there; the subject and priority we sorted you under; a short note on why Phosphor might interest you, sometimes with a link to something you published; and what became of our e-mail: sent, arrived, bounced or answered. Our reason is our legitimate interest in telling people who cover this subject about Phosphor. The list is stored with Cloudflare, our working copies are in Apple's iCloud, and the e-mails go out through Amazon SES in Ireland.
+
+We write once, and at most once more. Every e-mail has a link that stops it for good: your address then goes on a list of people we don't write to. Apart from that list, everything is deleted after 12 months, unless you answered us. To see, correct or delete what we have about you, write to privacy@phosphor.online.
 
 ## Children's Privacy
 
