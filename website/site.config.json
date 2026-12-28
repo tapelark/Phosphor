@@ -1304,9 +1304,31 @@
       ]
     }
   },
+  "services": {
+    "backend": "https://api.phosphor.online/v1"
+  },
   "plugins": [
     "phosphor",
     "field-labels",
-    "static-root"
-  ]
+    "static-root",
+    "outreach"
+  ],
+  "pluginOptions": {
+    "outreach": {
+      "storagePrefix": "phosphor",
+      "defaultTags": "research",
+      "defaultExcludeTags": "outlet-second",
+      "importBatch": 200,
+      "csvColumns": {
+        "outlet": [
+          "outlet / show"
+        ]
+      },
+      "paths": {
+        "preview": "/outreach/templates/preview",
+        "test": "/outreach/templates/test"
+      },
+      "templatesHint": "The templates are files in the backend’s own repository, templates/<key>.md. A change there goes live with the next deploy of the backend. A preview is exactly what the contact would get."
+    }
+  }
 }
