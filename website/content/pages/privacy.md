@@ -13,9 +13,9 @@ Phosphor ("we," "our," or "the app") is a URL filtering application for iOS that
 - URLs are checked locally on your device using a Bloom filter
 - For potential matches, the system sends **homomorphically encrypted** queries to our PIR server — we process the query without ever decrypting it
 - Queries are routed through **Apple's Oblivious HTTP (OHTTP) relay**, which strips your IP address before reaching our server
-- Our server never sees your IP address or the URLs being queried
+- Our PIR server never sees your IP address or the URLs being queried
 
-## Data We Do NOT Collect
+## Data the App Does NOT Collect
 
 - URLs or domains you visit
 - Browsing history or activity
@@ -64,6 +64,14 @@ This website (phosphor.online) uses [GoatCounter](https://www.goatcounter.com), 
 
 This applies to the website only. The Phosphor app itself contains no analytics of any kind.
 
+## The Waiting List {#waiting-list}
+
+Until Phosphor is in the App Store, you can leave your e-mail address on this website, and we tell you when it is out. We use the address for nothing else, and the list has nothing to do with the app.
+
+For that we keep the address, when you gave it to us and when you confirmed it. You confirm it with a code that we send you by e-mail. An address that isn't confirmed is deleted after a day. Against misuse we also keep a scrambled form of the address and of your IP address, for a day. The list is stored with Cloudflare, and the e-mails go out through Amazon SES in Ireland.
+
+Our reason is your consent, and you can take it back at any time: follow the link in the e-mail and press the button there, and your address is off the list at once. Otherwise we write once, when Phosphor is out, and then delete your address. If an e-mail can't be delivered or you report it as spam, your address moves to a list of people we don't write to, together with what Amazon told us about it, and stays there. For anything else, write to privacy@phosphor.online.
+
 ## If We Wrote to You About Phosphor
 
 We sometimes e-mail journalists, people who write or teach about iPhones, apps, privacy or family technology, and clubs, libraries and app directories. This has nothing to do with the app or its users.
@@ -74,7 +82,7 @@ We write once, and at most once more. Every e-mail has a link that stops it for 
 
 ## Children's Privacy
 
-Phosphor does not knowingly collect any data from children under 13. Since we collect no personal data from any user, there is no data to protect.
+Phosphor does not knowingly collect any data from children under 13. Since the app collects no personal data from any user, there is no data to protect.
 
 ## Changes to This Policy
 

@@ -1,0 +1,30 @@
+<section class="wait" id="waitlist">
+  <div class="wrap two">
+    <div>
+      <h2>{{{ page.html.waitHeading }}}</h2>
+      {{#if page.waitText}}<p class="lead">{{{ page.html.waitText }}}</p>{{/if}}
+    </div>
+    <div class="steps" id="wait" data-to="{{ data.facts.waitlist }}" data-no-address="{{ page.waitNoAddress }}" data-bad-address="{{ page.waitBadAddress }}" data-too-many="{{ page.waitTooMany }}" data-too-many-long="{{ page.waitTooManyLong }}" data-no-code="{{ page.waitNoCode }}" data-wrong-code="{{ page.waitWrongCode }}" data-new-code="{{ page.waitNewCode }}" data-failed="{{ page.waitFailed }}">
+      <form id="wait-ask" novalidate>
+        <label for="wait-email">{{{ page.html.waitLabel }}}</label>
+        <div class="row"><input id="wait-email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" required aria-describedby="wait-ask-said wait-note"><button class="btn" type="submit">{{ page.waitSend }}</button></div>
+        <input class="topic" id="wait-topic" name="topic" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="said" id="wait-ask-said" role="status"></p>
+        <p class="small" id="wait-note">{{{ page.html.waitNote }}}</p>
+      </form>
+      <form id="wait-check" novalidate hidden>
+        <p id="wait-sent">{{{ page.html.waitSent }}}</p>
+        <label for="wait-code">{{{ page.html.waitCode }}}</label>
+        <div class="row"><input id="wait-code" type="text" inputmode="numeric" autocomplete="one-time-code" enterkeyhint="done" required aria-describedby="wait-sent wait-check-said"><button class="btn" type="submit">{{ page.waitJoin }}</button></div>
+        <p class="said" id="wait-check-said" role="status"></p>
+        <p class="others"><button type="button" id="wait-again">{{ page.waitAgain }}</button> <button type="button" id="wait-other">{{ page.waitOther }}</button></p>
+        {{#if page.waitHint}}<p class="small">{{{ page.html.waitHint }}}</p>{{/if}}
+      </form>
+      <div class="done" id="wait-done" hidden>
+        <h3 tabindex="-1"{{#if page.waitNext}} aria-describedby="wait-next"{{/if}}>{{{ page.html.waitDone }}}</h3>
+        {{#if page.waitNext}}<p id="wait-next">{{{ page.html.waitNext }}}</p>{{/if}}
+      </div>
+    </div>
+    <p class="lead stepless">{{{ page.html.waitNoScript }}}</p>
+  </div>
+</section>

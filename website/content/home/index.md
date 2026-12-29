@@ -4,13 +4,35 @@ description: Phosphor is an ad blocker for iPhone and iPad. It keeps ads, tracke
 topHeading: Light on.|Ads off.
 topText: Phosphor is an ad blocker for iPhone and iPad. It keeps ads, trackers, dangerous sites and adult sites out of Safari and many of your apps.
 topLink: See how it works
-topPrice: {free-days} days free, then {yearly-price} a year or {monthly-price} a month.
+topPrice: {status}|{free-days} days free, then {yearly-price} a year or {monthly-price} a month.
 topDark: Light off.|Ads on.
 topNote: Made-up ads, drawn by us.
 topHint: Go on, slide me down.
 friendHello: A friend sent you an ad. Slide me up.
 friendAfter: This space used to be an ad for {word}.
 friendBack: Send one back
+waitHeading: Want to know|when it’s out?
+waitText: Leave your address and confirm it with a code. We write once, when Phosphor is in the App Store. Then we delete the address.
+waitLabel: Your e-mail address
+waitSend: Send me a code
+waitNote: No newsletter. [What we keep, and for how long](/privacy/#waiting-list)
+waitSent: We sent a code to {address}
+waitCode: Code from the e-mail
+waitJoin: Put me on the list
+waitAgain: Send a new code
+waitOther: Use another address
+waitHint: Nothing there? Look in the spam folder, or write to {email}.
+waitDone: You’re on the list.
+waitNext: You’ll hear from us when Phosphor is out. Once, and then we delete your address.
+waitNoAddress: Type your address first.
+waitBadAddress: That address doesn’t work. Check the spelling, or use another one.
+waitTooMany: That’s enough codes for now. Try again after {time}.
+waitTooManyLong: That’s enough codes for now. Try again later.
+waitNoCode: Type the code first.
+waitWrongCode: That code is wrong or too old. Check it, or ask for a new one.
+waitNewCode: A new code is on its way.
+waitFailed: That didn’t work. Try again later.
+waitNoScript: The form that belongs here needs JavaScript. Write to {email}, and we’ll tell you when Phosphor is out.
 glanceHeading: One look|tells you.
 glanceText: Open the app and the biggest word is the answer. No charts, no scores. Phosphor can’t see what was blocked, so it doesn’t pretend to.
 blocksHeading: What it blocks.

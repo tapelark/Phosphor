@@ -42,7 +42,7 @@
             "soon": "soon: not yet",
             "live": "live: yes, people can get it"
           },
-          "help": "This one switch changes the whole site. “soon”: both buttons on the home page and the press page say that it is coming soon. “live”: the buttons become links to the address below, and the press page says that Phosphor is out. After the change, somebody has to build the press kit again (website/README.md, “Release day”)."
+          "help": "This one switch changes the whole site. “soon”: the home page has a waiting list, both of its buttons lead there, and the texts say that Phosphor is coming soon. “live”: the waiting list is gone, the buttons become links to the address below, and the texts say that Phosphor is out. After the change, somebody has to build the press kit again and write to the people on the waiting list (website/README.md, “Release day”)."
         },
         {
           "name": "appStoreUrl",
@@ -51,10 +51,11 @@
           "help": "It starts with https://apps.apple.com/. The site can’t go “live” without it."
         },
         {
-          "name": "soonButton",
+          "name": "waitButton",
           "type": "text",
           "label": "Button until release",
-          "required": true
+          "required": true,
+          "help": "It leads to the waiting list on the home page."
         },
         {
           "name": "liveButton",
@@ -67,7 +68,7 @@
           "type": "text",
           "label": "Sentence until release",
           "required": true,
-          "help": "Fills in {status} in the press texts. Six words, like the one below it, so that “50 words” stays 50."
+          "help": "Fills in {status} in the press texts and in the price line at the top of the home page. Six words, like the one below it, so that “50 words” stays 50."
         },
         {
           "name": "liveSentence",
@@ -220,6 +221,140 @@
           "type": "text",
           "required": true,
           "label": "Link to send one back"
+        },
+        {
+          "name": "waitHeading",
+          "type": "text",
+          "label": "Heading",
+          "required": true,
+          "group": "The waiting list, until release",
+          "help": "This whole part is on the page only while Phosphor is not in the App Store. The switch is in “App Store, prices, shared facts”."
+        },
+        {
+          "name": "waitText",
+          "type": "textarea",
+          "label": "Text"
+        },
+        {
+          "name": "waitLabel",
+          "type": "text",
+          "label": "Label of the address field",
+          "required": true
+        },
+        {
+          "name": "waitSend",
+          "type": "text",
+          "label": "Button beside the address field",
+          "required": true
+        },
+        {
+          "name": "waitNote",
+          "type": "text",
+          "label": "Small text under the address field",
+          "required": true,
+          "help": "People have to find out here what happens to their address, so keep the link to /privacy/#waiting-list."
+        },
+        {
+          "name": "waitSent",
+          "type": "text",
+          "label": "Line when the code is sent",
+          "required": true,
+          "help": "The visitor’s address goes where {address} is. No full stop after it: on a phone it could end up alone on a line."
+        },
+        {
+          "name": "waitCode",
+          "type": "text",
+          "label": "Label of the code field",
+          "required": true
+        },
+        {
+          "name": "waitJoin",
+          "type": "text",
+          "label": "Button beside the code field",
+          "required": true
+        },
+        {
+          "name": "waitAgain",
+          "type": "text",
+          "label": "Button for a new code",
+          "required": true
+        },
+        {
+          "name": "waitOther",
+          "type": "text",
+          "label": "Button for another address",
+          "required": true
+        },
+        {
+          "name": "waitHint",
+          "type": "text",
+          "label": "Small text for when no code arrives"
+        },
+        {
+          "name": "waitDone",
+          "type": "text",
+          "label": "Heading at the end",
+          "required": true
+        },
+        {
+          "name": "waitNext",
+          "type": "text",
+          "label": "Text at the end"
+        },
+        {
+          "name": "waitNoAddress",
+          "type": "text",
+          "label": "Message when the address field is empty",
+          "required": true
+        },
+        {
+          "name": "waitBadAddress",
+          "type": "text",
+          "label": "Message when the address doesn’t work",
+          "required": true
+        },
+        {
+          "name": "waitTooMany",
+          "type": "text",
+          "label": "Message after too many codes",
+          "required": true,
+          "help": "The time of day goes where {time} is."
+        },
+        {
+          "name": "waitTooManyLong",
+          "type": "text",
+          "label": "The same, when it takes longer than an hour",
+          "required": true
+        },
+        {
+          "name": "waitNoCode",
+          "type": "text",
+          "label": "Message when the code field is empty",
+          "required": true
+        },
+        {
+          "name": "waitWrongCode",
+          "type": "text",
+          "label": "Message when the code is wrong or too old",
+          "required": true
+        },
+        {
+          "name": "waitNewCode",
+          "type": "text",
+          "label": "Message when a new code is sent",
+          "required": true
+        },
+        {
+          "name": "waitFailed",
+          "type": "text",
+          "label": "Message when something else went wrong",
+          "required": true
+        },
+        {
+          "name": "waitNoScript",
+          "type": "text",
+          "label": "Line instead of the form, for browsers without JavaScript",
+          "required": true
         },
         {
           "name": "glanceHeading",

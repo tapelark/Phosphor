@@ -38,7 +38,8 @@
 {{#if page.look.press}}<link rel="stylesheet" href="/assets/press.css">
 {{/if}}{{#if page.look.home}}<script>if (/^#ad=./.test(location.hash)) document.documentElement.className = 'dark-start';</script>
 <script src="/assets/site.js" defer onerror="document.documentElement.className = ''"></script>
-<noscript><style>.hint, .maker, .light { display: none; }</style></noscript>
+{{#if data.facts.waitlist}}<script src="/assets/waitlist.js" defer onerror="document.documentElement.dataset.waitlist = 'off'"></script>
+{{/if}}<noscript><style>.hint, .maker, .light{{#if data.facts.waitlist}}, .steps{{/if}} { display: none; }{{#if data.facts.waitlist}} .stepless { display: block; }{{/if}}</style></noscript>
 <script type="application/ld+json">
 {{{ page.structuredData }}}
 </script>
