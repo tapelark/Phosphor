@@ -28,9 +28,14 @@ npm test                  # the tests, which also run before every deploy
 
 ## Release day
 
-1. In the editor, open "App Store, prices, shared facts". Set "Is Phosphor in the App Store?" to "live", put the App Store address in the field below it, and publish. Every button and sentence changes with that. Without the address the site is not built, and the old one stays up.
+1. In the editor, open "App Store, prices, shared facts". Set "Is Phosphor in the App Store?" to "live", put the App Store address in the field below it, and publish. Every button and sentence changes with that, and the waiting list is gone from the home page. Without the address the site is not built, and the old one stays up.
 2. Get that change on a Mac and run `sources/press/build.sh`. The press kit and the fact sheet are files, so they only change when they are built again. Commit what changed.
 3. `sources/social/captions.md` says what to change in the pictures for social media.
+4. The people on the waiting list still have to get the one e-mail we promised them, and then their addresses have to be deleted. Neither happens by itself: see the README of the private Worker. After that, shorten "The Waiting List" on the privacy page: only the addresses that bounced or reported us as spam are still kept, so the sentence about them and the address to write to have to stay.
+
+## Waiting list
+
+Until release the home page has a waiting list: people leave an e-mail address, confirm it with a code, and hear from us once, when Phosphor is out. Its words are in "Home page", under "The waiting list, until release"; the addresses go to a separate private Worker (`services.backend` in `site.config.json`), which sends the codes and keeps the list. The e-mail about the release is a step of its own, see "Release day".
 
 ## Press kit and pictures
 
@@ -54,7 +59,7 @@ Two settings live in Cloudflare, under the domain phosphor.online, and not in th
 | `content/`, `data/` | The words, the menu, the line at the bottom, and the old addresses that lead to new ones |
 | `media/` | Logos, screenshots and pictures |
 | `static/` | Files that need a fixed address: icons, `og.png`, the press kit, and `_headers` for Cloudflare |
-| `themes/phosphor/` | The look: page templates, styles, fonts, the script of the home page, and every drawing |
+| `themes/phosphor/` | The look: page templates, styles, fonts, the scripts of the home page, and every drawing |
 | `plugins/phosphor/` | Fills in the shared facts, checks the release switch, and gets the texts ready for the theme |
 | `plugins/field-labels/` | Gives the fields in the editor readable names and help, from `site.config.json` |
 | `sources/` | What the press kit and the pictures are made from |

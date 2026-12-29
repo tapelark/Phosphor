@@ -1,7 +1,7 @@
 ---
 title: App Store, prices, shared facts
 release: soon
-soonButton: Coming soon to the App Store
+waitButton: Tell me when it’s out
 liveButton: Get Phosphor
 soonSentence: Coming soon to the App Store.
 liveSentence: Out now in the App Store.

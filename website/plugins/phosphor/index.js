@@ -6,6 +6,7 @@
 //   - data.show: the lists of the home and press pages, grouped the way the pages show them
 //   - item.line: the main text without a paragraph around it
 //   - page.parts: a Markdown page as sections
+//   - data.facts.waitlist: where the waiting list sends its addresses, and nothing once Phosphor is out
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,15 +31,17 @@ function only(collections, name, slug, def) {
   return entry;
 }
 
-function sharedFacts(entry) {
+function sharedFacts(entry, services) {
   const live = entry.release === 'live';
   if (live && !/^https:\/\/apps\.apple\.com\/\S+$/.test(entry.appStoreUrl || '')) {
     throw new Error(`${entry.file}: Phosphor can't be "live" without its App Store address. Fill in appStoreUrl, it starts with https://apps.apple.com/`);
   }
+  if (!live && !services.backend) throw new Error('site.config.json: "services.backend" is missing. Until release the waiting list on the home page sends its addresses there');
   const kit = path.join(root, KIT);
   if (!fs.existsSync(kit)) throw new Error(`${KIT} is missing. Build it with sources/press/build.sh`);
   return {
     ...entry, live,
+    waitlist: live ? '' : `${services.backend}/waitlist`,
     status: statusOf(entry),
     itsStatus: live ? entry.liveIts : entry.soonIts,
     // A long address may break after the @, and only there.
@@ -51,8 +54,8 @@ const tokens = (facts) => ({
   status: facts.status, 'its-status': facts.itsStatus,
   'yearly-price': facts.yearlyPrice, 'monthly-price': facts.monthlyPrice, 'year-by-month': facts.yearByMonth, 'free-days': facts.freeDays,
   addresses: facts.addresses, email: facts.email, 'kit-size': facts.kitSize,
-  // These two are filled in later: by the script of the home page, and by parts().
-  word: '{word}', 'who-knows-what': DRAWING,
+  // These are filled in later: by the scripts of the home page, by prepare(), and by parts().
+  word: '{word}', time: '{time}', address: '{address}', 'who-knows-what': DRAWING,
 });
 
 /** What search engines read about the app. The prices are the ones on the page. */
@@ -84,7 +87,7 @@ function measure(item, url) {
 function prepare(site) {
   const { collections, data, config } = site;
   const need = (name, slug) => only(collections, name, slug, config.collections[name]);
-  const facts = sharedFacts(need('facts', 'phosphor'));
+  const facts = sharedFacts(need('facts', 'phosphor'), config.services);
   const home = need('home', 'index');
   need('pressPage', 'press');
   const values = tokens(facts);
@@ -119,6 +122,10 @@ function prepare(site) {
   }
   give(home, 'structuredData', structuredData(home, facts, config.site, collections.pages.find((page) => page.slug === 'about' && page.person)));
   give(home, 'loudWord', home.makerWord.toUpperCase());
+  if (!facts.live) {
+    if (!home.html.waitSent?.includes('{address}')) throw new Error(`${home.file}: waitSent, the "Line when the code is sent", needs {address}. The visitor's address goes there`);
+    home.html.waitSent = home.html.waitSent.replace('{address}', '<b id="wait-to"></b>'); // the script writes the address there
+  }
   for (const logo of collections.logos) give(logo, 'measure', measure(logo, logo.image));
   for (const shot of collections.screenshots) give(shot, 'measure', measure(shot, shot.preview));
   for (const picture of collections.pictures) {
