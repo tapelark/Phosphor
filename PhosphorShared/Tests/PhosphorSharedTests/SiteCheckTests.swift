@@ -25,15 +25,25 @@ private let onAds: SiteListing = [.ads: ["ads.fizzpop.example"]]
 @Test func aBlockedSiteNamesItsLists() {
     let one = answer(verdict: .blocks, listing: onAds)
     #expect(one == .blocked(site: "ads.fizzpop.example", kinds: [.ads]))
-    #expect(String(one.text.characters)
+    #expect(String(one.text(on: .iPhone).characters)
         == "ads.fizzpop.example is on the Ads list, so it won\u{2019}t load in Safari or in apps Phosphor covers.")
     #expect(one.action == .allow)
 
     let two = answer(verdict: .blocks, listing: [.trackers: ["fizzpop.example"], .ads: ["ads.fizzpop.example"]])
-    #expect(two.shortText == "It\u{2019}s on the Ads and Trackers lists, so it won\u{2019}t load.")
+    #expect(two.shortText(on: .iPad) == "It\u{2019}s on the Ads and Trackers lists, so it won\u{2019}t load.")
 
     // About 1 in 1,000 addresses is blocked without being on a list.
     #expect(answer(verdict: .blocks) == .blocked(site: "ads.fizzpop.example", kinds: []))
+}
+
+@Test func onAMacAnAnswerIsAboutSafariOnly() {
+    let limit = "Chrome and Firefox can still open it."
+    let listed = answer(verdict: .blocks, listing: onAds)
+    #expect(String(listed.text(on: .mac).characters)
+        == "ads.fizzpop.example is on the Ads list, so it won\u{2019}t load in Safari. \(limit)")
+    #expect(listed.shortText(on: .mac) == "It\u{2019}s on the Ads list, so it won\u{2019}t load in Safari. \(limit)")
+    #expect(answer(verdict: .blocks).shortText(on: .mac) == "It won\u{2019}t load in Safari. \(limit)")
+    #expect(SiteAnswer.noAnswer(site: "fizzpop.example").shortText(on: .mac).hasPrefix("macOS didn\u{2019}t answer."))
 }
 
 @Test func iOSIsRightWhereTheListsDisagree() {
@@ -59,10 +69,10 @@ private let onAds: SiteListing = [.ads: ["ads.fizzpop.example"]]
 @Test func allowingAlsoNamesTheParents() {
     let alone = SiteAnswer.justAllowed(site: "ads.fizzpop.example", also: [])
     #expect(alone.hint == nil)
-    #expect(alone.shortText == "It loads the next time you open Safari or the app.")
+    #expect(alone.shortText(on: .iPad) == "It loads the next time you open Safari or the app.")
     let withParent = SiteAnswer.justAllowed(site: "ads.fizzpop.example", also: ["fizzpop.example"])
     #expect(withParent.hint == "This also allows fizzpop.example, because a list names it.")
-    #expect(withParent.shortText == "It loads the next time you open Safari or the app. So does fizzpop.example.")
+    #expect(withParent.shortText(on: .iPad) == "It loads the next time you open Safari or the app. So does fizzpop.example.")
     #expect(withParent.action == .undoAllow)
 }
 

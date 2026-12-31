@@ -27,7 +27,7 @@ private func state(_ change: (inout ProtectionFacts) -> Void = { _ in }) -> Prot
     .resolve(facts(change), now: now)
 }
 
-private func text(_ state: ProtectionState, device: String = "iPhone") -> String {
+private func text(_ state: ProtectionState, device: Device = .iPhone) -> String {
     // The time formatter puts a narrow no-break space before AM and PM.
     String(state.sentence(device: device, now: now, calendar: utc, locale: us).characters)
         .replacingOccurrences(of: "\u{202F}", with: " ")
@@ -110,6 +110,8 @@ private func bold(_ text: AttributedString) -> [String] {
     #expect(stuck == .stuck)
     #expect(stuck.actions == [.openSettings, .askAgain])
     #expect(stuck.actions.map(\.title) == ["Open Settings", "Ask again"])
+    #expect(text(stuck) == "iOS isn\u{2019}t letting Phosphor block. Turn it on in Settings, then come back.")
+    #expect(text(stuck, device: .mac) == "macOS isn\u{2019}t letting Phosphor block. Turn it on in System Settings, then come back.")
 }
 
 @Test func startingTurnsSlowAfterTenMinutes() {
@@ -208,7 +210,7 @@ private func clock(_ date: Date) -> String {
 }
 
 @Test func theLastSentencesFitTheCase() {
-    #expect(text(.starting(since: nil, isSlow: true), device: "iPad").hasSuffix("restart your iPad."))
+    #expect(text(.starting(since: nil, isSlow: true), device: .iPad).hasSuffix("restart your iPad."))
     let end = Date(timeIntervalSince1970: 1_798_900_000)
     #expect(text(.planEnded(on: end)) == "Your plan ended on January 2, so nothing is being blocked.")
     let aYearLater = ProtectionState.planEnded(on: end)

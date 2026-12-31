@@ -41,7 +41,7 @@ struct StateWords: View {
         StatusWords(
             lead: ProtectionState.lead,
             word: state.word,
-            sentence: instead.map { AttributedString($0) } ?? state.sentence(device: model.deviceName, now: model.now),
+            sentence: instead.map { AttributedString($0) } ?? state.sentence(device: model.device, now: model.now),
             // While starting, the time is next to the spinner.
             quietLine: instead != nil || state.kind == .starting ? nil : state.quietLine(now: model.now),
             wordColor: state.wordColor

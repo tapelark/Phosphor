@@ -142,8 +142,8 @@ final class AppModel {
     /// The answer to "am I protected?".
     var state: ProtectionState { demoState ?? .resolve(facts, now: now) }
 
-    /// "iPhone" or "iPad", for sentences.
-    let deviceName = UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone"
+    /// For sentences.
+    let device = Device.current
 
     // MARK: - Lifecycle
 

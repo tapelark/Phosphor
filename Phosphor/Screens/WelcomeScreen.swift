@@ -132,7 +132,9 @@ private struct WelcomeWords: View {
                 .tightLines(0.92, size: titleSize)
                 .fixedSize()
                 .accessibilityAddTraits(.isHeader)
-            Text("An ad blocker for Safari and many of your apps. No VPN, no\u{00A0}account.")
+            Text(Device.current == .mac
+                ? "An ad blocker for Safari and some other apps, but not Chrome or Firefox. No VPN, no\u{00A0}account."
+                : "An ad blocker for Safari and many of your apps. No VPN, no\u{00A0}account.")
                 .font(sizes.isLarge ? .title2.weight(.medium) : .body.weight(.medium))
                 .fixedSize(horizontal: false, vertical: true)
                 // Two full lines on most phones, with nothing to spare. The smallest needs three.

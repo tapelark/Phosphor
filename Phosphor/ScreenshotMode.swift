@@ -5,8 +5,8 @@ import Foundation
 /// builds always return nil.
 ///
 /// Launch with `PHOSPHOR_SCREENSHOT` set to a `Screen` and, if wanted, `PHOSPHOR_STATE`
-/// set to one of the names listed there, `paused`, `paused,landscape` or
-/// `paused,375x667`, which draws the app in a window of that size. With two sizes the window
+/// set to one of the names listed there, `paused`, `paused,landscape`, `paused,mac` (the
+/// words for a Mac) or `paused,375x667`, which draws the app in a window of that size. With two sizes the window
 /// goes back and forth between them, to try folding. `PHOSPHOR_MOTION=1` lets the firefly blink and
 /// breathe, which is otherwise off so that pictures come out the same every time.
 enum ScreenshotMode {
@@ -54,7 +54,7 @@ enum ScreenshotMode {
 
     static var state: String? {
         #if DEBUG
-        options.first { $0 != "landscape" && size(from: $0) == nil }
+        options.first { $0 != "landscape" && $0 != "mac" && size(from: $0) == nil }
         #else
         nil
         #endif
@@ -73,6 +73,9 @@ enum ScreenshotMode {
 
     #if DEBUG
     static var isLandscape: Bool { options.contains("landscape") }
+
+    /// The words for a Mac, where the app cannot be tried without its filter and a plan.
+    static var isMac: Bool { options.contains("mac") }
 
     static var windowSizes: [CGSize] { options.compactMap(size) }
 

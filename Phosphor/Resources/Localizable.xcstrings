@@ -1,6 +1,12 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ didn’t finish setting up. Try again in a moment. If that doesn’t help, restart your %@." : {
+
+    },
+    "%@ needs a yes." : {
+
+    },
     "%@ removed." : {
 
     },
@@ -34,6 +40,9 @@
     "An ad blocker for Safari and many of your apps. No VPN, no account." : {
 
     },
+    "An ad blocker for Safari and some other apps, but not Chrome or Firefox. No VPN, no account." : {
+
+    },
     "Ask again" : {
 
     },
@@ -56,6 +65,9 @@
 
     },
     "Changes reach an app the next time you open it. Using Safari? Close it and open it again." : {
+
+    },
+    "Changes reach an app the next time you open it. Using Safari? Quit it and open it again." : {
 
     },
     "Check" : {
@@ -85,6 +97,9 @@
     "EasyPrivacy" : {
 
     },
+    "Everything in Chrome, Firefox and other browsers that do their own networking. In Safari, ads from the same address as the page and most ads inside videos." : {
+
+    },
     "Figtree" : {
 
     },
@@ -110,12 +125,6 @@
 
     },
     "If an address might be on a list, your %@ sends our server a sealed question. The server works out the answer without being able to read the question or the answer." : {
-
-    },
-    "iOS didn’t finish setting up. Try again in a moment. If that doesn’t help, restart your %@." : {
-
-    },
-    "iOS needs a yes." : {
 
     },
     "Is it blocked?" : {
@@ -274,7 +283,7 @@
     "The big letters in the app. By the Bagel Fat Project Authors. SIL Open Font License 1.1." : {
 
     },
-    "The first check is a Bloom filter. The sealed question is Private Information Retrieval with homomorphic encryption, sent over Oblivious HTTP. The blocking itself is done by iOS, through NEURLFilter. All our code is open for anyone to read." : {
+    "The first check is a Bloom filter. The sealed question is Private Information Retrieval with homomorphic encryption, sent over Oblivious HTTP. The blocking itself is done by %@, through NEURLFilter. All our code is open for anyone to read." : {
 
     },
     "The list comes with the app and changes when the app is updated." : {
@@ -343,10 +352,13 @@
     "Where the lists come from" : {
 
     },
-    "Without it, Phosphor can’t block anything. You can answer again now, or later in Settings." : {
+    "Without it, Phosphor can’t block anything. You can answer again now, or later in %@." : {
 
     },
     "Works in Safari and many of your apps" : {
+
+    },
+    "Works in Safari and some other apps, not in Chrome or Firefox" : {
 
     },
     "Your %@ checks first." : {

@@ -57,7 +57,7 @@ struct CheckSiteScreen: View {
             // "Hm." is put right in the field, so the keyboard stays.
             isFieldFocused = answer == .notAnAddress
             isAnswerFocused = answer != .notAnAddress
-            if answer == .notAnAddress { AccessibilityNotification.Announcement(answer.text).post() }
+            if answer == .notAnAddress { AccessibilityNotification.Announcement(answer.text(on: model.device)).post() }
         }
         .onChange(of: model.checkFocusRequests) { isFieldFocused = true }
         .onAppear { if model.check.address.isEmpty { isFieldFocused = true } }
@@ -192,7 +192,7 @@ struct CheckSitePanel: View {
             guard let answer = phase.answer else { return }
             isFieldFocused = answer == .notAnAddress
             isAnswerFocused = answer != .notAnAddress
-            if answer == .notAnAddress { AccessibilityNotification.Announcement(answer.text).post() }
+            if answer == .notAnAddress { AccessibilityNotification.Announcement(answer.text(on: model.device)).post() }
         }
         .onChange(of: model.checkFocusRequests) { isFieldFocused = true }
     }
@@ -252,7 +252,7 @@ struct CheckSitePanel: View {
     }
 
     private func text(for phase: CheckPhase) -> some View {
-        Text(phase.answer?.shortText ?? String(phase.text.characters))
+        Text(phase.answer?.shortText(on: model.device) ?? String(phase.text.characters))
             .foregroundStyle(.text2)
     }
 

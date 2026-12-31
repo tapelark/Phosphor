@@ -72,7 +72,7 @@ enum SubscriptionReminders {
                 endingID,
                 at: reminderDate,
                 title: "Your free days end in 2 days",
-                body: "From \(endDate), \(price.map { "Phosphor is \($0)" } ?? "you pay for Phosphor"). To pay nothing, cancel today in Settings > Apple Account > Subscriptions."
+                body: "From \(endDate), \(price.map { "Phosphor is \($0)" } ?? "you pay for Phosphor"). To pay nothing, cancel today \(Device.current.whereToCancel)."
             )
         } else {
             if !isTrial || FreeDaysReminder.isWanted {

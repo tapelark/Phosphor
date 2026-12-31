@@ -139,11 +139,14 @@ extension SiteAnswer {
         }
     }
 
+    /// On a Mac "Blocked." alone would be untrue: see `Device`.
+    private static let onlyInSafari = "in Safari. Chrome and Firefox can still open it."
+
     /// The full explanation, for the iPhone screen.
-    public var text: AttributedString {
+    public func text(on device: Device) -> AttributedString {
         switch self {
         case .blocked(let site, let kinds):
-            let place = "in Safari or in apps Phosphor covers."
+            let place = device == .mac ? Self.onlyInSafari : "in Safari or in apps Phosphor covers."
             guard !kinds.isEmpty else {
                 return .strong(site) + AttributedString(" won\u{2019}t load \(place)")
             }
@@ -152,7 +155,7 @@ extension SiteAnswer {
         case .notBlocked(let site, let kinds):
             guard kinds.isEmpty else {
                 return .strong(site) + AttributedString(" is ") + Self.onTheList(kinds)
-                    + AttributedString(", but iOS lets it load right now.")
+                    + AttributedString(", but \(device.system) lets it load right now.")
             }
             return .strong(site) + AttributedString(" isn\u{2019}t on any list you have on.")
         case .justAllowed(let site, _):
@@ -165,7 +168,7 @@ extension SiteAnswer {
         case .notNow(let site, _, _):
             return .strong(site) + AttributedString(" will be blocked when protection is on. Right now it loads.")
         case .noAnswer:
-            return AttributedString("iOS didn\u{2019}t answer. Try again in a moment.")
+            return AttributedString("\(device.system) didn\u{2019}t answer. Try again in a moment.")
         case .offline:
             return AttributedString("You\u{2019}re offline. Connect to the internet and try again.")
         case .notAnAddress:
@@ -190,16 +193,17 @@ extension SiteAnswer {
 
     /// The same answer on one line, for the panel on iPad, where the address is in the
     /// field right above it.
-    public var shortText: String {
-        switch self {
+    public func shortText(on device: Device) -> String {
+        let place = device == .mac ? " \(Self.onlyInSafari)" : "."
+        return switch self {
         case .blocked(_, let kinds):
             kinds.isEmpty
-                ? "It won\u{2019}t load."
-                : "It\u{2019}s \(String(Self.onTheList(kinds).characters)), so it won\u{2019}t load."
+                ? "It won\u{2019}t load\(place)"
+                : "It\u{2019}s \(String(Self.onTheList(kinds).characters)), so it won\u{2019}t load\(place)"
         case .notBlocked(_, let kinds):
             kinds.isEmpty
                 ? "It isn\u{2019}t on any list you have on."
-                : "It\u{2019}s \(String(Self.onTheList(kinds).characters)), but iOS lets it load right now."
+                : "It\u{2019}s \(String(Self.onTheList(kinds).characters)), but \(device.system) lets it load right now."
         case .justAllowed(_, let also):
             also.isEmpty
                 ? "It loads the next time you open Safari or the app."
@@ -208,7 +212,7 @@ extension SiteAnswer {
         case .kindSwitchedOff(_, let kinds):
             "It\u{2019}s \(String(Self.onTheList(kinds).characters)), but you have that switched off."
         case .notNow: "It will be blocked when protection is on. Right now it loads."
-        case .noAnswer, .offline, .notAnAddress: String(text.characters)
+        case .noAnswer, .offline, .notAnAddress: String(text(on: device).characters)
         }
     }
 
