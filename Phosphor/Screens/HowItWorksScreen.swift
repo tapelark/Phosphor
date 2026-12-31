@@ -20,10 +20,12 @@ struct HowItWorksScreen: View {
                     .padding(.bottom, Space.xl)
                 VStack(alignment: .leading, spacing: 28) {
                     part("It knows addresses.", "Ads, trackers and harmful sites come from known addresses. Phosphor carries 159,000+ of them in five public lists.")
-                    part("Your \(model.deviceName) checks first.", "Almost every address is clearly not on a list. It loads, and nothing is sent anywhere.")
-                    part("Sometimes it asks.", "If an address might be on a list, your \(model.deviceName) sends our server a sealed question. The server works out the answer without being able to read the question or the answer.")
+                    part("Your \(model.device.name) checks first.", "Almost every address is clearly not on a list. It loads, and nothing is sent anywhere.")
+                    part("Sometimes it asks.", "If an address might be on a list, your \(model.device.name) sends our server a sealed question. The server works out the answer without being able to read the question or the answer.")
                     part("We don\u{2019}t see who asked.", "The question goes through an Apple relay that hides your internet address from us.")
-                    part("What still gets through.", "Ads from the same address as the page, most ads inside videos, and ads in apps that do their own networking.")
+                    part("What still gets through.", model.device == .mac
+                        ? "Everything in Chrome, Firefox and other browsers that do their own networking. In Safari, ads from the same address as the page and most ads inside videos."
+                        : "Ads from the same address as the page, most ads inside videos, and ads in apps that do their own networking.")
                     Hairline()
                     curious
                 }
@@ -72,7 +74,7 @@ struct HowItWorksScreen: View {
             .accessibilityValue(isCurious ? "Open" : "Closed")
             if isCurious {
                 VStack(alignment: .leading, spacing: Space.xxs) {
-                    Text("The first check is a Bloom filter. The sealed question is Private Information Retrieval with homomorphic encryption, sent over Oblivious HTTP. The blocking itself is done by iOS, through NEURLFilter. All our code is open for anyone to read.")
+                    Text("The first check is a Bloom filter. The sealed question is Private Information Retrieval with homomorphic encryption, sent over Oblivious HTTP. The blocking itself is done by \(model.device.system), through NEURLFilter. All our code is open for anyone to read.")
                         .foregroundStyle(.text)
                         .fixedSize(horizontal: false, vertical: true)
                     Link(destination: WebPage.source) { UnderlinedLabel("Read the code") }

@@ -46,7 +46,7 @@ struct SetupScreen: View {
             Button("Try again", action: ask)
             Button("Close", role: .cancel) {}
         } message: {
-            Text("iOS didn\u{2019}t finish setting up. Try again in a moment. If that doesn\u{2019}t help, restart your \(model.deviceName).")
+            Text("\(model.device.system) didn\u{2019}t finish setting up. Try again in a moment. If that doesn\u{2019}t help, restart your \(model.device.name).")
         }
     }
 
@@ -56,7 +56,7 @@ struct SetupScreen: View {
         switch model.setupStep {
         case .choosePlan: "Three small steps."
         case .sayYes: "Now say yes once."
-        case .refused: "iOS needs a yes."
+        case .refused: "\(model.device.system) needs a yes."
         case .reminder: "Want a reminder?"
         }
     }
@@ -64,7 +64,7 @@ struct SetupScreen: View {
     private var sentence: LocalizedStringResource? {
         switch model.setupStep {
         case .choosePlan, .sayYes: nil
-        case .refused: "Without it, Phosphor can\u{2019}t block anything. You can answer again now, or later in Settings."
+        case .refused: "Without it, Phosphor can\u{2019}t block anything. You can answer again now, or later in \(model.device.settings)."
         case .reminder: "We can tell you 2 days before your free days end, and if your plan stops. Nothing else, unless you ask for\u{00A0}it."
         }
     }
@@ -76,7 +76,7 @@ struct SetupScreen: View {
         case .choosePlan:
             return [
                 .init(id: 1, mark: .number(1), title: "Choose a plan", text: priceText),
-                .init(id: 2, mark: .number(2), title: "Say yes once", text: "iOS asks if Phosphor may block. You only answer once."),
+                .init(id: 2, mark: .number(2), title: "Say yes once", text: AttributedString("\(model.device.system) asks if Phosphor may block. You only answer once.")),
                 .init(id: 3, mark: .number(3), title: "Give it a few minutes", text: "The first start takes a little while. You don\u{2019}t have to wait here."),
             ]
         case .sayYes, .refused:
@@ -84,7 +84,9 @@ struct SetupScreen: View {
                 .init(id: 1, mark: .done, title: "Plan chosen", text: AttributedString(model.plan?.summary(now: model.now) ?? "Your plan is active.")),
                 .init(
                     id: 2, mark: .number(2), title: "Say yes once",
-                    text: bold("iOS will ask if Phosphor may filter what loads. Tap **Allow**."),
+                    text: bold(model.device == .mac
+                        ? "macOS will ask if Phosphor may filter what loads. Click **Allow**. If System Settings opens, turn Phosphor on there."
+                        : "iOS will ask if Phosphor may filter what loads. Tap **Allow**."),
                     note: model.setupStep == .refused ? nil : bold("**It can** stop listed addresses from loading.\n**It can\u{2019}t** read pages or learn which sites you open.")
                 ),
                 .init(id: 3, mark: .number(3), title: "Give it a few minutes", text: "Then protection is on."),

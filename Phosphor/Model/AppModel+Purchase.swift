@@ -1,5 +1,6 @@
 import Foundation
 import os
+import PhosphorShared
 import StoreKit
 import SwiftUI
 
@@ -132,12 +133,12 @@ private extension PaywallCase {
         }
     }
 
-    var alertText: String {
+    @MainActor var alertText: String {
         switch self {
         case .plans, .buying: ""
         case .waiting: "Someone in your family has to approve this. Protection can start after that."
-        case .failed: "The App Store didn\u{2019}t finish the purchase. Try again, or check your payment details in Settings."
-        case .unconfirmed: "If you were charged, tap Restore. If that doesn\u{2019}t help, write to support@phosphor.online."
+        case .failed: "The App Store didn\u{2019}t finish the purchase. Try again, or check your payment details in \(Device.current == .mac ? "the App Store" : "Settings")."
+        case .unconfirmed: "If you were charged, \(Device.current == .mac ? "click" : "tap") Restore. If that doesn\u{2019}t help, write to support@phosphor.online."
         case .restored: "Your plan is active."
         case .none: "This Apple Account has no Phosphor plan. If you paid with another one, sign in with it in the App Store."
         case .restoreFailed: "The App Store didn\u{2019}t answer. Try again in a moment."

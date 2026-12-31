@@ -193,7 +193,10 @@ private struct RowButtonStyle: ButtonStyle {
 
 private struct ChangesNote: View {
     var body: some View {
-        Text("Changes reach an app the next time you open it. Using Safari? Close it and open it again.")
+        // On a Mac, closing the window leaves Safari running.
+        Text(Device.current == .mac
+            ? "Changes reach an app the next time you open it. Using Safari? Quit it and open it again."
+            : "Changes reach an app the next time you open it. Using Safari? Close it and open it again.")
             .font(.subheadline)
             .foregroundStyle(.text2)
             .fixedSize(horizontal: false, vertical: true)

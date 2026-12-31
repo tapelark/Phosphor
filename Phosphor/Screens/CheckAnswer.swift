@@ -40,11 +40,11 @@ enum CheckPhase: Equatable {
 
     static let invitation = "Not working? Type its address and see if Phosphor is in the way."
 
-    var text: AttributedString {
+    @MainActor var text: AttributedString {
         switch self {
         case .empty: AttributedString(Self.invitation)
         case .looking(let site): AttributedString(site)
-        case .answered(let answer): answer.text
+        case .answered(let answer): answer.text(on: .current)
         }
     }
 

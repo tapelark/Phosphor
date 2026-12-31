@@ -239,11 +239,13 @@ struct PaywallScreen: View {
 
     /// How the plan renews and how to stop it.
     private var renewal: String {
-        let path = "Cancel in Settings > Apple Account > Subscriptions"
-        guard let chosen else { return "Plans renew until you cancel. \(path) at least 24 hours before the plan renews. Blocking needs a plan." }
+        let path = "Cancel \(model.device.whereToCancel)"
+        // `WhatYouGet` says it too, but is only there without free days.
+        let limit = model.device == .mac ? " Works in Safari and some other apps, not in Chrome or Firefox." : ""
+        guard let chosen else { return "Plans renew until you cancel. \(path) at least 24 hours before the plan renews. Blocking needs a plan.\(limit)" }
         if let days = chosen.freeDays {
             let end = FreeDays(length: days, from: model.now).end.dayText(from: model.now)
-            return "Then \(chosen.priceWithPeriod) until you cancel. \(path) at least 24 hours before \(end) and you pay nothing. Blocking needs a plan."
+            return "Then \(chosen.priceWithPeriod) until you cancel. \(path) at least 24 hours before \(end) and you pay nothing. Blocking needs a plan.\(limit)"
         }
         let every = chosen.period == .yearly ? "year" : "month"
         return "You pay \(chosen.price) today, then every \(every) until you cancel. \(path) at least 24 hours before it renews. Blocking needs a plan."
@@ -460,7 +462,9 @@ private struct WhatYouGet: View {
 
     private let lines: [LocalizedStringResource] = [
         "Blocks ads, trackers, dangerous sites and adult sites",
-        "Works in Safari and many of your apps",
+        Device.current == .mac
+            ? "Works in Safari and some other apps, not in Chrome or Firefox"
+            : "Works in Safari and many of your apps",
         "No VPN, no account, no analytics in the app",
     ]
 

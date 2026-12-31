@@ -179,9 +179,9 @@ extension ProtectionState {
     /// "Protection is on", for VoiceOver and announcements.
     public var headline: String { "\(Self.lead) \(word.dropLast())" }
 
-    /// The sentence under the word. `device` is "iPhone" or "iPad".
+    /// The sentence under the word.
     public func sentence(
-        device: String = "iPhone",
+        device: Device = .iPhone,
         now: Date = .now,
         calendar: Calendar = .current,
         locale: Locale = .current
@@ -192,7 +192,7 @@ extension ProtectionState {
         case .starting(_, isSlow: false):
             return AttributedString("This can take a few minutes. You don\u{2019}t have to wait here.")
         case .starting(_, isSlow: true):
-            return AttributedString("It\u{2019}s taking longer than usual. Check that you\u{2019}re online, then start again. If that doesn\u{2019}t help, restart your \(device).")
+            return AttributedString("It\u{2019}s taking longer than usual. Check that you\u{2019}re online, then start again. If that doesn\u{2019}t help, restart your \(device.name).")
         case .pausing(let pause):
             let length = pause.length == .restOfToday ? "the rest of today" : pause.length.title
             let end = pause.length == .restOfToday
@@ -212,7 +212,7 @@ extension ProtectionState {
         case .offline:
             return AttributedString("You\u{2019}re offline. Connect to the internet and protection can start.")
         case .stuck:
-            return AttributedString("iOS isn\u{2019}t letting Phosphor block. Turn it on in Settings, then come back.")
+            return AttributedString("\(device.system) isn\u{2019}t letting Phosphor block. Turn it on in \(device.settings), then come back.")
         case .planEnded(let end):
             guard let end else { return AttributedString("Your plan ended, so nothing is being blocked.") }
             let day = end.dayText(from: now, calendar: calendar, locale: locale)

@@ -42,8 +42,8 @@ targets:
         CFBundleDisplayName: Phosphor
         # Pinned here so `xcodegen generate` cannot silently reset the build
         # number — it defaults to 1 for anything project.yml does not declare.
-        CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "7"
+        CFBundleShortVersionString: "1.0.1"
+        CFBundleVersion: "8"
         # Only the encryption built into iOS (HTTPS, and the PIR encryption iOS performs
         # itself), so App Store Connect does not ask the export compliance question.
         ITSAppUsesNonExemptEncryption: false
@@ -111,8 +111,8 @@ targets:
         # register the extension and the filter fails to start.
         CFBundlePackageType: "XPC!"
         # Must match the app's version and build number.
-        CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "7"
+        CFBundleShortVersionString: "1.0.1"
+        CFBundleVersion: "8"
         EXAppExtensionAttributes:
           EXExtensionPointIdentifier: com.apple.networkextension.url-filter-control
         # Required from iOS 27.3: the PIR URLs must be declared statically.
